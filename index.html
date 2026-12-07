@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Study Master">
+<meta name="theme-color" content="#0b1020">
+<title>Study Master</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+<link rel="icon" type="image/png" href="icon-192.png?v=1">
+<link rel="manifest" href="manifest.json?v=1">
+<style>
+:root{--bg:#0b1020;--card:#151c33;--card2:#1c2545;--line:#2a3560;--txt:#e9edff;--mut:#97a3cf;--acc:#39ff88;--acc2:#5bc0ff;--bad:#ff5d6c;--gold:#ffd166;--pur:#b388ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overscroll-behavior:none}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+#top{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+#top .mini{width:40px;height:40px}
+#top .lv{font-weight:800;font-size:14px}
+#top .bar{flex:1}
+.xpbar{height:8px;background:#0e1430;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:9px;transition:width .5s}
+.xptxt{font-size:11px;color:var(--mut);margin-top:3px}
+#combo{font-weight:800;color:var(--gold);font-size:14px;min-width:44px;text-align:right}
+#main{padding:14px 14px 90px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+h1{font-size:24px;margin:4px 0 2px}h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:0 0 6px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.mut{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .1s}
+.tile:active{transform:scale(.97)}
+.tile .ic{font-size:26px}.tile b{font-size:15px}.tile span{font-size:12px;color:var(--mut)}
+.tile.big{grid-column:span 2;background:linear-gradient(135deg,#1d2a5c,#173a35);border-color:#2e6b5a}
+.tile.boss{grid-column:span 2;background:linear-gradient(135deg,#4a1426,#2a1240);border-color:#7a2a4a}
+.btn{display:block;width:100%;padding:14px;border-radius:14px;background:var(--acc);color:#04220f;font-weight:800;font-size:16px;margin-top:10px}
+.btn.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn.small{display:inline-block;width:auto;padding:8px 14px;font-size:14px;margin:4px 4px 0 0}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;border-radius:14px;background:var(--card2);border:1.5px solid var(--line);margin-top:9px;font-size:15px;transition:background .15s}
+.opt.right{background:#0f3d27;border-color:var(--acc)}
+.opt.wrong{background:#43141c;border-color:var(--bad)}
+.opt:disabled{opacity:1}
+.q{font-size:18px;font-weight:650;margin:6px 0 4px}
+.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:20px;background:#22305e;color:#b9c6ff;margin-right:5px}
+.expl{margin-top:12px;padding:12px;border-radius:12px;background:#101836;border-left:3px solid var(--acc2);font-size:14px}
+.ans{font-size:15px}
+.ans b{color:#c9ffdf}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}
+.chip{white-space:nowrap;padding:7px 12px;border-radius:20px;background:var(--card2);border:1px solid var(--line);font-size:13px}
+.chip.on{background:var(--acc2);color:#04131f;font-weight:700;border-color:var(--acc2)}
+.rqrow{display:flex;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line);width:100%;background:none;text-align:left}
+.rqrow .num{min-width:30px;height:30px;border-radius:9px;background:var(--card2);display:grid;place-items:center;font-weight:800;font-size:13px}
+.rqrow .t{flex:1;font-size:14px}
+.stars{color:var(--gold);font-size:13px;letter-spacing:1px;white-space:nowrap}
+.kp{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:var(--card2);margin-top:7px;border:1.5px solid var(--line);width:100%;text-align:left;font-size:14px}
+.kp.on{border-color:var(--acc);background:#0f3324}
+.kp .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--mut);flex:none;display:grid;place-items:center;font-size:14px}
+.kp.on .box{background:var(--acc);border-color:var(--acc);color:#04220f}
+textarea,input[type=text],input[type=number]{width:100%;background:#0e1430;color:var(--txt);border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+.hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.back{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}
+.stat{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.meter{height:7px;background:#0e1430;border-radius:7px;overflow:hidden;margin-top:4px}.meter i{display:block;height:100%;background:var(--acc2)}
+.flash{min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:22px;font-weight:700;padding:24px;cursor:pointer;perspective:800px}
+.flash.back{font-size:17px;font-weight:500;color:#c9ffdf}
+.sprite{animation:bob 2.4s ease-in-out infinite;transform-origin:50% 90%}
+.sprite.happy{animation:hop .5s ease}
+.sprite.sad{animation:shake .45s ease}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes hop{30%{transform:translateY(-16px) scale(1.06)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.flame{animation:flick .35s infinite alternate}
+@keyframes flick{to{opacity:.55;transform:scaleY(1.08)}}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 70px);transform:translateX(-50%);background:#1d2a5c;border:1px solid var(--acc2);padding:10px 16px;border-radius:14px;font-weight:700;z-index:50;animation:tin 2.4s forwards;white-space:nowrap;font-size:14px}
+@keyframes tin{0%{opacity:0;transform:translate(-50%,-10px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.xpfloat{position:fixed;font-weight:900;color:var(--acc);z-index:60;pointer-events:none;animation:up 1s forwards;font-size:20px;text-shadow:0 0 10px #39ff8866}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+.conf{position:fixed;top:-10px;width:9px;height:14px;z-index:70;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.lvlup{position:fixed;inset:0;background:rgba(5,8,20,.88);z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.lvlup h1{font-size:34px;color:var(--gold)}
+.hp{height:16px;border-radius:9px;background:#2a0f18;overflow:hidden;border:1px solid #7a2a4a}.hp i{display:block;height:100%;background:linear-gradient(90deg,#ff5d6c,#ff9a5d);transition:width .4s}
+.hearts{font-size:20px;letter-spacing:2px}
+.badge{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.badge .bi{font-size:28px;width:42px;text-align:center}.badge.off{opacity:.35;filter:grayscale(1)}
+pre{white-space:pre;overflow-x:auto;background:#0e1430;padding:8px;border-radius:8px;color:#c9ffdf}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.sol{font-size:14px;line-height:1.6}
+.pill{display:inline-block;padding:2px 8px;border-radius:8px;background:#22305e;font-size:12px;margin-left:4px}
+.gelwrap{display:flex;justify-content:center;margin:8px 0}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="main"></div>
+<script>
+const APP_VERSION = '1.0.0';
+// ===================== CONTENT =====================
+const SECTIONS = {
+  sol: "Solutions & Dilutions",
+  gel: "Gel Electrophoresis",
+  pcr: "PCR",
+  pv92: "PV92 Lab & Extraction",
+  gen: "Introns, SINEs & Alu",
+  qpcr: "RT-PCR & qPCR"
+};
+
+// ---- The 58 review-sheet questions (the holy grail) ----
+// k = key points the grader is looking for (used for self-grading)
+const RQ = [
+{n:1,s:"sol",q:"What is molarity? How is it calculated?",
+a:`<b>Molarity (M)</b> = <b>moles of solute per liter of solution</b> (mol/L).<br><br>
+<b>M = moles ÷ liters of solution</b><br>
+To find grams to weigh out: <b>mass (g) = molarity (mol/L) × volume (L) × molar mass (g/mol)</b>.<br>
+Don't forget mL → L (÷1000).`,
+k:["Moles of solute per liter of solution","M = mol ÷ L (units mol/L)","Mass = M × L × molar mass to make one"]},
+
+{n:2,s:"sol",q:"How much solute (g) is needed to prepare 3.00 L of 2.10 M NaCl (molar mass 58.44 g/mol)?",
+a:`mass = M × V × MM<br>= 2.10 mol/L × 3.00 L × 58.44 g/mol<br>= <b>368 g NaCl</b> (368.17)<br><br>
+Then dissolve the 368 g in water and bring the total volume to 3.00 L.`,
+k:["Set up mass = M × V × molar mass","2.10 × 3.00 × 58.44","≈ 368 g (correct units / sig figs)"]},
+
+{n:3,s:"sol",q:"How much 3.50 M HCl is needed to make 50.0 mL of 1.50 M HCl? Describe how to make it.",
+a:`C₁V₁ = C₂V₂ → (3.50 M)(V₁) = (1.50 M)(50.0 mL)<br>V₁ = 75.0 ÷ 3.50 = <b>21.4 mL of 3.50 M HCl</b><br><br>
+Water = 50.0 − 21.4 = <b>28.6 mL dH₂O</b>.<br>
+Procedure: measure ~28.6 mL water into a container, then measure 21.4 mL of the stock with a graduated cylinder/pipette and add it (acid into water), mix, and label (1.50 M HCl, date, initials).`,
+k:["Used C₁V₁ = C₂V₂","V₁ = 21.4 mL of stock","Add 28.6 mL water to reach 50.0 mL total","Mix and label (acid added to water)"]},
+
+{n:4,s:"sol",q:"Differentiate between serial and parallel dilutions. When is one better than the other?",
+a:`<b>Parallel dilution:</b> every dilution is made <b>directly from the stock</b> (each one independent) by adding solvent.<br>
+<b>Serial dilution:</b> each dilution is made <b>from the previous dilution</b> (a chain: stock → 1 → 2 → 3).<br><br>
+<b>Use serial</b> when the concentration change is <b>so large</b> it can't be done accurately in one step (you'd need a tiny, unmeasurable volume of stock), or when you need <b>several dilutions of the same factor</b> (e.g., 1:10, 1:10, 1:10).<br>
+<b>Use parallel</b> when you only need one or a few dilutions of modest size — and errors don't carry over, because in a serial dilution <b>a mistake early on propagates into every later tube</b>.`,
+k:["Parallel = each made directly from stock","Serial = each made from the previous dilution","Serial when change is too large for one step / many same-factor dilutions","Parallel avoids errors carrying through the chain"]},
+
+{n:5,s:"sol",q:"700. mL of H₂O is added to 150 mL of 0.750 M solution. What is the new molarity?",
+a:`Final volume = 150 + 700 = <b>850 mL</b> (the trap is using 700!).<br>
+C₂ = C₁V₁ ÷ V₂ = (0.750)(150) ÷ 850 = <b>0.132 M</b>`,
+k:["V₂ = total volume 850 mL (not 700)","C₂ = (0.750 × 150)/850","= 0.132 M"]},
+
+{n:6,s:"sol",q:"Describe a serial dilution to make ≥0.900 mL each of 1.00 M, 0.100 M, 0.0100 M and 0.00100 M from a 10.0 M stock.",
+a:`Each step is a <b>1:10 dilution</b> (C₁V₁ = C₂V₂: 10.0 × V₁ = 1.00 × 1.000 mL → V₁ = 0.100 mL).<br><br>
+Label 4 tubes and put <b>0.900 mL dH₂O</b> in each.<br>
+1. 0.100 mL of 10.0 M stock → tube 1, mix = <b>1.00 M</b> (1.000 mL)<br>
+2. 0.100 mL from tube 1 → tube 2, mix = <b>0.100 M</b><br>
+3. 0.100 mL from tube 2 → tube 3, mix = <b>0.0100 M</b><br>
+4. 0.100 mL from tube 3 → tube 4, mix = <b>0.00100 M</b><br><br>
+Tubes 1–3 end with 0.900 mL (you removed 0.100 mL), tube 4 has 1.000 mL — all ≥ 0.900 mL. Use a fresh tip each transfer and mix before moving on.`,
+k:["Each step is 1:10 (0.100 mL into 0.900 mL)","Each new tube made from the PREVIOUS tube","Correct 4 concentrations in order","Volumes left are ≥ 0.900 mL (fresh tip, mix)"]},
+
+{n:7,s:"sol",q:"Describe a serial dilution to make ≥100. mL each of 1.00 M, 0.500 M and 0.250 M from a 2.00 M stock.",
+a:`Each step is a <b>1:2 dilution</b> (half stock/previous, half water).<br><br>
+1. <b>100 mL of 2.00 M stock + 100 mL dH₂O</b> → 200 mL of <b>1.00 M</b><br>
+2. Take <b>100 mL of the 1.00 M + 100 mL dH₂O</b> → 200 mL of <b>0.500 M</b> (100 mL of 1.00 M left)<br>
+3. Take <b>100 mL of the 0.500 M + 100 mL dH₂O</b> → 200 mL of <b>0.250 M</b> (100 mL of 0.500 M left)<br><br>
+Check with C₁V₁ = C₂V₂: (2.00)(100) = (1.00)(200) ✓`,
+k:["Each step is a 1:2 dilution","Equal volumes of previous solution + water","Make extra (200 mL) so 100 mL remains after transfer","Correct order 1.00 → 0.500 → 0.250 M"]},
+
+{n:8,s:"gel",q:"What is agarose gel electrophoresis used for?",
+a:`To <b>separate DNA (and RNA) fragments by size</b> so they can be <b>analyzed/visualized</b> — e.g., checking PCR products, estimating fragment size against a ladder, and genotyping (like PV92).`,
+k:["Separates nucleic acid fragments","By size","To analyze/identify/estimate size (e.g., PCR products)"]},
+
+{n:9,s:"gel",q:"What factors affect the rate of migration of DNA through an agarose gel?",
+a:`• <b>Size of the DNA</b> (most important — smaller = faster)<br>
+• <b>Agarose concentration</b> (higher % = smaller pores = slower)<br>
+• <b>Strength of the electric field / voltage</b> (higher = faster)<br>
+• <b>Running time</b> (affects how far bands go)<br>
+• Also: DNA shape/conformation (supercoiled vs linear) and buffer.`,
+k:["Fragment size (most important)","Agarose concentration","Voltage / electric field strength","Run time (or DNA shape/buffer)"]},
+
+{n:10,s:"gel",q:"What charge does DNA have?",a:`<b>Negative</b> — so it is attracted toward the <b>positive</b> electrode.`,k:["Negative"]},
+
+{n:11,s:"gel",q:"Where does the charge on DNA come from?",
+a:`The <b>phosphate groups</b> in the <b>sugar-phosphate backbone</b>. Each phosphate (in the phosphodiester bonds) carries a negative charge, so the charge is spread evenly along the molecule.`,
+k:["Phosphate groups","In the sugar-phosphate backbone"]},
+
+{n:12,s:"gel",q:"What is the function of agarose in gel electrophoresis?",
+a:`Agarose (a polysaccharide/complex carbohydrate from seaweed) forms a <b>porous matrix</b> that acts like a <b>molecular sieve</b>. Small fragments slip through the pores easily; large fragments get slowed down — this is what separates DNA <b>by size</b>. It also forms the wells that hold the samples.`,
+k:["Porous matrix / molecular sieve","Larger fragments slowed more → separates by size"]},
+
+{n:13,s:"gel",q:"What is the function of SYBR Green in DNA agarose gel electrophoresis?",
+a:`DNA is invisible in a gel. <b>SYBR Green</b> is a <b>fluorescent stain that binds double-stranded DNA</b>; under <b>UV or blue light</b> the bound dye <b>fluoresces bright green</b>, letting you <b>see the bands</b>. (Safer alternative to ethidium bromide.)`,
+k:["Fluorescent DNA stain","Binds dsDNA","Glows under UV/blue light so bands are visible"]},
+
+{n:14,s:"gel",q:"What types of DNA molecules migrate fastest through an agarose gel? Why?",
+a:`The <b>smallest (shortest, fewest bp)</b> fragments. All DNA has about the same charge-to-mass ratio, so the pulling force per mass is equal — but small molecules <b>fit through the pores of the agarose matrix more easily</b> (less friction), while big ones get tangled and slowed.`,
+k:["Smallest / shortest fragments","They pass through pores more easily (sieve)","Charge per length is the same, so size decides"]},
+
+{n:15,s:"gel",q:"How does the process of gel electrophoresis separate DNA fragments?",
+a:`1. DNA samples are loaded into <b>wells at the negative (black) end</b> of the gel, which sits in buffer.<br>
+2. An <b>electric current</b> is applied.<br>
+3. DNA is <b>negatively charged</b>, so it migrates toward the <b>positive (red) electrode</b>.<br>
+4. The agarose acts as a <b>sieve</b>: smaller fragments move faster/farther, larger ones slower.<br>
+5. Fragments of the same size travel together and form <b>bands</b>; stained with SYBR Green to see them.`,
+k:["Current applied; DNA is negative","Moves toward the positive electrode","Agarose sieve: small move faster/farther","Same-size fragments form bands"]},
+
+{n:16,s:"gel",q:"What is the purpose of adding tracking/loading dye to DNA samples before running them?",
+a:`• <b>Glycerol</b> (dense) makes the sample <b>heavier than buffer so it sinks into the well</b> instead of floating away.<br>
+• <b>Colored tracking dyes</b> let you <b>see the sample while loading</b> and <b>monitor how far the run has gone</b> (they co-migrate with fragments of certain sizes) so you can stop before DNA runs off the gel.<br>
+• Loading dye does <b>NOT stain the DNA</b>.`,
+k:["Dense (glycerol) so sample sinks into the well","Color to see loading","Monitor run progress so DNA doesn't run off","Does not stain the DNA"]},
+
+{n:17,s:"gel",q:"Why do we use a marker or DNA ladder when running DNA fragments?",
+a:`A ladder is a mix of <b>DNA fragments of known sizes</b>. Running it alongside the samples lets you <b>compare and estimate the size (bp)</b> of unknown fragments by seeing which ladder bands they line up between. It also confirms the gel ran correctly.`,
+k:["Fragments of known size","Compare to estimate sizes of unknown bands"]},
+
+{n:18,s:"gel",q:"What is the function of: agarose, buffer, loading dye, DNA marker/ladder, and electrical current?",
+a:`• <b>Agarose:</b> porous matrix/sieve that separates fragments by size.<br>
+• <b>Buffer (1X TAE):</b> contains <b>ions that conduct the current</b>, maintains <b>pH</b>, and keeps the gel covered (doesn't dry/overheat).<br>
+• <b>Loading dye:</b> dense so sample sinks into well + colored to load and track progress.<br>
+• <b>Ladder/marker:</b> known sizes for comparison → estimate fragment size.<br>
+• <b>Electric current:</b> provides the force that pulls negatively charged DNA toward the positive electrode.`,
+k:["Agarose = sieve/matrix","Buffer = conducts current (ions) + keeps pH","Loading dye = sink + track","Ladder = known sizes","Current = moves DNA toward +"]},
+
+{n:19,s:"gel",q:"How much agarose is needed to make a 50.0 mL 1.00% (m/v) agarose TAE gel?",
+a:`% m/v = (g agarose ÷ mL gel) × 100<br>1.00% = x ÷ 50.0 mL × 100 → <b>x = 0.500 g agarose</b>`,
+k:["% m/v = g/mL × 100","0.500 g"]},
+
+{n:20,s:"gel",q:"Describe how you would prepare the gel above (50.0 mL, 1.00%) in lab. Be specific.",
+a:`1. <b>Mass 0.500 g agarose</b> on a weigh boat with an electronic balance.<br>
+2. Add it to a flask with <b>50.0 mL of 1X TAE buffer</b> (measured with a graduated cylinder).<br>
+3. <b>Heat/boil</b> (microwave), swirling, until the solution is <b>completely clear</b> (agarose dissolved).<br>
+4. Let it cool to about 55–60 °C (can hold the flask comfortably); add stain if your class stains in-gel.<br>
+5. <b>Pour into a sealed casting tray with the comb</b> in place.<br>
+6. <b>Let it solidify</b> (~20 min), then carefully remove the comb to leave the <b>wells</b>.<br>
+7. Place in the chamber with wells at the <b>negative (black) end</b> and cover with 1X TAE.`,
+k:["Mass 0.500 g agarose","Add to 50.0 mL 1X TAE","Boil until clear","Pour into casting tray with comb","Solidify, remove comb (wells at − end)"]},
+
+{n:21,s:"gel",q:"How would you prepare 1500.0 mL of 1X TAE buffer from a 50X stock?",
+a:`C₁V₁ = C₂V₂ → (50X)(V₁) = (1X)(1500.0 mL)<br>V₁ = <b>30.0 mL of 50X TAE</b><br>
+Add <b>1470.0 mL dH₂O</b> (1500.0 − 30.0). Mix and label.`,
+k:["C₁V₁ = C₂V₂ with X units","30.0 mL of 50X","+ 1470.0 mL water"]},
+
+{n:22,s:"gel",q:"Towards which electrical pole does DNA migrate? Why?",
+a:`Toward the <b>positive pole (anode, red)</b> — because DNA is <b>negatively charged</b> (phosphate backbone) and opposite charges attract. "Run to red."`,
+k:["Positive (red) electrode","Because DNA is negative / opposites attract"]},
+
+{n:23,s:"gel",q:"Why might a biotechnologist use a more concentrated agarose gel? A less concentrated gel?",
+a:`<b>More concentrated</b> (e.g., 3–4%) → <b>smaller pores</b> → better <b>resolution of small fragments</b> (can separate fragments that are close in size; 4% can separate fragments only ~4 bp apart).<br>
+<b>Less concentrated</b> (e.g., 0.8–1%) → <b>larger pores</b> → used for <b>large fragments</b>, which would barely move in a dense gel (also runs faster).`,
+k:["More concentrated = smaller pores","→ better resolution of small/similar fragments","Less concentrated = bigger pores for large fragments"]},
+
+{n:24,s:"pcr",q:"What does PCR stand for?",a:`<b>Polymerase Chain Reaction</b>`,k:["Polymerase Chain Reaction"]},
+
+{n:25,s:"pcr",q:"What is the overall function/purpose of PCR?",
+a:`To <b>amplify</b> (make millions–billions of copies of) a <b>specific target DNA sequence</b> in a tube (<b>in vitro</b>), starting from only a <b>tiny amount of DNA</b>. Each cycle doubles the target.`,
+k:["Amplify / copy DNA","A specific target sequence","From a small starting amount (in vitro)"]},
+
+{n:26,s:"pcr",q:"What are the 4 necessary reagents for a PCR reaction?",
+a:`1. <b>Template DNA</b><br>2. <b>Primers</b> (forward + reverse)<br>3. <b>Taq DNA polymerase</b><br>4. <b>dNTPs</b> (A, T, C, G nucleotides)<br>
+<i>(The master mix also has buffer and Mg²⁺, the cofactor Taq needs.)</i>`,
+k:["Template DNA","Primers","Taq polymerase","dNTPs"]},
+
+{n:27,s:"pcr",q:"What are the functions of each of the four reagents in PCR?",
+a:`• <b>Template DNA</b> – contains the <b>target sequence</b> to be copied (e.g., your genomic DNA).<br>
+• <b>Primers</b> – short single-stranded DNA (oligonucleotides) complementary to the sequences <b>flanking the target</b>; they define what gets copied and give the polymerase a <b>3′ end to start building from</b>.<br>
+• <b>Taq DNA polymerase</b> – <b>heat-stable enzyme that builds the new strand</b> by adding nucleotides to the primer's 3′ end.<br>
+• <b>dNTPs</b> – the <b>building blocks</b> (A, T, C, G) added complementary to the template.`,
+k:["Template = has the target to copy","Primers = flank target, starting point for polymerase","Taq = heat-stable, synthesizes new strand","dNTPs = building blocks"]},
+
+{n:28,s:"pcr",q:"Why is Taq polymerase called \"Taq\"?",
+a:`It was isolated from <b><i>Thermus aquaticus</i></b> (<b>T</b>hermus <b>aq</b>uaticus), a <b>thermophilic bacterium</b> living in hot springs/steam vents in <b>Yellowstone</b>. That's why its enzyme is <b>heat-stable</b>.`,
+k:["Thermus aquaticus","Thermophilic (hot-spring) bacterium → heat-stable"]},
+
+{n:29,s:"pcr",q:"Why do nucleotides used in PCR have to be triphosphates?",
+a:`When Taq adds a dNTP, it <b>cleaves off two phosphates</b> (pyrophosphate). Breaking those high-energy bonds <b>provides the energy to form the new phosphodiester bond</b>. The one remaining phosphate becomes part of the new strand's <b>sugar-phosphate backbone</b>.`,
+k:["Two phosphates are cleaved off","Releases energy to form the phosphodiester bond","Remaining phosphate becomes part of backbone"]},
+
+{n:30,s:"pcr",q:"What is a thermal cycler (thermocycler / PCR machine)?",
+a:`An automated machine with an <b>aluminum block that rapidly heats and cools</b> the PCR tubes, cycling through the <b>three PCR temperatures</b> (≈94, 50–60, 72 °C) over and over (~30–40 cycles).`,
+k:["Machine that rapidly heats and cools","Cycles through the 3 PCR temperatures repeatedly"]},
+
+{n:31,s:"pcr",q:"How much DNA template is needed for a PCR reaction (minimum in theory)?",
+a:`In theory, <b>a single copy (one molecule)</b> of the template/target sequence — PCR doubles it every cycle (2ⁿ). In practice we use "minute quantities."`,
+k:["One copy / single molecule"]},
+
+{n:32,s:"pcr",q:"Where do primers anneal? How does this allow isolation and amplification of a target sequence?",
+a:`Primers anneal (hybridize by complementary base pairing) to the sequences <b>flanking each end of the target</b> — the <b>forward primer on one strand</b> and the <b>reverse primer on the opposite strand</b>, with their <b>3′ ends pointing toward each other</b>.<br><br>
+Because Taq can only extend from a primer, <b>only the DNA between the two primers gets copied</b>. Newly made strands contain primer sites too, so that exact region gets copied exponentially while the rest of the genome doesn't → the target is <b>isolated and amplified</b>.`,
+k:["Anneal to sequences flanking the target","On opposite strands, 3′ ends facing each other","Polymerase only copies between primers","Target amplified exponentially, rest isn't"]},
+
+{n:33,s:"pcr",q:"Would any kind of DNA polymerase work for PCR? Why or why not?",
+a:`<b>No.</b> The polymerase must be <b>heat-stable (thermostable)</b> to survive the repeated <b>~94 °C denaturation</b> step. A normal polymerase (human, <i>E. coli</i>) would <b>denature</b> in the first cycle and you'd have to add fresh enzyme every cycle. Taq works best at ~72 °C.`,
+k:["No — needs heat-stable polymerase","Normal polymerase denatures at 94 °C","Would have to be re-added each cycle"]},
+
+{n:34,s:"pcr",q:"How is DNA melted/separated in PCR?",
+a:`By <b>heating to ~94 °C</b> (denaturing). The heat <b>breaks the hydrogen bonds</b> between complementary bases, separating the double helix into <b>two single strands</b>. (Covalent backbone bonds are NOT broken.)`,
+k:["Heat to ~94 °C","Breaks hydrogen bonds between bases","dsDNA → two single strands"]},
+
+{n:35,s:"pcr",q:"Expression for # of PCR products after n cycles starting with 1 copy?",
+a:`<b>2ⁿ</b> &nbsp;(e.g., 30 cycles → 2³⁰ ≈ 1.07 billion copies)`,k:["2ⁿ"]},
+
+{n:36,s:"pcr",q:"Expression for # of PCR products after n cycles starting with 3 copies?",
+a:`<b>3 × 2ⁿ</b> &nbsp;(each of the 3 copies doubles every cycle)`,k:["3 × 2ⁿ"]},
+
+{n:37,s:"pcr",q:"What is an oligonucleotide?",
+a:`A <b>short, single-stranded chain of nucleotides</b> ("oligo" = few) — usually a few to ~30 bases. <b>PCR primers are oligonucleotides</b> (typically 15–30 nucleotides long), made synthetically in the lab.`,
+k:["Short chain of nucleotides","Single-stranded; primers are oligos (~15–30 nt)"]},
+
+{n:38,s:"pcr",q:"What are the 3 temperature steps in a PCR cycle?",
+a:`1. <b>Denaturing</b><br>2. <b>Annealing / Hybridization</b><br>3. <b>Extension / Elongation</b>`,k:["Denaturing","Annealing","Extension"]},
+
+{n:39,s:"pcr",q:"Approximate temperature of each step?",
+a:`• Denaturing: <b>~94 °C</b><br>• Annealing: <b>~50–60 °C</b> (55 °C on the slide; 60 °C in the PV92 lab)<br>• Extension: <b>~72 °C</b> (Taq's optimum)`,
+k:["94 °C","50–60 °C","72 °C"]},
+
+{n:40,s:"pcr",q:"What happens during each step of a PCR cycle? Be specific.",
+a:`<b>1. Denaturing (~94 °C):</b> heat breaks the <b>hydrogen bonds</b>; double-stranded template separates into <b>single strands</b>.<br>
+<b>2. Annealing (~50–60 °C):</b> temperature drops so the <b>primers hydrogen-bond (hybridize)</b> to their complementary sequences <b>flanking the target</b> on each single strand.<br>
+<b>3. Extension (~72 °C):</b> <b>Taq polymerase</b> binds at the primer and adds complementary <b>dNTPs to the primer's 3′ end</b> (5′→3′), building new strands. Result: the target is <b>doubled</b>, and the new dsDNA serves as template for the next cycle.`,
+k:["Denature: H-bonds break, strands separate","Anneal: primers bind complementary flanking sequences","Extend: Taq adds dNTPs to 3′ end of primer","Amount of target doubles each cycle"]},
+
+{n:41,s:"pv92",q:"Differentiate between the supernatant and the pellet from centrifugation.",
+a:`• <b>Pellet:</b> the <b>dense solid packed at the bottom</b> of the tube (heavier stuff — cells, debris, Chelex beads).<br>
+• <b>Supernatant:</b> the <b>liquid above the pellet</b> (lighter/dissolved stuff).<br><br>
+PV92: after spinning the saline rinse, the <b>pellet = your cheek cells</b> (keep it, pour off saline supernatant). After boiling with Instagene and spinning again, the <b>supernatant contains your DNA</b> (used for PCR); beads/debris are in the pellet.`,
+k:["Pellet = solid at the bottom","Supernatant = liquid on top","PV92 example (cells in pellet first; DNA in supernatant after boiling)"]},
+
+{n:42,s:"pv92",q:"What is the function of the chelating agent used in the DNA extraction protocol?",
+a:`The <b>Instagene matrix</b> contains <b>Chelex beads</b> — a chelating agent (binds metal ions). They <b>bind divalent cations like Mg²⁺</b>. Mg²⁺ is a <b>cofactor for DNases</b> (nucleases) that would <b>degrade the DNA</b>, so removing it protects your DNA.<br>
+That's also why the beads must be <b>pelleted and left behind</b> before PCR: they'd steal the Mg²⁺ that <b>Taq needs</b>.`,
+k:["Chelex beads bind divalent cations (Mg²⁺)","Mg²⁺ is a cofactor for DNases","Prevents DNA from being degraded","Beads must stay out of PCR (Taq needs Mg²⁺)"]},
+
+{n:43,s:"pv92",q:"How are cells lysed open at 100 °C?",
+a:`Boiling at 100 °C <b>ruptures the cell and nuclear membranes</b> (heat disrupts the lipid bilayer and denatures proteins), so the cells burst and <b>release their DNA</b> into the solution. The heat also helps inactivate DNases.`,
+k:["Heat ruptures/breaks the cell (and nuclear) membranes","DNA is released into solution"]},
+
+{n:44,s:"pv92",q:"What is the target sequence of the PV92 PCR reaction?",
+a:`An <b>Alu element (insertion, ~300 bp)</b> located in an <b>intron</b> of the <b>PV92 region</b>. The primers bracket a region that is <b>641 bp without</b> the Alu insert or <b>941 bp with</b> it.`,
+k:["Alu insertion/element","In an intron in the PV92 region","641 bp (no Alu) vs 941 bp (Alu)"]},
+
+{n:45,s:"pv92",q:"On which chromosome is it located?",a:`<b>Chromosome 16</b>`,k:["Chromosome 16"]},
+
+{n:46,s:"pcr",q:"Why is precise-length double-stranded target DNA not formed until cycle 3?",
+a:`Taq has <b>no stop signal</b> — it keeps extending until it falls off.<br><br>
+<b>Cycle 1:</b> primers bind the long original strands; new strands start at the primer but <b>run past the end of the target</b> → <b>longer-than-target</b> strands (only one end is defined).<br>
+<b>Cycle 2:</b> those cycle-1 strands become templates. Copying them <b>stops at their 5′ end (the primer end)</b>, so the first <b>exact-length single strands</b> appear — but they're paired with longer strands.<br>
+<b>Cycle 3:</b> the exact-length strands are used as templates, and their copies are exact length on both ends → <b>first exact-length double-stranded DNA</b> (2 of the 8 molecules).<br><br>
+After that, exact-length products increase exponentially and quickly dominate (after ~20 cycles almost everything is the pure amplicon).
+<pre style="font-size:11px;line-height:1.3;margin-top:8px">Cycle 1:  ══════════════  original
+           ▶────────────→ (too long)
+Cycle 2:  ▶────────────→  template
+          ←────◀          exact! (but paired w/ long)
+Cycle 3:  ▶────◀ + ▶────◀  exact dsDNA ✓</pre>`,
+k:["Taq doesn't stop at the end of the target","Cycle 1 strands are longer than target","Cycle 2 makes first exact-length single strands","Cycle 3: exact-length strands copied → exact dsDNA"]},
+
+{n:47,s:"gen",q:"Explain the difference between an intron and an exon.",
+a:`Both are transcribed into pre-mRNA in eukaryotes.<br>
+• <b>Introns</b> = <b>intervening, non-coding</b> sequences that are <b>spliced out</b> of the RNA in the nucleus.<br>
+• <b>Exons</b> = <b>expressed (coding)</b> sequences that are <b>spliced together</b> to form mature mRNA, which is translated into protein.`,
+k:["Intron = non-coding, spliced out","Exon = coding/expressed, spliced together into mRNA","Splicing happens in the nucleus"]},
+
+{n:48,s:"gen",q:"What is a SINE?",
+a:`<b>S</b>hort <b>I</b>nterspersed <b>N</b>uclear <b>E</b>lement — a <b>short, repetitive DNA sequence</b> that has been <b>randomly inserted</b> (copied and pasted) throughout the genome, often <b>within introns</b>, over millions of years. Alu is a SINE.`,
+k:["Short Interspersed Nuclear Element","Short repetitive sequence randomly inserted (often in introns)"]},
+
+{n:49,s:"gen",q:"What are the characteristics of the Alu sequence?",
+a:`• A type of <b>SINE</b><br>• About <b>300 bp</b> long<br>• Repeated <b>~500,000 times</b> in the human genome (one copy at a time)<br>
+• <b>Randomly inserted</b> over millions of years, often in <b>introns</b><br>• <b>Origin and function unknown</b> — doesn't code for a protein<br>
+• Some (like PV92's) are <b>dimorphic</b> (present in some people, absent in others) → useful for studying genetic variation/relatedness.`,
+k:["SINE, ~300 bp","~500,000 copies","Randomly inserted, in introns, no known function","Some are dimorphic → genetic variation"]},
+
+{n:50,s:"gen",q:"Why is it called an Alu sequence? Does it code for anything? How long is it?",
+a:`Named for the <b>AluI restriction enzyme recognition site</b> found in the sequence. It does <b>not code for anything</b> (no known protein/function). Length ≈ <b>300 bp</b>.`,
+k:["AluI restriction enzyme site","Doesn't code for anything","~300 bp"]},
+
+{n:51,s:"gen",q:"Approximately how many Alu elements are there in humans?",
+a:`<b>~500,000</b> copies (class answer). <i>Fun fact: newer estimates are over a million — but write 500,000 on the test.</i>`,k:["~500,000"]},
+
+{n:52,s:"qpcr",q:"Differentiate between PCR, RT-PCR, and qPCR.",
+a:`• <b>PCR</b> – amplifies a target <b>DNA</b> sequence; product checked at the end (e.g., on a gel).<br>
+• <b>RT-PCR</b> (reverse transcription PCR) – starts with <b>RNA</b>: <b>reverse transcriptase</b> first converts mRNA → <b>cDNA</b>, which is then amplified by PCR.<br>
+• <b>qPCR</b> (quantitative / real-time PCR) – <b>measures fluorescence every cycle</b> as product forms, so you can <b>quantify how much target</b> was in the starting sample (in real time, no gel needed).`,
+k:["PCR = amplify DNA","RT-PCR = RNA → cDNA with reverse transcriptase, then PCR","qPCR = fluorescence measured each cycle to quantify"]},
+
+{n:53,s:"qpcr",q:"What is reverse transcriptase? How is it used in RT-PCR?",
+a:`An enzyme (from <b>retroviruses</b>, like HIV) that <b>makes DNA from an RNA template</b> (RNA → DNA, "backwards" from transcription).<br>
+In RT-PCR it converts <b>mRNA into cDNA</b>; Taq can't copy RNA, so the cDNA becomes the <b>template</b> for the PCR.`,
+k:["Enzyme that makes DNA from RNA","Converts mRNA → cDNA","cDNA is then the PCR template"]},
+
+{n:54,s:"qpcr",q:"What is cDNA?",
+a:`<b>Complementary DNA</b> — DNA synthesized <b>from an mRNA template by reverse transcriptase</b>. Because it's copied from mature (spliced) mRNA, it <b>has no introns</b>.`,
+k:["Complementary DNA","Made from mRNA by reverse transcriptase","No introns"]},
+
+{n:55,s:"qpcr",q:"What is qPCR used for?",
+a:`To <b>quantify</b> (measure the amount of) a specific DNA sequence in a sample in real time — e.g., <b>viral load</b>/infection testing (COVID), detecting pathogens, and (with RT) measuring <b>gene expression</b>.`,
+k:["Quantify amount of a specific DNA","Examples: viral/bacterial detection, gene expression"]},
+
+{n:56,s:"qpcr",q:"How is DNA quantitated in qPCR?",
+a:`A <b>fluorescent dye</b> (e.g., SYBR Green, which binds dsDNA) or probe gives off fluorescence <b>proportional to the amount of PCR product</b>. The machine <b>measures fluorescence every cycle</b>.<br>
+The <b>Ct (threshold cycle)</b> is the cycle where fluorescence crosses a set threshold. <b>More starting DNA → lower Ct</b> (reaches threshold sooner). Each 1-cycle difference ≈ <b>2× difference</b> in starting amount. Compare to a standard curve/known samples.`,
+k:["Fluorescent dye binds product; signal ∝ amount","Measured every cycle (real time)","Ct: lower Ct = more starting DNA","1 Ct ≈ 2-fold difference"]},
+
+{n:57,s:"qpcr",q:"What is RT-qPCR? How can it quantitate the amount of RNA transcript?",
+a:`<b>Reverse transcription + quantitative PCR</b>: RNA is first converted to <b>cDNA</b> by reverse transcriptase, then the cDNA is amplified by <b>qPCR</b> with fluorescence measured each cycle.<br>
+Since the amount of cDNA made reflects the amount of <b>mRNA</b> in the sample, the <b>Ct value</b> tells you how much of that specific <b>RNA transcript</b> was present (lower Ct = more transcript).`,
+k:["RT converts RNA → cDNA, then qPCR","cDNA amount reflects mRNA amount","Ct value measures transcript amount (lower = more)"]},
+
+{n:58,s:"qpcr",q:"How can RT-qPCR data be used to study gene expression?",
+a:`The more a gene is expressed, the <b>more mRNA</b> it makes. RT-qPCR measures that mRNA, so you can <b>compare Ct values for a gene between samples</b> (e.g., treated vs. untreated, tumor vs. normal tissue, different times).<br>
+Lower Ct → <b>higher expression</b>. Results are normalized to a <b>reference ("housekeeping") gene</b> that's expressed steadily, and the difference gives <b>fold change</b> (each Ct ≈ 2×; e.g., 3 Ct lower = 2³ = 8× more expression).`,
+k:["More expression = more mRNA","Compare Ct between samples/conditions","Lower Ct = higher expression (≈2× per cycle)","Normalize to a reference/housekeeping gene"]}
+];
+
+// ---- MCQ bank: [tag, reviewQ#, question, CORRECT, wrong1, wrong2, wrong3, explanation]
+// (options get shuffled at runtime; distractors are written to be as specific as the answer)
+const MCQ = [
+["sol",1,"Molarity is defined as…","moles of solute per liter of solution","grams of solute per liter of solution","moles of solute per kilogram of solvent","grams of solute per 100 mL of solution","Molarity = mol solute ÷ L of SOLUTION. (mol/kg solvent is molality — different thing.)"],
+["sol",1,"Which setup gives the grams needed to make a solution of known molarity?","molarity × volume (L) × molar mass","molarity × molar mass ÷ volume (L)","volume (L) × molar mass ÷ molarity","molarity ÷ (volume × molar mass)","mass = M × V(L) × MM. The units cancel: (mol/L)(L)(g/mol) = g."],
+["sol",2,"Grams of NaCl (58.44 g/mol) needed for 250. mL of 0.400 M?","5.84 g","5844 g","23.4 g","1.46 g","0.400 × 0.250 L × 58.44 = 5.84 g. 5844 g = forgot mL→L; 23.4 g = ignored volume."],
+["sol",2,"How many grams of NaOH (40.0 g/mol) make 100 mL of 1 M NaOH?","4 g","40 g","400 g","0.4 g","1.0 mol/L × 0.1 L × 40 g/mol = 4 g (the lab packet's own example)."],
+["sol",3,"In C₁V₁ = C₂V₂, V₁ represents…","the volume of stock you measure out","the final volume of the diluted solution","the volume of water you add","the total volume of the stock bottle","V₁ = volume taken FROM the stock. Water added = V₂ − V₁."],
+["sol",3,"How much 3.50 M HCl is needed for 50.0 mL of 1.50 M HCl?","21.4 mL","117 mL","28.6 mL","10.5 mL","V₁ = (1.50)(50.0)/3.50 = 21.4 mL. 28.6 mL is the WATER you add."],
+["sol",3,"Units of V₁ and V₂ in C₁V₁ = C₂V₂ must be…","the same as each other, any volume unit","liters, always","mL for V₁ and L for V₂","moles, since it is a molar equation","Any volume unit works as long as both match (the packet says this directly)."],
+["sol",5,"700. mL of water is added to 150 mL of 0.750 M solution. New molarity?","0.132 M","0.161 M","3.50 M","0.643 M","V₂ = 150 + 700 = 850 mL. 0.161 M is the trap of using 700 mL as V₂."],
+["sol",5,"10.0 mL of 2.0 M is diluted to a FINAL volume of 40.0 mL. New concentration?","0.50 M","0.40 M","8.0 M","0.25 M","(2.0)(10.0)/40.0 = 0.50 M. 0.40 M would be adding 40 mL water (50 mL total)."],
+["sol",4,"A serial dilution is one where…","each dilution is made from the previous dilution","every dilution is made directly from the stock","solvent is added to the same tube repeatedly","the volume doubles with every step","Serial = chain (stock → A → B → C). Directly from stock = parallel."],
+["sol",4,"A parallel dilution is one where…","each dilution is made directly from the stock","each dilution is made from the previous one","the dilution factor is always 1:10","two solutions are mixed in equal parts","Parallel dilutions are independent — all come straight from stock."],
+["sol",4,"When is a serial dilution the better choice?","When the change is too large to measure the stock volume accurately in one step","When only a single small dilution is needed from a concentrated stock","When you want to avoid any error carrying over between tubes","When the stock solution is already very dilute and cheap","Big concentration drops (e.g., 10 M → 0.001 M) would need an unmeasurably tiny V₁ in one step."],
+["sol",4,"A drawback of serial dilutions is that…","a pipetting error early on carries into every later tube","they always use more stock than parallel dilutions","they cannot be used for 1:10 dilutions","every tube must be made from a fresh stock bottle","Errors propagate down the chain — parallel dilutions avoid that."],
+["sol",6,"Three serial 1:10 dilutions starting from a 10.0 M stock give a final tube of…","0.0100 M","0.100 M","0.00100 M","1.00 M","10.0 → 1.00 → 0.100 → 0.0100 M (count the steps!)."],
+["sol",6,"To do a 1:10 dilution making 1.000 mL total, you combine…","0.100 mL of previous solution + 0.900 mL water","0.100 mL of previous solution + 1.000 mL water","1.00 mL of previous solution + 9.00 mL water, then use 0.1 mL","0.900 mL of previous solution + 0.100 mL water","1 part solution in 10 parts TOTAL: 0.100 + 0.900 = 1.000 mL."],
+["sol",7,"A 1:2 serial dilution from 2.00 M produces which series?","1.00, 0.500, 0.250 M","1.00, 0.250, 0.0625 M","0.200, 0.0200, 0.00200 M","1.50, 1.00, 0.500 M","Each step halves the concentration."],
+["sol",1,"Molar mass of CaCl₂ (Ca = 40.08, Cl = 35.45)?","110.98 g/mol","75.53 g/mol","146.43 g/mol","181.88 g/mol","40.08 + 2(35.45) = 110.98. Count each atom (like the CrO₂ example: 52.00 + 2·16.00)."],
+["sol",1,"A mole of any substance contains…","6.02 × 10²³ particles","6.02 × 10⁻²³ particles","1.00 g of particles","22.4 particles per liter","Avogadro's number."],
+["gel",21,"\"1X\" buffer means the buffer is at…","working concentration","its most concentrated stock form","1 mole per liter","one-tenth of normal strength","1X = working concentration; 50X = 50 times more concentrated than working."],
+["gel",21,"To make 500 mL of 1X TAE from 50X TAE you use…","10.0 mL of 50X + 490 mL water","10.0 mL of 50X + 500 mL water","50.0 mL of 50X + 450 mL water","25.0 mL of 50X + 475 mL water","(50X)V₁ = (1X)(500) → 10.0 mL; water = 500 − 10 = 490 mL."],
+["gel",21,"To make 1500.0 mL of 1X TAE from 50X TAE you use…","30.0 mL 50X + 1470.0 mL water","30.0 mL 50X + 1500.0 mL water","75.0 mL 50X + 1425.0 mL water","3.00 mL 50X + 1497.0 mL water","1500/50 = 30.0 mL; total must stay 1500.0 mL."],
+["gel",19,"Percent m/v of a gel is calculated as…","grams of agarose ÷ mL of gel × 100","grams of agarose ÷ L of gel × 100","mL of gel ÷ grams of agarose × 100","moles of agarose ÷ L of gel × 100","% m/v = g/mL × 100."],
+["gel",19,"Agarose needed for 50.0 mL of a 1.5% gel?","0.75 g","7.5 g","0.075 g","1.5 g","1.5/100 × 50.0 = 0.75 g."],
+["gel",19,"Agarose needed for 50.0 mL of a 1.00% gel?","0.500 g","5.00 g","1.00 g","0.0500 g","1.00/100 × 50.0 = 0.500 g."],
+["gel",8,"Agarose gel electrophoresis separates DNA mainly by…","size (length in base pairs)","overall electrical charge","order of the bases","the amount of GC base pairs","Charge per bp is constant, so SIZE determines speed."],
+["gel",10,"DNA's overall charge is…","negative","positive","neutral","positive only at high pH","Negative, from the phosphate backbone."],
+["gel",11,"The negative charge on DNA comes from…","phosphate groups in the backbone","the nitrogenous bases","hydroxyl groups on deoxyribose","hydrogen bonds between base pairs","Phosphates in the sugar-phosphate backbone are negatively charged."],
+["gel",22,"In an electrophoresis chamber DNA migrates toward the…","positive (red) electrode","negative (black) electrode","wells at the top of the gel","side with more buffer","Negative DNA → positive pole. \"Run to red.\""],
+["gel",15,"Samples should be loaded into wells at which end of the gel?","the negative (black) end","the positive (red) end","the middle of the gel","whichever end is closer to the power supply","Wells at the − end so DNA runs across the gel toward +."],
+["gel",14,"Which DNA fragments travel the farthest from the wells?","the smallest fragments","the largest fragments","fragments with the most guanine","fragments with the greatest total charge","Small fragments slip through the pores fastest."],
+["gel",12,"The function of agarose in the gel is to…","act as a porous matrix that sieves DNA by size","conduct electric current through the chamber","stain the DNA so the bands can be seen","make the DNA sample sink into the wells","Agarose = molecular sieve. Buffer conducts, SYBR stains, glycerol sinks."],
+["gel",12,"Agarose is a…","polysaccharide purified from seaweed","protein purified from bacteria","synthetic plastic polymer","lipid extracted from algae","A complex carbohydrate (polysaccharide) from seaweed."],
+["gel",23,"Increasing the agarose concentration of a gel…","shrinks pores, improving resolution of small fragments","enlarges pores, improving resolution of large fragments","makes every fragment migrate faster","has no effect on how fragments separate","Higher % = tighter mesh = better at telling small/similar fragments apart."],
+["gel",23,"To separate a 50 bp fragment from a 60 bp fragment, choose…","a higher-percentage gel (e.g., 3–4%)","a lower-percentage gel (e.g., 0.5%)","a larger gel volume at the same percentage","more loading dye in each sample","Small, close sizes need small pores (4% can resolve ~4 bp differences)."],
+["gel",23,"A very large fragment (~10,000 bp) is best run on…","a lower-percentage gel","a higher-percentage gel","a gel without buffer","a gel with no wells","Large fragments need bigger pores or they barely move."],
+["gel",13,"SYBR Green's job in gel electrophoresis is to…","bind DNA and fluoresce so bands are visible","add color so you can watch the sample load","make the sample denser than the buffer","provide DNA fragments of known size","SYBR Green = fluorescent dsDNA stain viewed under UV/blue light."],
+["gel",13,"SYBR Green-stained DNA is visualized using…","UV or blue light","normal white room light","a magnifying glass only","the tracking dye color","Bound SYBR fluoresces green when excited by UV/blue light."],
+["gel",16,"Glycerol in loading dye is there to…","make the sample dense so it sinks into the well","stain the DNA so it shows up green","carry the current through the gel","keep the gel from melting while it runs","Density! Otherwise the sample floats out of the well."],
+["gel",16,"Tracking dyes in loading dye let you…","monitor the run so DNA doesn't run off the gel","see the exact size of each DNA fragment","visualize the DNA bands after the run","make the DNA migrate faster through the gel","They co-migrate with certain sizes so you can see progress — they do not stain DNA."],
+["gel",16,"Which statement about loading dye is TRUE?","It does not stain the DNA itself","It binds DNA and glows under UV light","It replaces the need for a DNA ladder","It conducts the current through the gel","Loading dye is just density + color; DNA still needs a stain."],
+["gel",17,"A DNA ladder (marker) is used to…","estimate fragment sizes by comparison to known sizes","make DNA move toward the positive electrode","stain the DNA bands in each lane","keep the pH of the buffer constant","Ladder = fragments of known size for comparison."],
+["gel",18,"The running buffer (1X TAE) in the chamber functions to…","conduct current with its ions and maintain pH","sieve the DNA fragments by size","make the samples sink into the wells","stain the DNA so it can be seen","Buffer ions carry the current; it also keeps pH stable."],
+["gel",15,"Fragments of the same size in one lane…","migrate together as a single band","spread evenly down the whole lane","stay in the well","split into two bands","Same size = same speed = one band."],
+["gel",14,"The rate a fragment migrates is ___ to its size.","inversely related","directly proportional","unrelated","equal","Bigger = slower."],
+["gel",15,"The snake-like way DNA moves through agarose pores is called…","reptation","diffusion","osmosis","denaturation","From the slide: \"reptation — a reptile-like snaking action.\""],
+["gel",20,"Correct order to make an agarose gel:","weigh agarose → add buffer → boil until clear → pour → solidify","add buffer → pour → weigh agarose → boil → solidify","weigh agarose → pour → add buffer → solidify → boil","boil buffer → pour → add agarose → solidify → weigh","Mass, add to buffer, dissolve by boiling, pour in casting tray, wait to polymerize."],
+["gel",20,"Why is the agarose solution boiled?","to dissolve the agarose until the solution is clear","to sterilize the buffer before use","to activate the DNA stain","to remove ions from the buffer","Agarose won't dissolve cold; boil until clear."],
+["gel",20,"The comb in the casting tray is used to…","form the wells that hold the samples","separate the fragments by size","measure how far bands traveled","seal the ends of the casting tray","The comb's teeth leave wells once the gel solidifies."],
+["gel",9,"Which does NOT significantly affect how fast DNA migrates?","the color of the tracking dye","the voltage applied","the agarose concentration","the size of the DNA fragment","Size, % agarose, voltage, and time matter — dye color doesn't."],
+["pcr",24,"PCR stands for…","Polymerase Chain Reaction","Primer Copy Reaction","Polymerase Copy Replication","Protein Chain Reaction","Polymerase Chain Reaction."],
+["pcr",25,"The overall purpose of PCR is to…","amplify a specific target DNA sequence","separate DNA fragments by size","cut DNA at specific sequences","convert mRNA into cDNA","Make millions of copies of one target region."],
+["pcr",26,"Which is NOT one of the four required PCR reagents?","restriction enzyme","primers","dNTPs","template DNA","The four: template, primers, Taq polymerase, dNTPs."],
+["pcr",27,"PCR primers are…","short single-stranded DNA complementary to the target's flanks","short double-stranded DNA that caps the target's ends","enzymes that unwind the double helix","RNA molecules that carry the nucleotides","Primers = oligonucleotides that anneal flanking the target."],
+["pcr",27,"Primers are needed because DNA polymerase…","can only add nucleotides onto an existing 3′ end","cannot recognize single-stranded DNA","needs them to separate the two strands","uses them as its energy source","Polymerase can't start from scratch — it extends a primer."],
+["pcr",28,"Taq polymerase is named after…","Thermus aquaticus","Thermostable aqua polymerase","the Taq River in Yellowstone","the tag it leaves on new DNA","From the hot-spring bacterium Thermus aquaticus."],
+["pcr",33,"Taq is used instead of human DNA polymerase because it…","stays functional after repeated heating to 94 °C","copies DNA much faster at body temperature","is the only polymerase that reads primers","does not need nucleotides to build DNA","Heat-stable! Human polymerase denatures in the first cycle."],
+["pcr",33,"If human DNA polymerase were used in PCR…","it would denature at 94 °C and need re-adding each cycle","it would work identically to Taq","it would copy RNA instead of DNA","it would only copy the primers","Not thermostable."],
+["pcr",29,"dNTP stands for…","deoxynucleoside triphosphate","deoxynitrogen triphosphate","dinucleotide phosphate","deoxyribonucleic phosphate","Deoxynucleoside triphosphate (A, T, C, G)."],
+["pcr",29,"PCR nucleotides must be triphosphates because…","cleaving two phosphates powers the new phosphodiester bond","three phosphates are needed for hydrogen bonding","the extra phosphates hold the primer in place","triphosphates are the only form that dissolves in water","Two phosphates come off → energy for the bond; one stays in the backbone."],
+["pcr",39,"The denaturing step occurs at about…","94 °C","72 °C","55 °C","37 °C","~94 °C melts the double helix."],
+["pcr",39,"The annealing step occurs at about…","50–60 °C","94 °C","72 °C","25 °C","Cool to 50–60 °C so primers can bind."],
+["pcr",39,"The extension step occurs at about…","72 °C","94 °C","55 °C","100 °C","72 °C is Taq's optimal temperature."],
+["pcr",40,"What happens during annealing?","primers hydrogen-bond to their complementary flanking sequences","the two template strands separate","Taq adds nucleotides onto the primers","the PCR product is stained with dye","Annealing = hybridization of primers."],
+["pcr",34,"During denaturing, heat breaks the…","hydrogen bonds between base pairs","phosphodiester bonds in the backbone","bonds between sugar and base","peptide bonds in Taq","Only H-bonds break; the strands stay intact."],
+["pcr",40,"During extension, Taq polymerase…","adds dNTPs to the 3′ end of each primer","attaches primers to the 5′ end of the template","breaks hydrogen bonds between strands","removes the primers from the product","Builds 5′→3′ by extending the primer's 3′ end."],
+["pcr",38,"Correct order of a PCR cycle:","denature → anneal → extend","anneal → denature → extend","extend → anneal → denature","denature → extend → anneal","Melt, bind primers, build."],
+["pcr",35,"Starting with ONE copy, how many copies after 5 cycles?","32","10","25","64","2⁵ = 32."],
+["pcr",36,"Expression for copies after n cycles starting with 3 copies:","3 × 2ⁿ","2³ⁿ","3ⁿ","2ⁿ + 3","Each of the 3 doubles every cycle."],
+["pcr",35,"After 10 cycles from a single copy you'd have about…","1,024 copies","20 copies","100 copies","2,048 copies","2¹⁰ = 1024."],
+["pcr",30,"A thermal cycler…","rapidly heats and cools tubes through the PCR temperatures","spins tubes to pellet cells and beads","measures the size of DNA fragments","applies current to move DNA through a gel","Aluminum block that cycles 94/55/72 °C automatically."],
+["pcr",30,"The thermal cycler on the slides repeats the three steps about…","30 times","3 times","100 times","10 times","~30 cycles (the PV92 lab itself used 40)."],
+["pv92",30,"How many cycles did the PV92 lab protocol use?","40","30","20","94","The lab handout says 40 cycles."],
+["pcr",31,"In theory, the minimum template needed for PCR is…","a single copy of the target","1 microgram of DNA","one whole cell's genome per cycle","enough DNA to see on a gel","One molecule can be amplified exponentially."],
+["pcr",37,"An oligonucleotide is…","a short single-stranded chain of nucleotides","a long double-stranded chromosome","a single free nucleotide","a protein that binds DNA","\"Oligo\" = few. Primers are oligonucleotides."],
+["pcr",37,"Typical PCR primers are about how long?","15–30 nucleotides","2–3 nucleotides","300 nucleotides","1,000 nucleotides","From the notes: primers ~15–30 nt."],
+["pcr",32,"Forward and reverse primers bind…","opposite strands at opposite ends, 3′ ends facing each other","the same strand at both ends of the target","the middle of the target on both strands","the opposite strands at the same end of the target","This geometry means only the region between them is copied."],
+["pcr",32,"Why does PCR copy ONLY the target region?","polymerase extends only from primers, which flank the target","Taq can only read sequences it recognizes","the rest of the genome is destroyed at 94 °C","the master mix contains only the target's nucleotides","Primers define the endpoints."],
+["pcr",46,"Exact-length double-stranded target DNA first appears in cycle…","3","1","2","4","Cycle 1 = too long; cycle 2 = first exact single strands; cycle 3 = exact dsDNA."],
+["pcr",46,"Cycle 1 products are longer than the target because…","Taq keeps extending past the target's end on the long template","primers anneal outside the target region in cycle 1","Taq adds extra A's in the first cycle","the template is denatured only partway in cycle 1","Nothing tells Taq to stop on the original genomic template."],
+["pcr",26,"The PV92 master mix contains everything EXCEPT…","template DNA","primers","Taq polymerase","dNTPs","Master mix = dNTPs, buffer, Mg²⁺, primers, Taq. Everyone adds their own template."],
+["pcr",42,"Mg²⁺ in the PCR master mix is needed as a…","cofactor for Taq polymerase","primer for DNA synthesis","stain for the product","source of nucleotides","Taq requires Mg²⁺ — which is why Chelex must be kept out."],
+["pcr",27,"Taq polymerase adds an extra ___ to the 3′ end of PCR products.","A","T","G","C","Hence T-vector plasmids (with T overhangs) for cloning PCR products."],
+["pcr",27,"T-vector plasmids are used to clone PCR products because…","Taq's 3′ A overhangs pair with the vector's T overhangs","T-vectors contain thermostable genes from Thermus","T-vectors don't require primers","T stands for template DNA","A pairs with T."],
+["pcr",25,"In PCR, an amplicon is…","the amplified target product","the primer","the template strand","the enzyme","Amplicon = the PCR product."],
+["pcr",26,"Which reagents actually get used up as PCR proceeds?","primers and dNTPs","Taq and template","Taq and buffer","only the template","Primers and nucleotides get built into products (from the notes)."],
+["pv92",42,"The Instagene matrix contains…","Chelex beads that bind divalent cations","enzymes that cut DNA at Alu sites","primers for the PV92 region","fluorescent dye that stains DNA","Chelex = chelating beads."],
+["pv92",42,"Why is Mg²⁺ removed during DNA extraction?","it is a cofactor for DNases that would degrade the DNA","it makes the DNA positively charged","it prevents cheek cells from lysing","it would bind the primers too early","No Mg²⁺ → DNases can't chew up your DNA."],
+["pv92",42,"Why must the Chelex beads be pelleted and left behind before PCR?","they would bind the Mg²⁺ that Taq needs","they would stain the PCR product","they are too large to fit in PCR tubes","they contain DNases that degrade primers","The beads would strip Mg²⁺ from the reaction."],
+["pv92",42,"A chelating agent is a chemical that…","binds metal ions","cuts DNA at specific sites","breaks open cell membranes","fluoresces under UV light","Chelate = grab metal ions."],
+["pv92",41,"After centrifuging the saline mouth rinse, the pellet contains…","your cheek cells","your purified DNA","the saline solution","the Chelex beads","Cells are dense → bottom. Pour off the saline supernatant."],
+["pv92",41,"The supernatant is the…","liquid above the pellet","solid at the bottom of the tube","beads in the Instagene matrix","precipitate on the tube walls","Supernatant = liquid on top."],
+["pv92",41,"After boiling cells in Instagene and centrifuging, the DNA is in the…","supernatant","pellet","tube cap","beads","DNA is dissolved in the liquid; beads and debris pellet."],
+["pv92",43,"Boiling at 100 °C lyses cells by…","rupturing the cell and nuclear membranes","cutting the DNA into fragments","dissolving the Chelex beads","bonding Mg²⁺ to the DNA","Heat breaks open membranes so the DNA is released."],
+["pv92",45,"The PV92 region is on chromosome…","16","1","7","21","Chromosome 16."],
+["pv92",44,"The PV92 PCR targets…","an Alu insertion within an intron","an exon coding for a protein","the AluI enzyme gene","a mitochondrial gene","A dimorphic Alu element inside an intron."],
+["pv92",44,"PV92 PCR products are…","641 bp without Alu, 941 bp with Alu","300 bp without Alu, 641 bp with Alu","941 bp without Alu, 641 bp with Alu","641 bp without Alu, 1241 bp with Alu","641 + 300 (Alu) = 941."],
+["pv92",44,"The 300 bp size difference between PV92 products is due to…","the Alu insert","extra primers binding","Taq's 3′ A overhang","a deletion in the exon","Alu ≈ 300 bp."],
+["pv92",44,"A student's lane shows bands at 941 bp and 641 bp. Their genotype is…","heterozygous (+/−)","homozygous with Alu (+/+)","homozygous without Alu (−/−)","impossible to determine","One chromosome with Alu, one without = two bands."],
+["pv92",44,"A single band at 941 bp means…","Alu is on both copies of chromosome 16 (+/+)","Alu is on one copy of chromosome 16 (+/−)","Alu is on neither copy (−/−)","the PCR failed","Both alleles give 941 bp → one band."],
+["pv92",44,"A single band at 641 bp means…","no Alu on either chromosome 16 (−/−)","Alu on both chromosomes 16 (+/+)","Alu on one chromosome 16 (+/−)","the gel was run backwards","Both alleles are 641 bp."],
+["pv92",44,"Which PV92 band travels farther from the well?","the 641 bp band","the 941 bp band","they travel equally","depends on the genotype","Smaller → farther."],
+["pv92",44,"The Alu at PV92 is dimorphic, meaning…","it is present in some people and absent in others","it has two different sequences in everyone","it appears on two different chromosomes","it codes for two different proteins","Present/absent across individuals → variation."],
+["pv92",44,"Lacking the PV92 Alu insert is not a health concern because…","it lies in an intron that is spliced out","it lies in an exon that is rarely used","it is repaired during DNA replication","everyone has it on at least one chromosome","Intron → never used in your body."],
+["gen",47,"An intron is…","a non-coding sequence spliced out of the RNA","a coding sequence joined into mature mRNA","a sequence that is never transcribed","a segment that codes for primers","Introns = intervening; spliced out in the nucleus."],
+["gen",47,"Exons are…","expressed sequences spliced together into mature mRNA","non-coding sequences removed from pre-mRNA","repetitive sequences inserted randomly","regions where primers anneal","Exons are expressed."],
+["gen",47,"In eukaryotes, introns are spliced out…","in the nucleus","in the cytoplasm","at the ribosome","in the mitochondria","While the RNA is still in the nucleus."],
+["gen",48,"SINE stands for…","Short Interspersed Nuclear Element","Single Inserted Nucleotide Element","Short Intron Nuclear Exon","Small Inserted Noncoding Element","Short Interspersed Nuclear Element."],
+["gen",48,"SINEs are best described as…","short repetitive sequences randomly inserted in the genome","long coding genes repeated in tandem","primers that occur naturally in cells","restriction sites found only in exons","Randomly inserted, often in introns, over millions of years."],
+["gen",49,"The Alu sequence is an example of a…","SINE","exon","primer","restriction enzyme","Alu is a SINE."],
+["gen",50,"The Alu element is about how long?","300 bp","30 bp","641 bp","3,000 bp","~300 bp."],
+["gen",51,"About how many Alu copies are in the human genome (class answer)?","~500,000","~5,000","~50,000","~50,000,000","~500,000 per the lab handout."],
+["gen",50,"The name \"Alu\" comes from…","the AluI restriction enzyme site in the sequence","an abbreviation for \"all lengths uniform\"","the first scientist to sequence it","its location on chromosome 16","AluI recognition site."],
+["gen",50,"What does the Alu sequence code for?","nothing known — no known protein or function","the PV92 protein","Taq polymerase","the AluI restriction enzyme","Origin and function unknown; doesn't code."],
+["qpcr",52,"RT-PCR begins with which molecule as the starting material?","RNA","DNA","protein","cDNA primers","RT-PCR starts with RNA, converted to cDNA."],
+["qpcr",53,"Reverse transcriptase is an enzyme that…","makes DNA from an RNA template","makes RNA from a DNA template","cuts RNA into fragments","joins exons together","RNA → DNA (backwards from transcription)."],
+["qpcr",53,"Reverse transcriptase originally comes from…","retroviruses (like HIV)","Thermus aquaticus","seaweed","human cheek cells","Retroviruses use it to copy their RNA genomes into DNA."],
+["qpcr",54,"cDNA is…","DNA made from mRNA by reverse transcriptase","DNA cut with a restriction enzyme","circular DNA from bacteria","DNA containing all introns","Complementary DNA."],
+["qpcr",54,"cDNA lacks introns because…","it is copied from mRNA that was already spliced","reverse transcriptase cuts introns out","introns cannot bind primers","Taq removes introns during PCR","Mature mRNA has no introns, so its copy doesn't either."],
+["qpcr",53,"Why can't you just put mRNA straight into a normal PCR?","Taq copies DNA, not RNA — it needs cDNA first","mRNA is too short to bind primers","RNA is positively charged","mRNA melts at 94 °C and can't re-anneal","Taq is a DNA-dependent DNA polymerase."],
+["qpcr",52,"What makes qPCR different from regular PCR?","fluorescence is measured each cycle to quantify the product","a gel is run after every cycle","it uses RNA polymerase instead of Taq","it runs at a single constant temperature","Quantitative / real-time."],
+["qpcr",56,"Ct (threshold cycle) is…","the cycle at which fluorescence crosses the threshold","the total number of cycles run","the temperature for annealing","the number of copies at the end","Lower Ct = target detected sooner."],
+["qpcr",56,"Sample A has Ct 18; Sample B has Ct 24. Which started with more target?","Sample A","Sample B","They started equal","Cannot compare Ct values","Lower Ct = more starting template."],
+["qpcr",56,"A difference of 1 Ct corresponds to roughly…","a 2-fold difference in starting amount","a 10-fold difference in starting amount","a 1% difference in starting amount","no difference in starting amount","Each cycle doubles."],
+["qpcr",58,"Gene X has a Ct 3 cycles LOWER in tumor than in normal tissue. Expression in tumor is…","8× higher","3× higher","8× lower","6× higher","2³ = 8, and lower Ct = more."],
+["qpcr",56,"In qPCR, SYBR Green works by…","fluorescing when bound to dsDNA, so signal rises with product","binding RNA and converting it into DNA","making the sample sink into the well","breaking hydrogen bonds at 94 °C","More product → more bound dye → more fluorescence."],
+["qpcr",57,"RT-qPCR measures the amount of…","a specific mRNA transcript","total protein","a restriction enzyme","the number of introns","RNA → cDNA → qPCR quantifies the transcript."],
+["qpcr",58,"More mRNA from a gene means the gene is…","more highly expressed","less expressed","mutated","silenced","Gene expression ≈ how much mRNA is made."],
+["qpcr",58,"A housekeeping (reference) gene is used in RT-qPCR to…","normalize for differences in total RNA between samples","amplify the target gene faster","convert RNA into cDNA","label the target with fluorescence","Steady-expression gene = baseline for fair comparison."],
+["qpcr",55,"Which is a typical use of qPCR?","measuring viral load in a patient sample","separating DNA fragments by size","cloning a gene into a T-vector","visualizing bands under UV light","Quantifying DNA, e.g., virus amount."],
+];
+
+// ---- Flashcards [term, definition]
+const CARDS = [
+["Molarity","Moles of solute per liter of solution (mol/L)"],
+["Mass formula","g = M × L × molar mass"],
+["C₁V₁ = C₂V₂","Dilution equation; V₁ = volume of stock to measure"],
+["Parallel dilution","Each dilution made directly from the stock"],
+["Serial dilution","Each dilution made from the previous dilution"],
+["Molar mass (FW)","Mass of one mole of a substance in grams (g/mol)"],
+["Avogadro's number","6.02 × 10²³ particles per mole"],
+["1X","Working concentration of a buffer"],
+["50X TAE","Stock buffer 50× more concentrated than working strength"],
+["% m/v","g ÷ mL × 100"],
+["Agarose","Seaweed polysaccharide; porous matrix that sieves DNA by size"],
+["TAE buffer","Conducts current (ions), maintains pH; running buffer"],
+["Loading dye","Glycerol (sinks) + tracking dyes (watch progress); doesn't stain DNA"],
+["Glycerol","Makes samples dense so they sink into the well"],
+["SYBR Green","Fluorescent stain that binds dsDNA; glows under UV/blue light"],
+["DNA ladder","Fragments of known size used to estimate unknown sizes"],
+["Wells","Holes from the comb that hold samples; placed at the negative end"],
+["Anode","Positive (red) electrode — DNA runs toward it"],
+["DNA's charge","Negative, from phosphate groups in the backbone"],
+["Reptation","Snake-like movement of DNA through gel pores"],
+["High % gel","Smaller pores → resolves small/close fragments"],
+["Low % gel","Larger pores → resolves large fragments"],
+["PCR","Polymerase Chain Reaction — amplifies a target DNA sequence"],
+["Template DNA","DNA containing the target sequence to copy"],
+["Primer","Short ssDNA oligo complementary to the target's flanks; start point for polymerase"],
+["Taq polymerase","Heat-stable DNA polymerase from Thermus aquaticus"],
+["dNTPs","Deoxynucleoside triphosphates (A,T,C,G) — PCR building blocks"],
+["Why triphosphate?","2 phosphates cleaved → energy for the phosphodiester bond"],
+["Thermal cycler","Machine that rapidly heats/cools through PCR temperatures"],
+["Denaturing","~94 °C; H-bonds break, strands separate"],
+["Annealing","~50–60 °C; primers hybridize to flanking sequences"],
+["Extension","~72 °C; Taq adds dNTPs to primer's 3′ end"],
+["2ⁿ","Copies after n cycles from one template"],
+["Oligonucleotide","Short single-stranded chain of nucleotides (primers, ~15–30 nt)"],
+["Amplicon","The PCR product"],
+["Master mix","dNTPs, buffer, Mg²⁺, primers, Taq (no template)"],
+["Mg²⁺","Taq cofactor in PCR; DNase cofactor in extraction"],
+["Cycle 3","First cycle producing exact-length double-stranded target"],
+["T-vector","Plasmid with T overhangs that pair with Taq's 3′ A overhangs"],
+["Pellet","Dense solid at the bottom after centrifugation"],
+["Supernatant","Liquid above the pellet"],
+["Instagene matrix","Chelex beads that bind divalent cations (Mg²⁺)"],
+["Chelating agent","Chemical that binds metal ions"],
+["DNase","Nuclease that degrades DNA; needs Mg²⁺"],
+["100 °C step","Ruptures cell and nuclear membranes, releasing DNA"],
+["PV92","Region on chromosome 16 with a dimorphic Alu insert in an intron"],
+["641 bp","PV92 product WITHOUT Alu"],
+["941 bp","PV92 product WITH Alu"],
+["Dimorphic","Present in some individuals, absent in others"],
+["Intron","Non-coding sequence spliced out of pre-mRNA"],
+["Exon","Expressed sequence spliced together into mature mRNA"],
+["SINE","Short Interspersed Nuclear Element"],
+["Alu","~300 bp SINE, ~500,000 copies, named for AluI site, no known function"],
+["RT-PCR","RNA → cDNA (reverse transcriptase) → PCR"],
+["Reverse transcriptase","Retroviral enzyme that makes DNA from RNA"],
+["cDNA","Complementary DNA made from mRNA; no introns"],
+["qPCR","Quantitative/real-time PCR; fluorescence measured each cycle"],
+["Ct","Threshold cycle; lower Ct = more starting template"],
+["1 Ct difference","≈ 2-fold difference in starting amount"],
+["RT-qPCR","Measures amount of a specific mRNA → gene expression"],
+["Housekeeping gene","Steadily expressed reference gene used to normalize"]
+];
+
+// ---- FRQ scenarios
+const FRQS = [
+{t:"Gel day",p:"You need to run PV92 PCR products on a 50.0 mL, 2.00% agarose gel made with 1X TAE. Only 50X TAE stock is available.",
+parts:[
+{q:"(a) How many grams of agarose do you need? Show work.",a:"2.00% = x ÷ 50.0 mL × 100 → <b>x = 1.00 g agarose</b>",k:["% m/v formula set up","1.00 g"]},
+{q:"(b) How do you make 500. mL of 1X TAE from 50X?",a:"(50X)V₁ = (1X)(500 mL) → <b>10.0 mL 50X + 490 mL dH₂O</b>",k:["C₁V₁ = C₂V₂","10.0 mL stock","490 mL water"]},
+{q:"(c) Describe how to prepare and pour the gel.",a:"Weigh 1.00 g agarose → add to 50.0 mL 1X TAE in a flask → boil/microwave until clear → cool slightly → pour into sealed casting tray with comb → let solidify → remove comb.",k:["Weigh + add to buffer","Boil until clear","Pour into casting tray with comb","Solidify then remove comb"]},
+{q:"(d) Which end do the wells go at, and why?",a:"At the <b>negative (black)</b> end, because DNA is <b>negatively charged</b> (phosphates) and migrates toward the <b>positive (red)</b> electrode, across the gel.",k:["Negative/black end","DNA negative → moves to positive"]},
+{q:"(e) Why add loading dye before loading?",a:"Glycerol makes samples <b>dense so they sink</b> into wells; colored dyes let you <b>see loading and track progress</b> so DNA doesn't run off. It doesn't stain DNA.",k:["Dense → sinks","Track progress"]}
+]},
+{t:"PCR from scratch",p:"Explain how PCR amplifies the PV92 region from your cheek-cell DNA.",
+parts:[
+{q:"(a) Name the four reagents and the job of each.",a:"Template DNA (has target), primers (flank target, give 3′ start), Taq (heat-stable, builds strands), dNTPs (building blocks).",k:["Template + job","Primers + job","Taq + job","dNTPs + job"]},
+{q:"(b) Describe the three steps of one cycle with temperatures.",a:"Denature ~94 °C (H-bonds break, strands separate) → Anneal ~50–60 °C (primers bind flanking sequences) → Extend ~72 °C (Taq adds dNTPs to primer 3′ ends).",k:["Denature 94 °C + event","Anneal 50–60 °C + event","Extend 72 °C + event"]},
+{q:"(c) Why must Taq be used instead of a human polymerase?",a:"Taq (from Thermus aquaticus, hot springs) is <b>heat-stable</b>; a human polymerase would <b>denature at 94 °C</b> and have to be re-added each cycle.",k:["Heat-stable","Others denature at 94 °C"]},
+{q:"(d) Starting from 1 copy, how many copies after 30 cycles? From 3 copies?",a:"2³⁰ ≈ <b>1.07 × 10⁹</b>; 3 × 2³⁰ ≈ <b>3.22 × 10⁹</b>",k:["2ⁿ → ~1.07 billion","3 × 2ⁿ"]}
+]},
+{t:"Reading the gel",p:"Lane 1: DNA ladder. Lane 2 (Ana): one band ~941 bp. Lane 3 (Ben): bands at ~941 and ~641 bp. Lane 4 (Cy): one band ~641 bp.",
+parts:[
+{q:"(a) Give each student's genotype and explain.",a:"Ana <b>+/+</b> (Alu on both chr 16 → only 941); Ben <b>+/−</b> (one with, one without → both bands); Cy <b>−/−</b> (no Alu → only 641).",k:["Ana +/+","Ben +/−","Cy −/−","Reasoning about alleles/bands"]},
+{q:"(b) Why are the two possible products 300 bp apart?",a:"The <b>Alu insert is ~300 bp</b>; 641 + 300 = 941.",k:["Alu ≈ 300 bp"]},
+{q:"(c) Which band is farther from the wells and why?",a:"<b>641 bp</b> — smaller fragments pass through the agarose pores more easily and migrate faster.",k:["641 bp","Smaller moves faster through pores"]},
+{q:"(d) Should Cy be worried about lacking Alu?",a:"No — the Alu is in an <b>intron</b>, which is spliced out and doesn't code for anything; it's just a marker of genetic variation.",k:["No","It's in an intron / non-coding"]},
+{q:"(e) How do you know the band sizes?",a:"Compare to the <b>DNA ladder</b> (known sizes) in lane 1.",k:["Compare to ladder of known sizes"]}
+]},
+{t:"Serial dilution design",p:"You have a 10.0 M stock. You need at least 0.900 mL each of 1.00 M, 0.100 M, and 0.0100 M.",
+parts:[
+{q:"(a) What dilution factor is each step, and why serial?",a:"Each is a <b>1:10</b> step. Serial because the total change (1000×) is too large for one accurate step and you need several same-factor dilutions.",k:["1:10 each","Reason for serial"]},
+{q:"(b) Give the exact volumes for every tube.",a:"0.900 mL water in each of 3 tubes; 0.100 mL stock → tube 1 (1.00 M); 0.100 mL of tube 1 → tube 2 (0.100 M); 0.100 mL of tube 2 → tube 3 (0.0100 M).",k:["0.900 mL water each","0.100 mL transfers","Each from the previous tube"]},
+{q:"(c) Show C₁V₁ = C₂V₂ for step 1.",a:"(10.0 M)(V₁) = (1.00 M)(1.000 mL) → V₁ = 0.100 mL",k:["Correct setup","0.100 mL"]},
+{q:"(d) Give one disadvantage of serial dilution.",a:"An error in an early tube <b>propagates</b> to every later tube.",k:["Error propagation"]}
+]},
+{t:"Extract your DNA",p:"Walk through Day 1 DNA extraction for the PV92 lab.",
+parts:[
+{q:"(a) Why rinse with saline and centrifuge? What's in the pellet vs supernatant?",a:"Rinse collects <b>cheek cells</b>; spinning puts cells in the <b>pellet</b>; the saline <b>supernatant</b> is poured off.",k:["Collect cheek cells","Cells = pellet, saline = supernatant"]},
+{q:"(b) What does the Instagene matrix do?",a:"Chelex beads <b>bind divalent cations (Mg²⁺)</b>, which are cofactors for <b>DNases</b>, so DNA isn't degraded.",k:["Chelex binds Mg²⁺","Protects DNA from DNases"]},
+{q:"(c) What happens at 100 °C?",a:"Heat <b>ruptures cell and nuclear membranes</b>, releasing DNA.",k:["Membranes rupture","DNA released"]},
+{q:"(d) Why spin again and take only the supernatant for PCR?",a:"DNA is in the <b>supernatant</b>; beads must stay in the pellet since they'd <b>steal the Mg²⁺ Taq needs</b>.",k:["DNA in supernatant","Beads would inhibit Taq (Mg²⁺)"]}
+]},
+{t:"Gene expression detective",p:"A scientist uses RT-qPCR to compare gene X in tumor vs. normal tissue. The reference gene has the same Ct in both. Gene X: tumor Ct = 20, normal Ct = 24.",
+parts:[
+{q:"(a) Why must the RNA be reverse transcribed first?",a:"Taq can't copy RNA; <b>reverse transcriptase</b> makes <b>cDNA</b> from the mRNA to serve as the PCR template.",k:["Taq needs DNA","RT makes cDNA from mRNA"]},
+{q:"(b) Which tissue expresses gene X more, and by how much?",a:"<b>Tumor</b> — lower Ct = more mRNA. Difference 4 cycles → 2⁴ = <b>16× more</b>.",k:["Tumor","16-fold (2⁴)"]},
+{q:"(c) How does qPCR measure the amount?",a:"Fluorescent dye (SYBR) binds dsDNA product; fluorescence measured <b>each cycle</b>; Ct = cycle it crosses threshold.",k:["Fluorescence each cycle","Ct definition"]},
+{q:"(d) Why is the reference gene needed?",a:"To <b>normalize</b> — confirms equal starting RNA amounts so differences reflect real expression changes.",k:["Normalize for RNA amount"]}
+]},
+{t:"Cycle 3 mystery",p:"Precise-length double-stranded target DNA doesn't appear until cycle 3.",
+parts:[
+{q:"(a) What do the strands made in cycle 1 look like and why?",a:"<b>Longer than the target</b> — they start at the primer but Taq keeps going past the target's end on the long genomic template (no stop signal).",k:["Longer than target","No stop signal for Taq"]},
+{q:"(b) What new kind of strand appears in cycle 2?",a:"Copying a cycle-1 strand stops at its 5′ (primer) end → the first <b>exact-length single strands</b> (still paired with longer ones).",k:["Exact-length single strands","Paired with longer strands"]},
+{q:"(c) What happens in cycle 3?",a:"Exact-length strands are copied → first <b>exact-length double-stranded</b> target (2 of 8); then they dominate exponentially.",k:["Exact dsDNA formed","Then dominates exponentially"]}
+]}
+];
+
+// ---- Anti-pattern pass: rebalance option lengths so the right answer is never "the long, specific one"
+const FIX = {
+11:["When the concentration drop is too big for one step","When only a single small dilution of the stock is needed","When you must prevent any error from carrying into later tubes","When the stock is already dilute and you have plenty of it"],
+40:["compare against known sizes to estimate fragment size","pull the DNA toward the positive electrode faster","stain every band so it glows under UV light","keep the running buffer's pH from drifting"],
+41:["carry current (ions) and hold pH steady","act as the sieve that separates fragments by size","weigh the samples down so they sink into the wells","bind the DNA so the bands fluoresce green"],
+45:["weigh → add buffer → boil → pour → solidify","add buffer → pour into tray → weigh agarose → boil → solidify","weigh agarose → pour into tray → add buffer → solidify → boil","boil the buffer → pour into tray → stir in agarose → weigh → solidify"],
+46:["to fully dissolve the agarose","to sterilize the buffer so no bacteria grow in the gel","to activate the stain so it can bind DNA later","to drive off excess ions so the gel conducts less"],
+52:["short single-stranded DNA flanking the target","short double-stranded DNA pieces that cap both ends of the target","enzymes that unwind the double helix before each cycle","RNA molecules that carry free nucleotides to the polymerase"],
+53:["can only extend an existing 3′ end","cannot recognize or bind to single-stranded template DNA","needs primers to pull the two template strands apart","uses the primers as its energy source for each bond"],
+56:["it would denature at 94 °C","it would work exactly as well as Taq does at every step","it would start copying RNA instead of the DNA template","it would copy only the primers and not the target region"],
+62:["primers base-pair to the target's flanks","the two template strands separate as hydrogen bonds break","Taq adds nucleotides onto the 3′ ends of the primers","the finished PCR product binds SYBR Green and glows"],
+69:["cycles tubes through the PCR temperatures","spins tubes at high speed to pellet cells and Chelex beads","measures the sizes of DNA fragments after amplification","applies an electric current to move DNA through a gel"],
+73:["a short single-stranded nucleotide chain","a long double-stranded chromosome found in the nucleus","a single free nucleotide floating in the master mix","a protein that binds DNA and unwinds the helix"],
+75:["opposite strands, 3′ ends pointing at each other","the same strand, one at each end of the target region","the middle of the target on both strands at once","opposite strands, both at the same end of the target"],
+78:["nothing tells Taq to stop at the target's end","primers anneal outside the target region during cycle 1 only","Taq adds several extra A nucleotides during the first cycle","the template is only partly denatured in the very first cycle"],
+83:["the PCR product","the primer that starts each new strand","the original template strand from the cell","the heat-stable enzyme that builds DNA"],
+86:["it's a cofactor for DNases","it gives the DNA a positive charge so it won't migrate","it keeps the cheek cells from bursting when boiled","it would bind the PCR primers too early and block them"],
+92:["rupturing the cell and nuclear membranes","cutting the DNA into small fragments that leak out","dissolving the Chelex beads so they release enzymes","bonding Mg²⁺ ions to the DNA so it leaves the cell"],
+104:["coding sequences joined into mature mRNA","non-coding sequences removed from the pre-mRNA in the nucleus","repetitive sequences randomly inserted over millions of years","the regions where PCR primers are designed to anneal"],
+107:["short repeats randomly inserted in the genome","long protein-coding genes repeated one after another","primers that occur naturally inside human cells","restriction enzyme sites that are found only in exons"],
+112:["nothing — it has no known function","the PV92 protein expressed from chromosome 16","the Taq polymerase enzyme used in PCR","the AluI restriction enzyme it is named after"],
+116:["DNA copied from mRNA","DNA that has been cut into pieces by a restriction enzyme","small circular DNA molecules found in bacteria","DNA that still contains all of the gene's introns"],
+117:["it's copied from already-spliced mRNA","reverse transcriptase cuts the introns out as it copies","introns cannot bind primers, so they never get copied","Taq polymerase skips over introns during the PCR step"],
+119:["it reads fluorescence every cycle","a gel is run after every single cycle to check product","it uses RNA polymerase instead of Taq to copy DNA","it runs at one constant temperature instead of three"],
+120:["when fluorescence crosses the threshold","the total number of cycles the machine was set to run","the temperature used for the annealing step","the number of copies present at the very end of the run"],
+124:["glowing when bound to dsDNA product","binding RNA and converting it into cDNA for the reaction","making the sample dense enough to sink into the well","breaking the hydrogen bonds between strands at 94 °C"],
+127:["normalize for total RNA differences","amplify the target gene faster so its Ct is lower","convert the sample's RNA into cDNA before the PCR","label the target gene so it fluoresces under UV light"]
+};
+Object.keys(FIX).forEach(k => MCQ[k].splice(3, 4, ...FIX[k]));
+// second pass: one distractor per question resized so no option length gives the answer away
+const FIX2 = {
+12:"each later tube needs its own separate fresh bottle of the original stock",
+31:"protein purified from heat-loving hot-spring bacteria",
+36:"room light",
+37:"stain the DNA so the fragments show up bright green under UV",
+45:"weigh → pour → boil → add buffer → solidify",
+46:"to sterilize it",
+50:"separate a mixture of DNA fragments by their size in base pairs",
+51:"the template DNA that contains the target sequence",
+52:"RNA that binds Taq",
+53:"can't read ssDNA",
+54:"Taq River, Yellowstone",
+55:"copies DNA much faster than human polymerase at 37 °C body temperature",
+56:"it would copy RNA",
+62:"strands separate",
+69:"pellets cells",
+73:"a lone nucleotide",
+76:"Taq can only read and copy the sequences it was designed to recognize",
+78:"Taq adds extra A's",
+82:"T-vectors carry thermostable genes cloned from Thermus aquaticus",
+83:"the primer",
+86:"it charges DNA",
+88:"stains DNA",
+90:"solid",
+92:"cutting the DNA",
+101:"it has two different sequences in every person who carries it",
+104:"intron copies",
+111:"an abbreviation for \"all lengths uniform,\" since every copy is the same",
+115:"the heat-loving Thermus aquaticus bacteria in hot springs",
+116:"cut DNA",
+117:"Taq skips them",
+118:"mRNA is far too short for primers to bind to during annealing",
+119:"it uses RNA",
+124:"converting RNA",
+126:"less expressed than its neighbors",
+127:"speed up PCR",
+128:"separating a mixture of DNA fragments by their size"
+};
+Object.keys(FIX2).forEach(k => { MCQ[k][4] = FIX2[k]; });
+
+</script>
+<script>
+// ===================== STATE =====================
+const KEY = 'studymaster_biotech_v1';
+const DEF = {xp:0, combo:0, bestCombo:0, rq:{}, mq:{}, tag:{}, calcOK:0, gelOK:0, flashOK:0, totalOK:0, totalQ:0, bossWins:0, bossPerfect:0, frqDone:[], badges:[], streak:0, lastDay:''};
+let S;
+try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) { S = Object.assign({}, DEF); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const main = $('#main');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+// daily streak
+(function(){
+  const d = new Date(); const today = d.toDateString();
+  const y = new Date(d - 864e5).toDateString();
+  if (S.lastDay !== today) { S.streak = (S.lastDay === y) ? S.streak + 1 : 1; S.lastDay = today; save(); }
+})();
+
+// ===================== LEVELS & SPRITE =====================
+const need = L => 80 + 40 * L;
+function lvl(xp = S.xp) { let L = 1, r = xp; while (r >= need(L)) { r -= need(L); L++; } return {L, r, n: need(L)}; }
+const STAGES = [
+  {min:1, name:'Nucleotide', col:'#5bc0ff', dk:'#2a7fc0'},
+  {min:3, name:'Oligo', col:'#39ff88', dk:'#1a9c50'},
+  {min:5, name:'Taq Pup', col:'#ffd166', dk:'#c99a2e'},
+  {min:8, name:'Taq Knight', col:'#ff9a5d', dk:'#c4622a'},
+  {min:11, name:'Thermus Rex', col:'#ff5d6c', dk:'#b8283a'},
+  {min:15, name:'Thermus Ascended', col:'#b388ff', dk:'#7a4fd0'}
+];
+const stageOf = L => { let s = 0; STAGES.forEach((st, i) => { if (L >= st.min) s = i; }); return s; };
+
+function spriteSVG(stage, size = 120, mood = '') {
+  const st = STAGES[stage];
+  const rx = 22 + stage * 3.2, ry = 20 + stage * 2.6, cy = 72;
+  let g = '';
+  if (stage >= 4) g += `<g class="flame" style="transform-origin:60px 100px"><path d="M${60-rx-6} 100 Q${60-rx-14} 60 ${60-rx+6} 40 Q${60-rx+4} 62 ${60-rx+14} 70 Q 50 30 60 18 Q 70 30 ${60+rx-14} 70 Q${60+rx-4} 62 ${60+rx-6} 40 Q${60+rx+14} 60 ${60+rx+6} 100Z" fill="#ff7a2e" opacity=".85"/><path d="M${60-rx+4} 100 Q${60-rx} 70 ${60-rx+14} 56 Q 56 44 60 34 Q 64 44 ${60+rx-14} 56 Q${60+rx} 70 ${60+rx-4} 100Z" fill="#ffd166" opacity=".9"/></g>`;
+  if (stage >= 5) g += `<ellipse cx="60" cy="${cy-ry-14}" rx="20" ry="5" fill="none" stroke="#ffd166" stroke-width="3"/>`;
+  if (stage >= 1) {
+    g += `<path d="M${60-rx+2} ${cy+4} q-10 -6 -14 4 t-12 2" fill="none" stroke="${st.dk}" stroke-width="3" stroke-linecap="round"/>`;
+    g += `<path d="M${60+rx-2} ${cy+4} q10 -6 14 4 t12 2" fill="none" stroke="${st.dk}" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  if (stage >= 4) g += `<path d="M${60-12} ${cy-ry+4} l-8 -16 l14 10Z M${60+12} ${cy-ry+4} l8 -16 l-14 10Z" fill="#fff4d6" stroke="${st.dk}" stroke-width="1.5"/>`;
+  g += `<ellipse cx="60" cy="${cy}" rx="${rx}" ry="${ry}" fill="${st.col}" stroke="${st.dk}" stroke-width="3"/>`;
+  g += `<ellipse cx="${60-rx*0.35}" cy="${cy-ry*0.45}" rx="${rx*0.25}" ry="${ry*0.15}" fill="#fff" opacity=".35"/>`;
+  if (stage >= 2) {
+    const w = rx * 0.7;
+    g += `<path d="M${60-w} ${cy+ry*0.45} q${w/4} -8 ${w/2} 0 t${w/2} 0 t${w/2} 0 t${w/2} 0" fill="none" stroke="#fff" stroke-width="2" opacity=".45"/>`;
+    g += `<path d="M${60-w} ${cy+ry*0.45} q${w/4} 8 ${w/2} 0 t${w/2} 0 t${w/2} 0 t${w/2} 0" fill="none" stroke="#fff" stroke-width="2" opacity=".45"/>`;
+  }
+  if (stage >= 3) g += `<path d="M${60-rx*0.8} ${cy-ry*0.35} Q60 ${cy-ry-10} ${60+rx*0.8} ${cy-ry*0.35} L${60+rx*0.8} ${cy-ry*0.15} Q60 ${cy-ry*0.7} ${60-rx*0.8} ${cy-ry*0.15}Z" fill="#cfd8ff" stroke="#6d7bb8" stroke-width="2"/><path d="M60 ${cy-ry-6} q-2 -12 8 -16 q-4 8 2 14" fill="${stage>=5?'#ffd166':'#ff5d6c'}"/>`;
+  const ey = cy - 2, ex = 9 + stage * 0.6;
+  g += `<circle cx="${60-ex}" cy="${ey}" r="6.5" fill="#fff"/><circle cx="${60+ex}" cy="${ey}" r="6.5" fill="#fff"/>`;
+  g += `<circle cx="${60-ex+1.5}" cy="${ey+1}" r="3.4" fill="#111"/><circle cx="${60+ex+1.5}" cy="${ey+1}" r="3.4" fill="#111"/>`;
+  if (mood === 'sad') {
+    g += `<path d="M${60-ex-6} ${ey-10} l10 4 M${60+ex+6} ${ey-10} l-10 4" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>`;
+    g += `<path d="M52 ${cy+12} q8 -7 16 0" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>`;
+  } else {
+    g += `<path d="M51 ${cy+8} q9 9 18 0" fill="${mood==='happy'?'#7a1f2b':'none'}" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>`;
+    g += `<circle cx="${60-ex-6}" cy="${ey+9}" r="3" fill="#ff7aa2" opacity=".5"/><circle cx="${60+ex+6}" cy="${ey+9}" r="3" fill="#ff7aa2" opacity=".5"/>`;
+  }
+  return `<svg class="sprite ${mood}" width="${size}" height="${size}" viewBox="0 0 120 120">${g}</svg>`;
+}
+function bossSVG(size = 110, hurt = false) {
+  return `<svg class="sprite ${hurt?'sad':''}" width="${size}" height="${size}" viewBox="0 0 120 120">
+  <path d="M20 70 L10 50 L28 52 L26 30 L44 42 L52 20 L62 40 L76 22 L80 44 L98 34 L94 56 L112 58 L98 74 L108 92 L86 90 L80 108 L64 94 L50 110 L42 92 L22 100 L28 82Z" fill="#7a2a8a" stroke="#3d0f47" stroke-width="3"/>
+  <circle cx="48" cy="60" r="9" fill="#fff"/><circle cx="74" cy="60" r="9" fill="#fff"/>
+  <circle cx="50" cy="62" r="4.5" fill="#d10f2e"/><circle cx="72" cy="62" r="4.5" fill="#d10f2e"/>
+  <path d="M38 50 l16 6 M84 50 l-16 6" stroke="#1a0620" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M42 80 L50 74 L56 82 L62 74 L68 82 L74 74 L80 80 L72 88 L50 88Z" fill="#1a0620"/>
+  <path d="M50 78 l3 6 l3 -6 M62 78 l3 6 l3 -6" fill="#fff"/></svg>`;
+}
+
+// ===================== FX =====================
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2500); }
+function floatXP(n, el) {
+  const d = document.createElement('div'); d.className = 'xpfloat'; d.textContent = '+' + n + ' XP';
+  const r = el ? el.getBoundingClientRect() : {left: innerWidth/2 - 40, top: innerHeight/2};
+  d.style.left = (r.left + 20) + 'px'; d.style.top = (r.top) + 'px';
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1000);
+}
+function confetti(n = 60) {
+  const cols = ['#39ff88','#5bc0ff','#ffd166','#ff5d6c','#b388ff'];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div'); c.className = 'conf';
+    c.style.left = Math.random() * 100 + 'vw'; c.style.background = pick(cols);
+    c.style.animationDuration = (1.5 + Math.random() * 1.8) + 's'; c.style.animationDelay = Math.random() * .4 + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 4000);
+  }
+}
+function addXP(n, el) {
+  if (n <= 0) return;
+  const before = lvl(); S.xp += n; const after = lvl(); save();
+  floatXP(n, el); drawTop();
+  if (after.L > before.L) {
+    const s0 = stageOf(before.L), s1 = stageOf(after.L);
+    confetti(90);
+    const o = document.createElement('div'); o.className = 'lvlup';
+    o.innerHTML = `${spriteSVG(s1, 170, 'happy')}<h1>${s1 > s0 ? 'EVOLUTION!' : 'LEVEL UP!'}</h1>
+      <div style="font-size:20px;font-weight:700">Level ${after.L}${s1 > s0 ? ` · became <span style="color:${STAGES[s1].col}">${STAGES[s1].name}</span>` : ''}</div>
+      <p class="mut">${nextEvoText(after.L)}</p><button class="btn" style="max-width:260px">Let's go</button>`;
+    o.querySelector('button').onclick = () => o.remove();
+    document.body.appendChild(o);
+  }
+  checkBadges();
+}
+function nextEvoText(L) {
+  const s = stageOf(L); const nx = STAGES[s + 1];
+  return nx ? `Next evolution at Lv ${nx.min}: ${nx.name}` : 'Final form reached. You are the thermocycler now.';
+}
+function bump(mood) {
+  const sp = $('#top .sprite'); if (!sp) return;
+  const L = lvl().L; sp.outerHTML = spriteSVG(stageOf(L), 40, mood);
+}
+
+// ===================== BADGES =====================
+const BADGES = [
+  ['first','🩸','First Blood','Get your first answer right',()=>S.totalOK>=1],
+  ['sharp','🎯','Sharpshooter','100 correct answers',()=>S.totalOK>=100],
+  ['c5','🔥','On Fire','5-answer combo',()=>S.bestCombo>=5],
+  ['c10','☄️','Chain Reaction','10-answer combo (like PCR, but you)',()=>S.bestCombo>=10],
+  ['calc','🧮','Human Pipette','25 calc problems correct',()=>S.calcOK>=25],
+  ['gel','🧬','Band Reader','15 gel questions correct',()=>S.gelOK>=15],
+  ['g10','📜','Scholar','3-star 10 review questions',()=>mastered()>=10],
+  ['g58','👑','Holy Grail','3-star ALL 58 review questions',()=>mastered()>=58],
+  ['frq','✍️','Essayist','Finish 3 FRQ scenarios',()=>S.frqDone.length>=3],
+  ['flash','🃏','Card Shark','60 flashcards marked "got it"',()=>S.flashOK>=60],
+  ['boss','⚔️','DNase Slayer','Defeat the boss',()=>S.bossWins>=1],
+  ['boss5','🛡️','Flawless','Beat the boss without losing a heart',()=>S.bossPerfect>=1],
+  ['l5','🐣','Taq Pup','Reach level 5',()=>lvl().L>=5],
+  ['l11','🦖','Thermus Rex','Reach level 11',()=>lvl().L>=11],
+  ['st3','📅','Consistent','3-day study streak',()=>S.streak>=3]
+];
+function checkBadges() {
+  BADGES.forEach(b => { if (!S.badges.includes(b[0]) && b[4]()) { S.badges.push(b[0]); save(); setTimeout(() => toast(`${b[1]} Badge unlocked: ${b[2]}`), 300); } });
+}
+const mastered = () => RQ.filter(r => (S.rq[r.n]?.s || 0) >= 3).length;
+
+// ===================== TOP BAR =====================
+function drawTop() {
+  const v = lvl(); const st = stageOf(v.L);
+  $('#top').innerHTML = `<div class="mini" id="homeBtn">${spriteSVG(st, 40)}</div>
+  <div class="bar"><div class="lv">Lv ${v.L} · ${STAGES[st].name}</div>
+  <div class="xpbar"><i style="width:${(v.r / v.n * 100).toFixed(1)}%"></i></div>
+  <div class="xptxt">${v.r} / ${v.n} XP</div></div>
+  <div id="combo">${S.combo >= 2 ? '🔥×' + S.combo : ''}</div>`;
+  $('#homeBtn').onclick = home;
+}
+function setCombo(ok) {
+  if (ok) { S.combo++; if (S.combo > S.bestCombo) S.bestCombo = S.combo; } else S.combo = 0;
+  save(); const c = $('#combo'); if (c) c.textContent = S.combo >= 2 ? '🔥×' + S.combo : '';
+}
+function backBar(title, to = home) {
+  return `<div class="hdr"><button class="back" id="bk">‹ Back</button><h2 style="margin:0">${title}</h2></div>`;
+}
+function bindBack(to = home) { const b = $('#bk'); if (b) b.onclick = to; }
+
+// ===================== HOME =====================
+function home() {
+  window.scrollTo(0, 0); drawTop();
+  const v = lvl(); const st = stageOf(v.L);
+  const acc = S.totalQ ? Math.round(S.totalOK / S.totalQ * 100) : 0;
+  main.innerHTML = `
+  <div class="card" style="display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#151c33,#14263a)">
+    <div>${spriteSVG(st, 110)}</div>
+    <div style="flex:1"><h3>Your study buddy</h3><h1 style="color:${STAGES[st].col}">${STAGES[st].name}</h1>
+    <div class="mut">${nextEvoText(v.L)}</div></div>
+  </div>
+  <div class="card"><div class="row" style="text-align:center">
+    <div><div style="font-size:22px;font-weight:800">${S.streak}🔥</div><div class="mut">day streak</div></div>
+    <div><div style="font-size:22px;font-weight:800">${mastered()}/58</div><div class="mut">mastered</div></div>
+    <div><div style="font-size:22px;font-weight:800">${acc}%</div><div class="mut">accuracy</div></div>
+  </div></div>
+  <div class="grid">
+    <button class="tile big" data-go="grail"><div class="ic">📜</div><div><b>The Holy Grail · 58 review Qs</b><br><span>Every review-sheet question with a model answer. Self-grade to earn stars.</span></div></button>
+    <button class="tile" data-go="quick"><div class="ic">⚡</div><div><b>Quick Fire</b><br><span>MCQ runs, combo XP</span></div></button>
+    <button class="tile" data-go="calc"><div class="ic">🧮</div><div><b>Calc Lab</b><br><span>Infinite math problems</span></div></button>
+    <button class="tile" data-go="gel"><div class="ic">🧬</div><div><b>Gel Reader</b><br><span>Read bands, call genotypes</span></div></button>
+    <button class="tile" data-go="frq"><div class="ic">✍️</div><div><b>FRQ Arena</b><br><span>Multi-part scenarios</span></div></button>
+    <button class="tile" data-go="flash"><div class="ic">🃏</div><div><b>Flashcards</b><br><span>${CARDS.length} key terms</span></div></button>
+    <button class="tile" data-go="weak"><div class="ic">🩹</div><div><b>Weak Spots</b><br><span>Redo what you missed</span></div></button>
+    <button class="tile boss" data-go="boss"><div class="ic">⚔️</div><div><b>Boss Fight: The DNase Overlord</b><br><span>22-question mock exam. 5 hearts. Combos crit. ${S.bossWins ? 'Slain ×' + S.bossWins : 'Undefeated…'}</span></div></button>
+    <button class="tile" data-go="badges"><div class="ic">🏅</div><div><b>Badges</b><br><span>${S.badges.length}/${BADGES.length} unlocked</span></div></button>
+    <button class="tile" data-go="stats"><div class="ic">📊</div><div><b>Stats</b><br><span>By topic</span></div></button>
+  </div>`;
+  $$('[data-go]').forEach(b => b.onclick = () => ({grail, quick: quickSetup, calc: calcLab, gel: gelSetup, frq: frqList, flash: flashSetup, weak: weakSpots, boss: bossIntro, badges, stats})[b.dataset.go]());
+}
+
+// ===================== HOLY GRAIL =====================
+let grailFilter = 'all';
+function starStr(n) { const s = S.rq[n]?.s; return s === undefined ? '<span class="mut">new</span>' : '★'.repeat(s) + '☆'.repeat(3 - s); }
+function grail() {
+  window.scrollTo(0, 0);
+  const list = RQ.filter(r => grailFilter === 'all' || r.s === grailFilter);
+  main.innerHTML = backBar('The Holy Grail') + `
+  <div class="card"><div class="mut">Read the question, try answering out loud or in the box, reveal the model answer, then tick the key points you actually hit. 3 stars = mastered.</div>
+  <div class="row" style="margin-top:6px"><button class="btn" id="drill">🎯 Drill 10 weakest</button></div>
+  <div style="margin-top:10px" class="mut">Mastered: <b style="color:var(--acc)">${mastered()}</b> / 58</div>
+  <div class="meter"><i style="width:${mastered() / 58 * 100}%;background:var(--acc)"></i></div></div>
+  <div class="chips"><button class="chip ${grailFilter==='all'?'on':''}" data-f="all">All 58</button>${Object.entries(SECTIONS).map(([k, v]) => `<button class="chip ${grailFilter===k?'on':''}" data-f="${k}">${v}</button>`).join('')}</div>
+  <div class="card" style="padding:6px 12px">${list.map(r => `<button class="rqrow" data-n="${r.n}"><div class="num">${r.n}</div><div class="t">${r.q}</div><div class="stars">${starStr(r.n)}</div></button>`).join('')}</div>`;
+  bindBack();
+  $$('.chip').forEach(c => c.onclick = () => { grailFilter = c.dataset.f; grail(); });
+  $$('.rqrow').forEach(b => b.onclick = () => grailQ([+b.dataset.n], 0, grail));
+  $('#drill').onclick = () => {
+    const pool = RQ.filter(r => grailFilter === 'all' || r.s === grailFilter);
+    const sorted = shuffle(pool).sort((a, b) => (S.rq[a.n]?.s ?? -1) - (S.rq[b.n]?.s ?? -1));
+    grailQ(sorted.slice(0, 10).map(r => r.n), 0, grail);
+  };
+}
+function grailQ(seq, i, done) {
+  window.scrollTo(0, 0);
+  const r = RQ.find(x => x.n === seq[i]);
+  main.innerHTML = backBar(seq.length > 1 ? `Drill ${i + 1}/${seq.length}` : 'Review Q' + r.n) + `
+  <div class="card"><span class="tag">Review #${r.n}</span><span class="tag">${SECTIONS[r.s]}</span> <span class="stars">${starStr(r.n)}</span>
+  <div class="q">${r.q}</div>
+  <textarea id="mine" placeholder="Type your answer (optional), or say it out loud…"></textarea>
+  <button class="btn" id="rev">Reveal model answer</button><div id="out"></div></div>`;
+  bindBack(done);
+  $('#rev').onclick = () => {
+    $('#rev').remove();
+    const mine = $('#mine').value.trim();
+    $('#out').innerHTML = `${mine ? `<div class="expl" style="border-color:var(--mut)"><b>You wrote:</b><br>${esc(mine)}</div>` : ''}
+    <div class="expl ans">${r.a}</div>
+    <h3 style="margin-top:14px">Tick what you got (be honest 👀)</h3>
+    ${r.k.map((k, j) => `<button class="kp" data-j="${j}"><div class="box"></div><div>${k}</div></button>`).join('')}
+    <button class="btn" id="grade">Grade me</button>`;
+    $$('.kp').forEach(b => b.onclick = () => { b.classList.toggle('on'); b.querySelector('.box').textContent = b.classList.contains('on') ? '✓' : ''; });
+    $('#grade').onclick = () => {
+      const got = $$('.kp.on').length, tot = r.k.length;
+      const stars = got === tot ? 3 : Math.min(2, Math.round(got / tot * 3));
+      const prev = S.rq[r.n]?.s; S.rq[r.n] = {s: stars, c: (S.rq[r.n]?.c || 0) + 1}; save();
+      const xp = got * 5 + (got === tot ? 5 : 0);
+      if (got === tot) { S.totalOK++; bump('happy'); } else bump(got ? '' : 'sad');
+      S.totalQ++; save();
+      addXP(xp, $('#grade'));
+      $('#grade').outerHTML = `<div class="expl" style="border-color:var(--gold)"><b>${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</b> ${got}/${tot} key points${prev !== undefined && stars > prev ? ' · improved!' : ''}</div>
+      <button class="btn" id="nx">${i + 1 < seq.length ? 'Next question →' : 'Done'}</button>
+      ${stars < 3 ? '<button class="btn sec" id="again">Try this one again</button>' : ''}`;
+      $('#nx').onclick = () => i + 1 < seq.length ? grailQ(seq, i + 1, done) : done();
+      const ag = $('#again'); if (ag) ag.onclick = () => grailQ(seq, i, done);
+    };
+  };
+}
+
+// ===================== CALC GENERATORS =====================
+const r3 = x => Number(Number(x).toPrecision(3));
+const SUP = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function fmt(x) {
+  if (!isFinite(x)) return '—';
+  const a = Math.abs(x);
+  if (a >= 1e6 || (a > 0 && a < 1e-4)) { const e = Math.floor(Math.log10(a)); return (x / 10 ** e).toFixed(2) + ' × 10' + String(e).split('').map(c => SUP[c]).join(''); }
+  if (a >= 1000) return Math.round(x).toLocaleString();
+  return String(r3(x));
+}
+const COMPOUNDS = [['NaCl',58.44],['NaOH',40.00],['KCl',74.55],['glucose (C₆H₁₂O₆)',180.16],['CaCl₂·2H₂O',147.01],['MgSO₄·7H₂O',246.47],['Tris',121.14]];
+const volStr = mL => mL >= 1000 ? (mL / 1000).toFixed(2) + ' L' : mL + ' mL';
+const GENS = {
+  mass: () => { const [c, mw] = pick(COMPOUNDS), M = pick([0.100,0.150,0.200,0.250,0.500,0.750,1.00,1.50,2.00,2.50]), V = pick([50,100,250,500,750,1000,2000,3000]);
+    const ans = M * V / 1000 * mw;
+    return {cat:'mol', q:`How many grams of ${c} (${mw} g/mol) are needed to make ${volStr(V)} of a ${M} M solution?`, ans, unit:'g',
+      dist:[M * V * mw, M * mw, M * V / 1000], hint:'g = M × L × molar mass',
+      sol:`g = M × V(L) × MM<br>= ${M} × ${(V/1000)} L × ${mw}<br>= <b>${fmt(ans)} g</b>${V < 1000 ? `<br><i>Trap: ${V} mL = ${V/1000} L</i>` : ''}`}; },
+  molar: () => { const [c, mw] = pick(COMPOUNDS), V = pick([100,200,250,500,1000]); const g = r3(pick([0.1,0.2,0.25,0.5,1,1.5]) * V / 1000 * mw);
+    const ans = g / mw / (V / 1000);
+    return {cat:'mol', q:`${g} g of ${c} (${mw} g/mol) is dissolved to make ${volStr(V)} of solution. What is the molarity?`, ans, unit:'M',
+      dist:[g / mw / V, g / (V / 1000), g * mw / (V / 1000)], hint:'M = (g ÷ MM) ÷ L',
+      sol:`moles = ${g} ÷ ${mw} = ${fmt(g / mw)} mol<br>M = ${fmt(g / mw)} mol ÷ ${V / 1000} L = <b>${fmt(ans)} M</b>`}; },
+  dil: () => { const C1 = pick([2.00,3.50,5.00,6.00,10.0,12.0]); const C2 = pick([0.100,0.250,0.500,1.00,1.50].filter(x => x < C1)); const V2 = pick([50.0,100,200,250,500]);
+    const V1 = C2 * V2 / C1, askW = Math.random() < .35, ans = askW ? V2 - V1 : V1;
+    return {cat:'dil', q:`You need ${V2} mL of ${C2} M from a ${C1} M stock. How many mL of ${askW ? '<b>water</b>' : '<b>stock</b>'} do you need?`, ans, unit:'mL',
+      dist: askW ? [V1, V2, V2 + V1] : [C1 * V2 / C2, V2 - V1, C2 * C1 / V2 * 100], hint:'C₁V₁ = C₂V₂',
+      sol:`(${C1})(V₁) = (${C2})(${V2})<br>V₁ = ${fmt(V1)} mL of stock<br>Water = ${V2} − ${fmt(V1)} = ${fmt(V2 - V1)} mL<br>Answer: <b>${fmt(ans)} mL</b>`}; },
+  addw: () => { const C = pick([0.500,0.750,1.00,2.00,3.00]), V = pick([50,100,150,200,250]), W = pick([100,200,300,400,700]);
+    const ans = C * V / (V + W);
+    return {cat:'dil', q:`${W} mL of water is added to ${V} mL of a ${C} M solution. What is the new molarity?`, ans, unit:'M',
+      dist:[C * V / W, C * W / (V + W), C * (V + W) / V], hint:'V₂ is the TOTAL volume',
+      sol:`V₂ = ${V} + ${W} = ${V + W} mL (not ${W}!)<br>C₂ = (${C})(${V}) ÷ ${V + W} = <b>${fmt(ans)} M</b>`}; },
+  serial: () => { const st = pick([1.00,2.00,5.00,10.0]), f = pick([10,10,2]), n = pick([2,3,4]);
+    const ans = st / f ** n;
+    return {cat:'dil', q:`You perform ${n} serial 1:${f} dilutions starting from a ${st} M stock. What is the concentration of the last tube?`, ans, unit:'M',
+      dist:[st / f ** (n + 1), st / f ** (n - 1), st / (f * n)], hint:`Divide by ${f} once per step`,
+      sol:`${st} ÷ ${f}${n > 1 ? '^' + n : ''} = ${st} ÷ ${f ** n} = <b>${fmt(ans)} M</b>`}; },
+  buf: () => { const X = pick([10,20,50]), V = pick([250,500,1000,1500,2000]), askW = Math.random() < .4;
+    const s = V / X, ans = askW ? V - s : s;
+    return {cat:'gel', q:`How many mL of ${askW ? '<b>water</b>' : `<b>${X}X stock</b>`} do you need to make ${V} mL of 1X buffer from ${X}X stock?`, ans, unit:'mL',
+      dist: askW ? [s, V, V + s] : [V - s, V / (X * 10), X * 10], hint:'(X stock)(V₁) = (1X)(V₂)',
+      sol:`(${X}X)(V₁) = (1X)(${V})<br>V₁ = ${fmt(s)} mL stock<br>water = ${V} − ${fmt(s)} = ${fmt(V - s)} mL<br>Answer: <b>${fmt(ans)} mL</b>`}; },
+  aga: () => { const p = pick([0.8,1.0,1.5,2.0,2.5,3.0]), V = pick([25,40,50,60,100,150]);
+    const ans = p * V / 100;
+    return {cat:'gel', q:`How many grams of agarose for ${V} mL of a ${p}% (m/v) gel?`, ans, unit:'g',
+      dist:[p * V, p * V / 10, p / V * 100], hint:'% = g ÷ mL × 100',
+      sol:`${p}% = x ÷ ${V} × 100<br>x = ${p} × ${V} ÷ 100 = <b>${fmt(ans)} g</b>`}; },
+  pcr: (small) => { const k = pick([1,1,2,3,4,5,10]), n = small ? pick([3,4,5,6,7,8,10]) : pick([4,5,6,8,10,20,25,30]);
+    const ans = k * 2 ** n;
+    return {cat:'pcr', q:`Starting with ${k} cop${k > 1 ? 'ies' : 'y'} of the target, how many copies after ${n} PCR cycles?`, ans, unit:'copies',
+      dist:[k > 1 ? 2 ** n : 2 ** (n + 1), k * 2 ** (n - 1), k * 2 * n], hint: k > 1 ? `${k} × 2ⁿ` : '2ⁿ',
+      sol:`${k > 1 ? k + ' × ' : ''}2^${n} = <b>${fmt(ans)}</b> copies`}; },
+  ct: () => { const a = pick([16,17,18,19,20,21,22]), d = pick([1,2,3,4,5]), lowA = Math.random() < .5;
+    const ans = 2 ** d, ca = lowA ? a : a + d, cb = lowA ? a + d : a;
+    return {cat:'qpcr', q:`qPCR: Sample A Ct = ${ca}, Sample B Ct = ${cb}. How many times MORE starting template does Sample ${lowA ? 'A' : 'B'} have?`, ans, unit:'×',
+      dist:[d, 2 * d, 10 ** Math.min(d, 3)], hint:'Each Ct ≈ 2×; lower Ct = more',
+      sol:`ΔCt = ${d}; fold = 2^${d} = <b>${ans}×</b>. Lower Ct (Sample ${lowA ? 'A' : 'B'}) = more template.`}; }
+};
+const CALC_CATS = {all:'All', mol:'Molarity', dil:'Dilutions', gel:'Buffers & gels', pcr:'PCR math', qpcr:'qPCR'};
+function genCalc(cat = 'all', small = true) {
+  const keys = Object.keys(GENS).filter(k => cat === 'all' || GENS[k](true).cat === cat);
+  return GENS[pick(keys)](small);
+}
+function calcAsMCQ(g) {
+  const fmtU = x => fmt(x) + (g.unit === '×' ? '×' : ' ' + g.unit);
+  const right = fmtU(g.ans); const seen = new Set([right]); const opts = [{t: right, ok: 1}];
+  const extra = [...g.dist, g.ans * 2, g.ans / 2, g.ans * 10, g.ans / 10];
+  for (const d of extra) { if (opts.length >= 4) break; const t = fmtU(d); if (!seen.has(t) && d > 0 && isFinite(d)) { seen.add(t); opts.push({t}); } }
+  return {tag: g.cat === 'mol' || g.cat === 'dil' ? 'sol' : g.cat, q: '🧮 ' + g.q, opts: shuffle(opts), expl: g.sol, calc: 1};
+}
+
+// ===================== GEL =====================
+const LADDER = [1500,1000,900,800,700,600,500,400,300,200,100];
+function gelY(bp) { const hi = Math.log10(1700), lo = Math.log10(85); return 34 + (hi - Math.log10(bp)) / (hi - lo) * 216; }
+function gelSVG(lanes) { // lanes[0] = ladder
+  const lw = 34, gap = 10, x0 = 46, W = x0 + lanes.length * (lw + gap) + 6;
+  let s = `<svg width="${Math.min(W * 1.15, 340)}" viewBox="0 0 ${W} 262" style="max-width:100%"><defs><filter id="gl"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+  <rect x="${x0 - 6}" y="14" width="${W - x0}" height="244" rx="6" fill="#0a1a14" stroke="#1d3a2e"/>
+  <text x="4" y="27" fill="#c9d3ff" font-size="14" font-weight="700">−</text><text x="4" y="256" fill="#ff5d6c" font-size="14" font-weight="700">+</text>`;
+  lanes.forEach((bands, i) => {
+    const x = x0 + i * (lw + gap);
+    s += `<rect x="${x}" y="20" width="${lw}" height="7" rx="1.5" fill="#000" stroke="#2c5446"/>`;
+    s += `<text x="${x + lw / 2}" y="${i ? 11 : 11}" fill="#c9d3ff" font-size="9" text-anchor="middle">${i ? 'Lane ' + (i + 1) : 'Ladder'}</text>`;
+    bands.forEach(bp => { const y = gelY(bp);
+      s += `<rect x="${x + 1}" y="${y - 2}" width="${lw - 2}" height="4.5" rx="2" fill="#39ff88" filter="url(#gl)" opacity=".95"/><rect x="${x + 3}" y="${y - 1}" width="${lw - 6}" height="2" rx="1" fill="#d9ffe9"/>`;
+      if (!i) s += `<text x="${x - 4}" y="${y + 3}" fill="#97a3cf" font-size="8.5" text-anchor="end">${bp}</text>`;
+    });
+  });
+  return s + '</svg>';
+}
+const GENO = {'+/+':[941], '+/−':[941,641], '−/−':[641]};
+const GENO_TXT = {'+/+':'+/+ (Alu on both chr 16s)', '+/−':'+/− (Alu on one chr 16)', '−/−':'−/− (no Alu on either)'};
+function gelItem() {
+  const t = pick(['geno','geno','size','size','rank','count']);
+  if (t === 'geno' || t === 'count') {
+    const n = pick([2,3,4]); const g = Array.from({length: n}, () => pick(Object.keys(GENO)));
+    const k = Math.floor(Math.random() * n); const lanes = [LADDER, ...g.map(x => GENO[x])];
+    if (t === 'count') {
+      const ans = {'+/+':'2','+/−':'1','−/−':'0'}[g[k]];
+      return {tag:'gel', gel:1, svg: gelSVG(lanes), q:`PV92 gel. How many copies of chromosome 16 in Lane ${k + 2} carry the Alu insert?`,
+        opts: shuffle(['0','1','2','Can\'t tell from a gel'].map(x => ({t: x, ok: x === ans}))),
+        expl:`Lane ${k + 2} shows ${GENO[g[k]].join(' + ')} bp → ${GENO_TXT[g[k]]}. 941 bp = with Alu, 641 bp = without.`};
+    }
+    return {tag:'gel', gel:1, svg: gelSVG(lanes), q:`PV92 gel (641 bp = no Alu, 941 bp = Alu). What is the genotype in Lane ${k + 2}?`,
+      opts: shuffle(Object.keys(GENO).map(x => ({t: GENO_TXT[x], ok: x === g[k]}))),
+      expl:`Lane ${k + 2} has band(s) at ${GENO[g[k]].join(' and ')} bp. Compare to the ladder: ~941 sits just above 900, ~641 just above 600. ${g[k] === '+/−' ? 'Two bands = heterozygous.' : 'One band = both alleles the same size (homozygous).'}`};
+  }
+  if (t === 'size') {
+    const i = Math.floor(Math.random() * (LADDER.length - 1)); const hi = LADDER[i], lo = LADDER[i + 1];
+    const f = .3 + Math.random() * .4; const bp = Math.round(10 ** (Math.log10(lo) + f * (Math.log10(hi) - Math.log10(lo))));
+    const ranges = LADDER.slice(0, -1).map((h, j) => [LADDER[j + 1], h]);
+    const near = shuffle(ranges.filter((_, j) => j !== i && Math.abs(j - i) <= 3)).slice(0, 3);
+    const opts = shuffle([[lo, hi], ...near].map(([a, b]) => ({t: `between ${a} and ${b} bp`, ok: a === lo})));
+    const lane = 1 + Math.floor(Math.random() * 3);
+    const lanes = [LADDER]; for (let j = 1; j <= 3; j++) lanes.push(j === lane ? [bp] : [pick([250,450,750,1200])]);
+    return {tag:'gel', gel:1, svg: gelSVG(lanes), q:`Using the ladder, estimate the size of the band in Lane ${lane + 1}.`, opts,
+      expl:`The Lane ${lane + 1} band sits between the ${hi} and ${lo} bp ladder bands (~${bp} bp). Larger fragments stay closer to the wells.`};
+  }
+  // rank
+  const sizes = shuffle([150,300,450,700,950,1300]).slice(0, 4); const small = Math.random() < .5;
+  const target = small ? Math.min(...sizes) : Math.max(...sizes); const ti = sizes.indexOf(target);
+  return {tag:'gel', gel:1, svg: gelSVG([LADDER, ...sizes.map(s => [s])]), q:`Which lane contains the ${small ? 'SMALLEST' : 'LARGEST'} DNA fragment?`,
+    opts: sizes.map((_, j) => ({t: 'Lane ' + (j + 2), ok: j === ti})),
+    expl: small ? `The band farthest from the wells (closest to +) is smallest — it slips through the agarose pores fastest. Lane ${ti + 2} ≈ ${target} bp.` : `The band closest to the wells is largest — big fragments are slowed most by the agarose sieve. Lane ${ti + 2} ≈ ${target} bp.`};
+}
+
+// ===================== MCQ PICKING =====================
+function mcqItem(i) {
+  const m = MCQ[i];
+  return {tag: m[0], rq: m[1], mid: i, q: m[2], opts: shuffle([{t: m[3], ok: 1}, {t: m[4]}, {t: m[5]}, {t: m[6]}]), expl: m[7]};
+}
+function pickMCQ(n, tag = 'all') {
+  let pool = MCQ.map((m, i) => i).filter(i => tag === 'all' || MCQ[i][0] === tag);
+  const w = i => { const s = S.mq[i]; if (!s) return 2.2; return Math.max(.25, 1 + 3 * s.w - .6 * Math.min(s.c, 4)); };
+  const out = [];
+  while (out.length < n && pool.length) {
+    const tot = pool.reduce((a, i) => a + w(i), 0); let r = Math.random() * tot;
+    let k = 0; for (; k < pool.length; k++) { r -= w(pool[k]); if (r <= 0) break; }
+    k = Math.min(k, pool.length - 1); out.push(pool[k]); pool.splice(k, 1);
+  }
+  return out;
+}
+
+// ===================== QUIZ RUNNER =====================
+function runQuiz(cfg) {
+  // cfg: {title, items:[()=>item], boss?, onAgain}
+  const st = {i: 0, ok: 0, xp: 0, miss: [], hp: 100, hearts: 5, done: false};
+  const total = cfg.items.length;
+  function show() {
+    window.scrollTo(0, 0);
+    if (cfg.boss && (st.hp <= 0 || st.hearts <= 0)) return end();
+    if (st.i >= total) return end();
+    const it = cfg.items[st.i]();
+    const L = lvl().L;
+    main.innerHTML = backBar(cfg.title) + (cfg.boss ? `
+      <div class="card" style="background:linear-gradient(135deg,#2a1240,#151c33)">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div id="me">${spriteSVG(stageOf(L), 80)}</div><div style="font-weight:900;font-size:22px;color:var(--mut)">VS</div><div id="foe">${bossSVG(84)}</div></div>
+        <div class="row" style="align-items:center;margin-top:6px"><div class="hearts">${'❤️'.repeat(st.hearts)}${'🖤'.repeat(5 - st.hearts)}</div>
+        <div style="flex:2"><div class="mut" style="font-size:12px">DNase Overlord · ${Math.max(0, st.hp)} HP</div><div class="hp"><i style="width:${Math.max(0, st.hp)}%"></i></div></div></div>
+      </div>` : '') + `
+      <div class="card"><div class="mut" style="font-size:13px">Question ${st.i + 1} / ${total}</div>
+      <div class="meter"><i style="width:${st.i / total * 100}%"></i></div>
+      <div style="margin-top:8px"><span class="tag">${SECTIONS[it.tag] || 'Gel'}</span>${it.rq ? `<span class="tag">Review #${it.rq}</span>` : ''}</div>
+      ${it.svg ? `<div class="gelwrap">${it.svg}</div>` : ''}
+      <div class="q">${it.q}</div>
+      <div id="opts">${it.opts.map((o, j) => `<button class="opt" data-j="${j}">${String.fromCharCode(65 + j)}. ${o.t}</button>`).join('')}</div>
+      <div id="after"></div></div>`;
+    bindBack(home);
+    $$('.opt').forEach(b => b.onclick = () => answer(it, +b.dataset.j));
+  }
+  function answer(it, j) {
+    const btns = $$('.opt'); btns.forEach(b => b.disabled = true);
+    const ok = !!it.opts[j].ok;
+    btns.forEach((b, k) => { if (it.opts[k].ok) b.classList.add('right'); });
+    if (!ok) btns[j].classList.add('wrong');
+    setCombo(ok); S.totalQ++;
+    const t = S.tag[it.tag] || (S.tag[it.tag] = {c: 0, t: 0}); t.t++;
+    if (it.mid !== undefined) { const m = S.mq[it.mid] || (S.mq[it.mid] = {c: 0, w: 0}); ok ? m.c++ : m.w++; }
+    let msg = '';
+    if (ok) {
+      st.ok++; t.c++; S.totalOK++; if (it.calc) S.calcOK++; if (it.gel) S.gelOK++;
+      const base = it.calc ? 15 : it.gel ? 12 : 10; const xp = base + Math.min(S.combo, 10) * 2; st.xp += xp;
+      save(); addXP(xp, btns[j]); bump('happy');
+      if (cfg.boss) { const crit = S.combo >= 3; const dmg = crit ? 11 : 7; st.hp -= dmg; msg = crit ? `💥 CRIT! −${dmg} HP` : `⚔️ Hit! −${dmg} HP`; }
+    } else {
+      save(); bump('sad'); st.miss.push({q: it.q, a: it.opts.find(o => o.ok).t, rq: it.rq});
+      if (cfg.boss) { st.hearts--; msg = '🩸 The DNase bites! −1 heart'; }
+    }
+    if (cfg.boss) {
+      const hb = $('.hp i'); if (hb) hb.style.width = Math.max(0, st.hp) + '%';
+      const hs = $('.hearts'); if (hs) hs.innerHTML = '❤️'.repeat(Math.max(0, st.hearts)) + '🖤'.repeat(5 - Math.max(0, st.hearts));
+      if (ok) $('#foe').innerHTML = bossSVG(84, true);
+    }
+    $('#after').innerHTML = `${msg ? `<div style="font-weight:800;margin-top:10px;color:${ok ? 'var(--gold)' : 'var(--bad)'}">${msg}</div>` : ''}
+      <div class="expl"><b>${ok ? pick(['Nice!','Correct!','Nailed it.','Yep!','Clean.']) : pick(['Not quite.','Close — but no.','Trap avoided next time.'])}</b><br>${it.expl}</div>
+      ${it.rq ? `<button class="btn sec small" id="seeRQ">📜 See review #${it.rq}</button>` : ''}
+      <button class="btn" id="nx">${(cfg.boss && (st.hp <= 0 || st.hearts <= 0)) || st.i + 1 >= total ? 'Finish' : 'Next →'}</button>`;
+    const sr = $('#seeRQ'); if (sr) sr.onclick = () => { const r = RQ.find(x => x.n === it.rq); const d = document.createElement('div'); d.className = 'expl ans'; d.innerHTML = `<b>#${r.n}: ${r.q}</b><br><br>${r.a}`; sr.replaceWith(d); };
+    $('#nx').onclick = () => { st.i++; show(); };
+    $('#after').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  }
+  function end() {
+    window.scrollTo(0, 0);
+    const pct = Math.round(st.ok / Math.max(1, Math.min(total, st.i + (st.i < total ? 1 : 0))) * 100);
+    let head = '';
+    if (cfg.boss) {
+      const win = st.hp <= 0;
+      if (win) { S.bossWins++; if (st.hearts === 5) S.bossPerfect++; save(); confetti(120); addXP(200); }
+      head = `<div style="text-align:center">${win ? spriteSVG(stageOf(lvl().L), 140, 'happy') : bossSVG(140)}
+        <h1 style="color:${win ? 'var(--acc)' : 'var(--bad)'}">${win ? 'DNase Overlord defeated!' : 'Your DNA got degraded…'}</h1>
+        <div class="mut">${win ? `+200 XP bonus${st.hearts === 5 ? ' · FLAWLESS 🛡️' : ''}` : 'Add more Chelex (study the misses) and try again.'}</div></div>`;
+    } else head = `<div style="text-align:center">${spriteSVG(stageOf(lvl().L), 120, st.ok / total >= .8 ? 'happy' : '')}<h1>${st.ok} / ${st.i >= total ? total : st.i + 1} correct</h1></div>`;
+    main.innerHTML = backBar(cfg.title) + `<div class="card">${head}
+      <div class="row" style="text-align:center;margin-top:10px"><div><b style="font-size:20px">+${st.xp}</b><div class="mut">XP earned</div></div><div><b style="font-size:20px">${S.bestCombo}</b><div class="mut">best combo ever</div></div></div></div>
+      ${st.miss.length ? `<div class="card"><h3>Review your misses</h3>${st.miss.map(m => `<div class="expl"><div style="font-weight:600">${m.q}</div><div style="color:var(--acc);margin-top:4px">✓ ${m.a}</div>${m.rq ? `<div class="mut" style="font-size:12px">Review #${m.rq}</div>` : ''}</div>`).join('')}</div>` : '<div class="card" style="text-align:center">Perfect run. 🧬</div>'}
+      <button class="btn" id="again">Go again</button><button class="btn sec" id="hm">Home</button>`;
+    bindBack(); $('#hm').onclick = home; $('#again').onclick = cfg.onAgain;
+    checkBadges();
+  }
+  show();
+}
+
+// ===================== MODES =====================
+let qfTag = 'all', qfLen = 10;
+function quickSetup() {
+  window.scrollTo(0, 0);
+  main.innerHTML = backBar('Quick Fire') + `<div class="card"><div class="mut">Multiple choice, ${MCQ.length} questions in the bank. Questions you miss come back more often. Combos boost XP.</div>
+  <h3 style="margin-top:12px">Topic</h3><div class="chips" style="flex-wrap:wrap"><button class="chip ${qfTag==='all'?'on':''}" data-t="all">Everything</button>${Object.entries(SECTIONS).map(([k, v]) => `<button class="chip ${qfTag===k?'on':''}" data-t="${k}">${v}</button>`).join('')}</div>
+  <h3>Length</h3><div class="chips">${[10,20,30].map(n => `<button class="chip ${qfLen===n?'on':''}" data-l="${n}">${n} questions</button>`).join('')}</div>
+  <button class="btn" id="go">Start ⚡</button></div>`;
+  bindBack();
+  $$('[data-t]').forEach(c => c.onclick = () => { qfTag = c.dataset.t; quickSetup(); });
+  $$('[data-l]').forEach(c => c.onclick = () => { qfLen = +c.dataset.l; quickSetup(); });
+  $('#go').onclick = startQuick;
+}
+function startQuick() {
+  const ids = pickMCQ(qfLen, qfTag);
+  runQuiz({title: 'Quick Fire', items: ids.map(i => () => mcqItem(i)), onAgain: startQuick});
+}
+function weakSpots() {
+  const ids = Object.entries(S.mq).filter(([i, s]) => s.w > 0 && s.w >= s.c * 0.5).sort((a, b) => (b[1].w - b[1].c) - (a[1].w - a[1].c)).map(x => +x[0]).slice(0, 15);
+  if (!ids.length) { toast('No weak spots yet. Go miss some questions 😅'); return; }
+  runQuiz({title: 'Weak Spots', items: shuffle(ids).map(i => () => mcqItem(i)), onAgain: weakSpots});
+}
+function gelSetup() {
+  const go = () => runQuiz({title: 'Gel Reader', items: Array.from({length: 8}, () => gelItem), onAgain: go});
+  go();
+}
+function bossIntro() {
+  window.scrollTo(0, 0);
+  main.innerHTML = backBar('Boss Fight') + `<div class="card" style="text-align:center;background:linear-gradient(135deg,#2a1240,#151c33)">
+  ${bossSVG(150)}<h1>The DNase Overlord</h1>
+  <p class="mut">It's come to chew up your template DNA. Hit it with right answers (7 dmg, <b>11 dmg crits</b> at a 3+ combo). Every miss costs a heart; lose all 5 and you're degraded. 22 mixed questions: MCQ, calculations, and gels, like the real exam.</p>
+  <button class="btn" id="fight" style="background:var(--bad);color:#fff">⚔️ FIGHT</button></div>`;
+  bindBack(); $('#fight').onclick = startBoss;
+}
+function startBoss() {
+  const ids = pickMCQ(14);
+  const items = [...ids.map(i => () => mcqItem(i)), ...Array.from({length: 5}, () => () => calcAsMCQ(genCalc('all', false))), ...Array.from({length: 3}, () => gelItem)];
+  runQuiz({title: 'Boss Fight', boss: true, items: shuffle(items), onAgain: startBoss});
+}
+
+// ---- Calc Lab (typed answers)
+let calcCat = 'all';
+function calcLab() {
+  window.scrollTo(0, 0);
+  const g = genCalc(calcCat, true);
+  main.innerHTML = backBar('Calc Lab') + `<div class="chips">${Object.entries(CALC_CATS).map(([k, v]) => `<button class="chip ${calcCat===k?'on':''}" data-c="${k}">${v}</button>`).join('')}</div>
+  <div class="card"><div class="mut" style="font-size:13px">Type a number. Within 2% counts (sig-fig friendly). ${S.calcOK} solved so far.</div>
+  <div class="q">${g.q}</div>
+  <div class="row" style="align-items:center;margin-top:10px"><input id="ci" type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"><div style="flex:0 0 auto;font-weight:700">${g.unit}</div></div>
+  <button class="btn" id="chk">Check</button><button class="btn sec small" id="hint">💡 Formula hint</button><button class="btn sec small" id="skip">Skip</button>
+  <div id="cout"></div></div>`;
+  bindBack();
+  $$('[data-c]').forEach(c => c.onclick = () => { calcCat = c.dataset.c; calcLab(); });
+  $('#hint').onclick = () => { $('#hint').outerHTML = `<div class="expl">${g.hint}</div>`; };
+  $('#skip').onclick = calcLab;
+  const check = () => {
+    const raw = $('#ci').value.replace(/,/g, '').replace(/\s/g, '').replace(/[×x]10\^?/i, 'e');
+    const v = parseFloat(raw); if (isNaN(v)) { toast('Enter a number'); return; }
+    const ok = Math.abs(v - g.ans) / Math.abs(g.ans) <= 0.02;
+    setCombo(ok); S.totalQ++;
+    const t = S.tag[g.cat === 'mol' || g.cat === 'dil' ? 'sol' : g.cat] || (S.tag[g.cat === 'mol' || g.cat === 'dil' ? 'sol' : g.cat] = {c: 0, t: 0}); t.t++;
+    if (ok) { t.c++; S.calcOK++; S.totalOK++; save(); addXP(20 + Math.min(S.combo, 10) * 2, $('#chk')); bump('happy'); }
+    else { save(); bump('sad'); }
+    $('#chk').remove(); $('#ci').disabled = true;
+    $('#cout').innerHTML = `<div class="expl sol" style="border-color:${ok ? 'var(--acc)' : 'var(--bad)'}"><b>${ok ? '✅ Correct!' : `❌ Answer: ${fmt(g.ans)} ${g.unit}`}</b><br>${g.sol}</div><button class="btn" id="nx">Next problem →</button>`;
+    $('#nx').onclick = calcLab;
+  };
+  $('#chk').onclick = check;
+  $('#ci').onkeydown = e => { if (e.key === 'Enter' && $('#chk')) check(); };
+}
+
+// ---- FRQ Arena
+function frqList() {
+  window.scrollTo(0, 0);
+  main.innerHTML = backBar('FRQ Arena') + `<div class="card mut">Multi-part free response like the exam's FRQs. Write it out, reveal the model answer, tick the points you earned. 6 XP per point.</div>` +
+    FRQS.map((f, i) => `<button class="tile" style="width:100%;margin-bottom:10px;min-height:0" data-i="${i}"><div><b>${S.frqDone.includes(i) ? '✅ ' : ''}${f.t}</b><br><span>${f.p}</span></div></button>`).join('');
+  bindBack();
+  $$('[data-i]').forEach(b => b.onclick = () => frqRun(+b.dataset.i, 0, {got: 0, tot: 0}));
+}
+function frqRun(fi, pi, sc) {
+  window.scrollTo(0, 0);
+  const f = FRQS[fi];
+  if (pi >= f.parts.length) {
+    if (!S.frqDone.includes(fi)) S.frqDone.push(fi); save(); checkBadges();
+    const pct = Math.round(sc.got / sc.tot * 100); if (pct >= 90) confetti(70);
+    main.innerHTML = backBar(f.t, frqList) + `<div class="card" style="text-align:center">${spriteSVG(stageOf(lvl().L), 120, pct >= 70 ? 'happy' : 'sad')}<h1>${sc.got}/${sc.tot} points · ${pct}%</h1><div class="mut">${pct >= 90 ? 'That would earn full credit.' : pct >= 70 ? 'Solid. Tighten the missing points.' : 'Reread the model answers, then try again.'}</div></div>
+    <button class="btn" id="re">Retry this FRQ</button><button class="btn sec" id="ls">All FRQs</button>`;
+    bindBack(frqList); $('#re').onclick = () => frqRun(fi, 0, {got: 0, tot: 0}); $('#ls').onclick = frqList; return;
+  }
+  const p = f.parts[pi];
+  main.innerHTML = backBar(f.t, frqList) + `<div class="card"><div class="expl" style="margin-top:0">${f.p}</div>
+  <div class="q">${p.q}</div><textarea id="mine" placeholder="Write your answer…"></textarea>
+  <button class="btn" id="rev">Reveal & grade</button><div id="out"></div></div>`;
+  bindBack(frqList);
+  $('#rev').onclick = () => {
+    $('#rev').remove();
+    $('#out').innerHTML = `<div class="expl ans">${p.a}</div><h3 style="margin-top:12px">Points earned</h3>${p.k.map(k => `<button class="kp"><div class="box"></div><div>${k}</div></button>`).join('')}<button class="btn" id="sub">Submit</button>`;
+    $$('.kp').forEach(b => b.onclick = () => { b.classList.toggle('on'); b.querySelector('.box').textContent = b.classList.contains('on') ? '✓' : ''; });
+    $('#sub').onclick = () => {
+      const got = $$('.kp.on').length; sc.got += got; sc.tot += p.k.length;
+      if (got === p.k.length) { setCombo(true); bump('happy'); } else if (!got) { setCombo(false); bump('sad'); }
+      addXP(got * 6, $('#sub')); frqRun(fi, pi + 1, sc);
+    };
+  };
+}
+
+// ---- Flashcards
+let flashRev = false;
+function flashSetup() {
+  window.scrollTo(0, 0);
+  main.innerHTML = backBar('Flashcards') + `<div class="card"><div class="mut">Tap the card to flip. "Again" sends it to the back of the deck; "Got it" removes it (+3 XP).</div>
+  <div class="chips" style="margin-top:10px"><button class="chip ${!flashRev?'on':''}" data-r="0">Term → Definition</button><button class="chip ${flashRev?'on':''}" data-r="1">Definition → Term</button></div>
+  <button class="btn" id="go">Shuffle & start (${CARDS.length})</button><button class="btn sec" id="go20">Quick 20</button></div>`;
+  bindBack();
+  $$('[data-r]').forEach(c => c.onclick = () => { flashRev = c.dataset.r === '1'; flashSetup(); });
+  $('#go').onclick = () => flashRun(shuffle(CARDS.map((_, i) => i)), 0);
+  $('#go20').onclick = () => flashRun(shuffle(CARDS.map((_, i) => i)).slice(0, 20), 0);
+}
+function flashRun(deck, known) {
+  window.scrollTo(0, 0);
+  if (!deck.length) { confetti(50); main.innerHTML = backBar('Flashcards', flashSetup) + `<div class="card" style="text-align:center">${spriteSVG(stageOf(lvl().L), 120, 'happy')}<h1>Deck cleared!</h1><div class="mut">${known} cards learned</div></div><button class="btn" id="again">Again</button>`; bindBack(flashSetup); $('#again').onclick = flashSetup; return; }
+  const c = CARDS[deck[0]]; const front = flashRev ? c[1] : c[0], backTxt = flashRev ? c[0] : c[1];
+  let flipped = false;
+  main.innerHTML = backBar(`Flashcards · ${deck.length} left`, flashSetup) + `<div class="card flash" id="fc">${front}</div>
+  <div class="row"><button class="btn sec" id="ag">↺ Again</button><button class="btn" id="ok">✓ Got it</button></div>`;
+  bindBack(flashSetup);
+  $('#fc').onclick = () => { flipped = !flipped; const el = $('#fc'); el.textContent = flipped ? backTxt : front; el.classList.toggle('back', flipped); };
+  $('#ag').onclick = () => { const d = deck.slice(1); d.splice(Math.min(d.length, 3 + Math.floor(Math.random() * 4)), 0, deck[0]); flashRun(d, known); };
+  $('#ok').onclick = () => { S.flashOK++; save(); addXP(3, $('#ok')); flashRun(deck.slice(1), known + 1); };
+}
+
+// ---- Badges & stats
+function badges() {
+  window.scrollTo(0, 0);
+  main.innerHTML = backBar('Badges') + `<div class="card">${BADGES.map(b => `<div class="badge ${S.badges.includes(b[0]) ? '' : 'off'}"><div class="bi">${b[1]}</div><div><b>${b[2]}</b><div class="mut">${b[3]}</div></div></div>`).join('')}</div>
+  <div class="card"><h3>Evolution line</h3><div style="display:flex;flex-wrap:wrap;justify-content:space-around">${STAGES.map((s, i) => `<div style="text-align:center;width:31%;opacity:${lvl().L >= s.min ? 1 : .35}">${spriteSVG(i, 80)}<div style="font-size:12px;font-weight:700">${s.name}</div><div class="mut" style="font-size:11px">Lv ${s.min}</div></div>`).join('')}</div></div>`;
+  bindBack();
+}
+function stats() {
+  window.scrollTo(0, 0);
+  const bySec = Object.keys(SECTIONS).map(k => { const rs = RQ.filter(r => r.s === k); const m = rs.filter(r => (S.rq[r.n]?.s || 0) >= 3).length; const t = S.tag[k] || {c: 0, t: 0}; return {k, m, n: rs.length, acc: t.t ? Math.round(t.c / t.t * 100) : null, t: t.t}; });
+  main.innerHTML = backBar('Stats') + `<div class="card"><h3>By topic</h3>${bySec.map(s => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${SECTIONS[s.k]}</b><span class="mut">${s.acc === null ? 'no attempts' : s.acc + '% of ' + s.t}</span></div>
+    <div class="meter"><i style="width:${s.acc || 0}%;background:${s.acc === null ? 'transparent' : s.acc >= 85 ? 'var(--acc)' : s.acc >= 65 ? 'var(--gold)' : 'var(--bad)'}"></i></div><div class="mut" style="font-size:12px;margin-top:3px">Review Qs mastered: ${s.m}/${s.n}</div></div>`).join('')}</div>
+  <div class="card"><div class="stat"><span>Total XP</span><b>${S.xp}</b></div><div class="stat"><span>Answers correct</span><b>${S.totalOK} / ${S.totalQ}</b></div><div class="stat"><span>Calc problems solved</span><b>${S.calcOK}</b></div><div class="stat"><span>Gel questions correct</span><b>${S.gelOK}</b></div><div class="stat"><span>Best combo</span><b>${S.bestCombo}</b></div><div class="stat"><span>Boss wins</span><b>${S.bossWins}</b></div></div>
+  <button class="btn sec" id="reset" style="color:var(--bad)">Reset all progress</button><div class="mut" style="text-align:center;margin-top:10px;font-size:12px">Study Master v${APP_VERSION}</div>`;
+  bindBack();
+  $('#reset').onclick = () => { if (confirm('Erase ALL XP, stars, and badges?')) { S = Object.assign({}, DEF, {streak: 1, lastDay: new Date().toDateString()}); save(); home(); } };
+}
+
+// ===================== BOOT + UPDATE CHECK =====================
+home(); checkBadges();
+(function versionCheck(){
+  if (location.protocol === 'file:') return;
+  const url = location.href.split('?')[0].split('#')[0];
+  fetch(url + '?nocache=' + Date.now(), {cache: 'no-store'}).then(r => r.text()).then(t => {
+    const m = t.match(/APP_VERSION\s*=\s*'([^']+)'/);
+    if (m && m[1] !== APP_VERSION && sessionStorage.getItem('sm_reloaded') !== m[1]) {
+      sessionStorage.setItem('sm_reloaded', m[1]); location.replace(url + '?v=' + m[1]);
+    }
+  }).catch(() => {});
+})();
+
+</script>
+</body>
+</html>

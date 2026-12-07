@@ -92,13 +92,89 @@ pre{white-space:pre;overflow-x:auto;background:#0e1430;padding:8px;border-radius
 .sol{font-size:14px;line-height:1.6}
 .pill{display:inline-block;padding:2px 8px;border-radius:8px;background:#22305e;font-size:12px;margin-left:4px}
 .gelwrap{display:flex;justify-content:center;margin:8px 0}
+
+/* ---- v2 ---- */
+#top{display:none;padding:0;border:0;background:rgba(11,16,32,.94)}
+#panel{display:flex;align-items:center;gap:10px;padding:8px 14px 10px;border-bottom:1px solid var(--line)}
+#panel.pulse{animation:ppulse .6s ease}
+@keyframes ppulse{0%{box-shadow:inset 0 0 0 0 #39ff8800}30%{box-shadow:inset 0 -3px 22px -4px #39ff88aa;background:#10261f}100%{box-shadow:inset 0 0 0 0 #39ff8800}}
+#panel .lv{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xpbar{position:relative}
+.xpbar i{transition:width .7s cubic-bezier(.3,1.4,.5,1);position:relative;overflow:hidden;box-shadow:0 0 10px #39ff8866}
+.xpbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:shimmer 2.2s infinite}
+@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.xpbar.big{height:14px;margin-top:10px}
+#combo{font-size:18px;min-width:48px;text-align:right;color:var(--gold);transition:transform .2s}
+#combo.hot{color:#ff8a3d;text-shadow:0 0 12px #ff6a00}
+#combo.popc{animation:popc .45s cubic-bezier(.2,1.8,.4,1)}
+@keyframes popc{0%{transform:scale(.6)}60%{transform:scale(1.5)}100%{transform:scale(1)}}
+#tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(11,16,32,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:20}
+#tabs button{flex:1;background:none;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mut);gap:2px;font-weight:600}
+#tabs button span{font-size:22px;filter:grayscale(1);opacity:.6}
+#tabs button.on{color:var(--txt)}#tabs button.on span{filter:none;opacity:1}
+.hero{text-align:center;padding:10px 0 4px}
+.stage{position:relative;height:210px;display:grid;place-items:center}
+.stage.small{height:160px}
+.stage .aura{position:absolute;width:280px;height:280px;border-radius:50%;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.7}}
+.stage svg{position:relative}
+.plat{position:absolute;bottom:14px;width:150px;height:20px;border-radius:50%;background:radial-gradient(ellipse,#5bc0ff44,transparent 70%)}
+.card.evo{display:flex;gap:14px;align-items:center;margin-top:16px}
+.silh{width:64px;display:grid;place-items:center;animation:bob 2.4s ease-in-out infinite}
+.btn.go{font-size:20px;padding:18px;border-radius:18px;box-shadow:0 6px 30px #39ff8855;animation:gopulse 2s ease-in-out infinite}
+@keyframes gopulse{50%{box-shadow:0 6px 40px #39ff88aa}}
+.qcard{margin-top:4px}
+.dots{display:flex;gap:5px;margin-bottom:10px}.dots i{flex:1;height:6px;border-radius:4px;background:#26305a}
+.dots i.cur{background:var(--acc2);box-shadow:0 0 8px var(--acc2)}.dots i.g{background:var(--acc)}.dots i.r{background:var(--bad)}
+.dots.big{max-width:260px;margin:8px auto}.dots.big i{height:10px}
+.opt{display:flex;gap:10px;align-items:flex-start}
+.opt .let{flex:none;width:26px;height:26px;border-radius:8px;background:#26305a;display:grid;place-items:center;font-weight:800;font-size:13px}
+.opt.right .let{background:var(--acc);color:#04220f}.opt.wrong .let{background:var(--bad)}
+.opt.burst{animation:burst .5s ease}
+@keyframes burst{0%{box-shadow:0 0 0 0 #39ff88cc}100%{box-shadow:0 0 0 18px #39ff8800}}
+.opt.wrong{animation:shake .4s}
+body.hurt::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;box-shadow:inset 0 0 120px #ff2a3caa;animation:hurt .6s forwards}
+@keyframes hurt{to{opacity:0}}
+.expl.good{border-color:var(--acc)}.expl.bad{border-color:var(--bad)}
+details.more{margin-top:10px;background:#101836;border-radius:12px;padding:10px 12px;font-size:14px}
+details.more summary{cursor:pointer;color:var(--acc2);font-weight:600}
+details.more .ans{margin-top:10px}
+.quit{display:block;margin:14px auto 0;background:none;color:var(--mut);font-size:14px}
+.orb{position:fixed;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff,#39ff88 45%,#39ff8800 70%);z-index:75;pointer-events:none;box-shadow:0 0 14px #39ff88}
+.xpfloat{transform:translate(-50%,-50%);font-size:30px;animation:up2 1.1s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes up2{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}25%{transform:translate(-50%,-90%) scale(1.25);opacity:1}100%{transform:translate(-50%,-190%) scale(1);opacity:0}}
+.banner{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:85;text-align:center;font-weight:900;font-size:40px;color:#ffb347;text-shadow:0 0 20px #ff6a00,0 3px 0 #7a2a00;animation:ban 1.6s forwards;pointer-events:none;white-space:nowrap}
+.banner small{display:block;font-size:15px;color:#fff;text-shadow:none;font-weight:700}
+@keyframes ban{0%{transform:translate(-50%,-50%) scale(.3) rotate(-8deg);opacity:0}15%{transform:translate(-50%,-50%) scale(1.15) rotate(2deg);opacity:1}30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-60%) scale(1);opacity:0}}
+.lvlup{overflow:hidden;animation:fadein .3s}.lvlup.out{animation:fadeout .25s forwards}
+@keyframes fadein{from{opacity:0}}@keyframes fadeout{to{opacity:0}}
+.rays{position:absolute;left:50%;top:40%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(from 0deg,rgba(91,192,255,.16) 0 9deg,transparent 9deg 18deg);border-radius:50%;animation:spin 10s linear infinite;-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%)}
+.rays.gold{background:repeating-conic-gradient(from 0deg,rgba(255,209,102,.25) 0 9deg,transparent 9deg 18deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glowring{position:absolute;left:50%;top:40%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle,#ffffff44,transparent 65%);animation:breathe 1.6s ease-in-out infinite}
+.lvsprite{position:relative;animation:lpop .8s cubic-bezier(.2,1.7,.4,1)}
+@keyframes lpop{0%{transform:scale(.2) rotate(-20deg);opacity:0}100%{transform:scale(1)}}
+.lvtitle{position:relative;font-size:46px;font-weight:900;color:var(--gold);text-shadow:0 0 24px #ffb347,0 4px 0 #7a4a00;margin:6px 0}
+.lvtitle.evo{color:#fff;text-shadow:0 0 24px #b388ff,0 4px 0 #4a2a8a}
+.lvtitle span{display:inline-block;animation:ldrop .5s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes ldrop{0%{transform:translateY(-60px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
+.lvnum{position:relative;font-size:22px;margin-bottom:6px}.lvnum .old{color:var(--mut);text-decoration:line-through}
+.evflash{animation:evp .15s}
+@keyframes evp{from{transform:scale(1.08)}}
+.whiteflash{position:fixed;inset:0;background:#fff;z-index:95;animation:wf 1.1s forwards;pointer-events:none}
+@keyframes wf{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card.c{text-align:center;padding:12px 6px;margin:0}.card.c b{display:block;font-size:22px}.card.c small{font-size:13px;color:var(--mut)}.card.c span{font-size:12px;color:var(--mut)}
+.grid3+.card{margin-top:12px}
+.evoline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.evoline b{display:block;font-size:12px}.evoline span{font-size:11px;color:var(--mut)}
 </style>
 </head>
 <body>
 <div id="top"></div>
 <div id="main"></div>
+<nav id="tabs"></nav>
 <script>
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '2.0.0';
 // ===================== CONTENT =====================
 const SECTIONS = {
   sol: "Solutions & Dilutions",
@@ -540,125 +616,6 @@ const MCQ = [
 ["qpcr",55,"Which is a typical use of qPCR?","measuring viral load in a patient sample","separating DNA fragments by size","cloning a gene into a T-vector","visualizing bands under UV light","Quantifying DNA, e.g., virus amount."],
 ];
 
-// ---- Flashcards [term, definition]
-const CARDS = [
-["Molarity","Moles of solute per liter of solution (mol/L)"],
-["Mass formula","g = M × L × molar mass"],
-["C₁V₁ = C₂V₂","Dilution equation; V₁ = volume of stock to measure"],
-["Parallel dilution","Each dilution made directly from the stock"],
-["Serial dilution","Each dilution made from the previous dilution"],
-["Molar mass (FW)","Mass of one mole of a substance in grams (g/mol)"],
-["Avogadro's number","6.02 × 10²³ particles per mole"],
-["1X","Working concentration of a buffer"],
-["50X TAE","Stock buffer 50× more concentrated than working strength"],
-["% m/v","g ÷ mL × 100"],
-["Agarose","Seaweed polysaccharide; porous matrix that sieves DNA by size"],
-["TAE buffer","Conducts current (ions), maintains pH; running buffer"],
-["Loading dye","Glycerol (sinks) + tracking dyes (watch progress); doesn't stain DNA"],
-["Glycerol","Makes samples dense so they sink into the well"],
-["SYBR Green","Fluorescent stain that binds dsDNA; glows under UV/blue light"],
-["DNA ladder","Fragments of known size used to estimate unknown sizes"],
-["Wells","Holes from the comb that hold samples; placed at the negative end"],
-["Anode","Positive (red) electrode — DNA runs toward it"],
-["DNA's charge","Negative, from phosphate groups in the backbone"],
-["Reptation","Snake-like movement of DNA through gel pores"],
-["High % gel","Smaller pores → resolves small/close fragments"],
-["Low % gel","Larger pores → resolves large fragments"],
-["PCR","Polymerase Chain Reaction — amplifies a target DNA sequence"],
-["Template DNA","DNA containing the target sequence to copy"],
-["Primer","Short ssDNA oligo complementary to the target's flanks; start point for polymerase"],
-["Taq polymerase","Heat-stable DNA polymerase from Thermus aquaticus"],
-["dNTPs","Deoxynucleoside triphosphates (A,T,C,G) — PCR building blocks"],
-["Why triphosphate?","2 phosphates cleaved → energy for the phosphodiester bond"],
-["Thermal cycler","Machine that rapidly heats/cools through PCR temperatures"],
-["Denaturing","~94 °C; H-bonds break, strands separate"],
-["Annealing","~50–60 °C; primers hybridize to flanking sequences"],
-["Extension","~72 °C; Taq adds dNTPs to primer's 3′ end"],
-["2ⁿ","Copies after n cycles from one template"],
-["Oligonucleotide","Short single-stranded chain of nucleotides (primers, ~15–30 nt)"],
-["Amplicon","The PCR product"],
-["Master mix","dNTPs, buffer, Mg²⁺, primers, Taq (no template)"],
-["Mg²⁺","Taq cofactor in PCR; DNase cofactor in extraction"],
-["Cycle 3","First cycle producing exact-length double-stranded target"],
-["T-vector","Plasmid with T overhangs that pair with Taq's 3′ A overhangs"],
-["Pellet","Dense solid at the bottom after centrifugation"],
-["Supernatant","Liquid above the pellet"],
-["Instagene matrix","Chelex beads that bind divalent cations (Mg²⁺)"],
-["Chelating agent","Chemical that binds metal ions"],
-["DNase","Nuclease that degrades DNA; needs Mg²⁺"],
-["100 °C step","Ruptures cell and nuclear membranes, releasing DNA"],
-["PV92","Region on chromosome 16 with a dimorphic Alu insert in an intron"],
-["641 bp","PV92 product WITHOUT Alu"],
-["941 bp","PV92 product WITH Alu"],
-["Dimorphic","Present in some individuals, absent in others"],
-["Intron","Non-coding sequence spliced out of pre-mRNA"],
-["Exon","Expressed sequence spliced together into mature mRNA"],
-["SINE","Short Interspersed Nuclear Element"],
-["Alu","~300 bp SINE, ~500,000 copies, named for AluI site, no known function"],
-["RT-PCR","RNA → cDNA (reverse transcriptase) → PCR"],
-["Reverse transcriptase","Retroviral enzyme that makes DNA from RNA"],
-["cDNA","Complementary DNA made from mRNA; no introns"],
-["qPCR","Quantitative/real-time PCR; fluorescence measured each cycle"],
-["Ct","Threshold cycle; lower Ct = more starting template"],
-["1 Ct difference","≈ 2-fold difference in starting amount"],
-["RT-qPCR","Measures amount of a specific mRNA → gene expression"],
-["Housekeeping gene","Steadily expressed reference gene used to normalize"]
-];
-
-// ---- FRQ scenarios
-const FRQS = [
-{t:"Gel day",p:"You need to run PV92 PCR products on a 50.0 mL, 2.00% agarose gel made with 1X TAE. Only 50X TAE stock is available.",
-parts:[
-{q:"(a) How many grams of agarose do you need? Show work.",a:"2.00% = x ÷ 50.0 mL × 100 → <b>x = 1.00 g agarose</b>",k:["% m/v formula set up","1.00 g"]},
-{q:"(b) How do you make 500. mL of 1X TAE from 50X?",a:"(50X)V₁ = (1X)(500 mL) → <b>10.0 mL 50X + 490 mL dH₂O</b>",k:["C₁V₁ = C₂V₂","10.0 mL stock","490 mL water"]},
-{q:"(c) Describe how to prepare and pour the gel.",a:"Weigh 1.00 g agarose → add to 50.0 mL 1X TAE in a flask → boil/microwave until clear → cool slightly → pour into sealed casting tray with comb → let solidify → remove comb.",k:["Weigh + add to buffer","Boil until clear","Pour into casting tray with comb","Solidify then remove comb"]},
-{q:"(d) Which end do the wells go at, and why?",a:"At the <b>negative (black)</b> end, because DNA is <b>negatively charged</b> (phosphates) and migrates toward the <b>positive (red)</b> electrode, across the gel.",k:["Negative/black end","DNA negative → moves to positive"]},
-{q:"(e) Why add loading dye before loading?",a:"Glycerol makes samples <b>dense so they sink</b> into wells; colored dyes let you <b>see loading and track progress</b> so DNA doesn't run off. It doesn't stain DNA.",k:["Dense → sinks","Track progress"]}
-]},
-{t:"PCR from scratch",p:"Explain how PCR amplifies the PV92 region from your cheek-cell DNA.",
-parts:[
-{q:"(a) Name the four reagents and the job of each.",a:"Template DNA (has target), primers (flank target, give 3′ start), Taq (heat-stable, builds strands), dNTPs (building blocks).",k:["Template + job","Primers + job","Taq + job","dNTPs + job"]},
-{q:"(b) Describe the three steps of one cycle with temperatures.",a:"Denature ~94 °C (H-bonds break, strands separate) → Anneal ~50–60 °C (primers bind flanking sequences) → Extend ~72 °C (Taq adds dNTPs to primer 3′ ends).",k:["Denature 94 °C + event","Anneal 50–60 °C + event","Extend 72 °C + event"]},
-{q:"(c) Why must Taq be used instead of a human polymerase?",a:"Taq (from Thermus aquaticus, hot springs) is <b>heat-stable</b>; a human polymerase would <b>denature at 94 °C</b> and have to be re-added each cycle.",k:["Heat-stable","Others denature at 94 °C"]},
-{q:"(d) Starting from 1 copy, how many copies after 30 cycles? From 3 copies?",a:"2³⁰ ≈ <b>1.07 × 10⁹</b>; 3 × 2³⁰ ≈ <b>3.22 × 10⁹</b>",k:["2ⁿ → ~1.07 billion","3 × 2ⁿ"]}
-]},
-{t:"Reading the gel",p:"Lane 1: DNA ladder. Lane 2 (Ana): one band ~941 bp. Lane 3 (Ben): bands at ~941 and ~641 bp. Lane 4 (Cy): one band ~641 bp.",
-parts:[
-{q:"(a) Give each student's genotype and explain.",a:"Ana <b>+/+</b> (Alu on both chr 16 → only 941); Ben <b>+/−</b> (one with, one without → both bands); Cy <b>−/−</b> (no Alu → only 641).",k:["Ana +/+","Ben +/−","Cy −/−","Reasoning about alleles/bands"]},
-{q:"(b) Why are the two possible products 300 bp apart?",a:"The <b>Alu insert is ~300 bp</b>; 641 + 300 = 941.",k:["Alu ≈ 300 bp"]},
-{q:"(c) Which band is farther from the wells and why?",a:"<b>641 bp</b> — smaller fragments pass through the agarose pores more easily and migrate faster.",k:["641 bp","Smaller moves faster through pores"]},
-{q:"(d) Should Cy be worried about lacking Alu?",a:"No — the Alu is in an <b>intron</b>, which is spliced out and doesn't code for anything; it's just a marker of genetic variation.",k:["No","It's in an intron / non-coding"]},
-{q:"(e) How do you know the band sizes?",a:"Compare to the <b>DNA ladder</b> (known sizes) in lane 1.",k:["Compare to ladder of known sizes"]}
-]},
-{t:"Serial dilution design",p:"You have a 10.0 M stock. You need at least 0.900 mL each of 1.00 M, 0.100 M, and 0.0100 M.",
-parts:[
-{q:"(a) What dilution factor is each step, and why serial?",a:"Each is a <b>1:10</b> step. Serial because the total change (1000×) is too large for one accurate step and you need several same-factor dilutions.",k:["1:10 each","Reason for serial"]},
-{q:"(b) Give the exact volumes for every tube.",a:"0.900 mL water in each of 3 tubes; 0.100 mL stock → tube 1 (1.00 M); 0.100 mL of tube 1 → tube 2 (0.100 M); 0.100 mL of tube 2 → tube 3 (0.0100 M).",k:["0.900 mL water each","0.100 mL transfers","Each from the previous tube"]},
-{q:"(c) Show C₁V₁ = C₂V₂ for step 1.",a:"(10.0 M)(V₁) = (1.00 M)(1.000 mL) → V₁ = 0.100 mL",k:["Correct setup","0.100 mL"]},
-{q:"(d) Give one disadvantage of serial dilution.",a:"An error in an early tube <b>propagates</b> to every later tube.",k:["Error propagation"]}
-]},
-{t:"Extract your DNA",p:"Walk through Day 1 DNA extraction for the PV92 lab.",
-parts:[
-{q:"(a) Why rinse with saline and centrifuge? What's in the pellet vs supernatant?",a:"Rinse collects <b>cheek cells</b>; spinning puts cells in the <b>pellet</b>; the saline <b>supernatant</b> is poured off.",k:["Collect cheek cells","Cells = pellet, saline = supernatant"]},
-{q:"(b) What does the Instagene matrix do?",a:"Chelex beads <b>bind divalent cations (Mg²⁺)</b>, which are cofactors for <b>DNases</b>, so DNA isn't degraded.",k:["Chelex binds Mg²⁺","Protects DNA from DNases"]},
-{q:"(c) What happens at 100 °C?",a:"Heat <b>ruptures cell and nuclear membranes</b>, releasing DNA.",k:["Membranes rupture","DNA released"]},
-{q:"(d) Why spin again and take only the supernatant for PCR?",a:"DNA is in the <b>supernatant</b>; beads must stay in the pellet since they'd <b>steal the Mg²⁺ Taq needs</b>.",k:["DNA in supernatant","Beads would inhibit Taq (Mg²⁺)"]}
-]},
-{t:"Gene expression detective",p:"A scientist uses RT-qPCR to compare gene X in tumor vs. normal tissue. The reference gene has the same Ct in both. Gene X: tumor Ct = 20, normal Ct = 24.",
-parts:[
-{q:"(a) Why must the RNA be reverse transcribed first?",a:"Taq can't copy RNA; <b>reverse transcriptase</b> makes <b>cDNA</b> from the mRNA to serve as the PCR template.",k:["Taq needs DNA","RT makes cDNA from mRNA"]},
-{q:"(b) Which tissue expresses gene X more, and by how much?",a:"<b>Tumor</b> — lower Ct = more mRNA. Difference 4 cycles → 2⁴ = <b>16× more</b>.",k:["Tumor","16-fold (2⁴)"]},
-{q:"(c) How does qPCR measure the amount?",a:"Fluorescent dye (SYBR) binds dsDNA product; fluorescence measured <b>each cycle</b>; Ct = cycle it crosses threshold.",k:["Fluorescence each cycle","Ct definition"]},
-{q:"(d) Why is the reference gene needed?",a:"To <b>normalize</b> — confirms equal starting RNA amounts so differences reflect real expression changes.",k:["Normalize for RNA amount"]}
-]},
-{t:"Cycle 3 mystery",p:"Precise-length double-stranded target DNA doesn't appear until cycle 3.",
-parts:[
-{q:"(a) What do the strands made in cycle 1 look like and why?",a:"<b>Longer than the target</b> — they start at the primer but Taq keeps going past the target's end on the long genomic template (no stop signal).",k:["Longer than target","No stop signal for Taq"]},
-{q:"(b) What new kind of strand appears in cycle 2?",a:"Copying a cycle-1 strand stops at its 5′ (primer) end → the first <b>exact-length single strands</b> (still paired with longer ones).",k:["Exact-length single strands","Paired with longer strands"]},
-{q:"(c) What happens in cycle 3?",a:"Exact-length strands are copied → first <b>exact-length double-stranded</b> target (2 of 8); then they dominate exponentially.",k:["Exact dsDNA formed","Then dominates exponentially"]}
-]}
-];
-
 // ---- Anti-pattern pass: rebalance option lengths so the right answer is never "the long, specific one"
 const FIX = {
 11:["When the concentration drop is too big for one step","When only a single small dilution of the stock is needed","When you must prevent any error from carrying into later tubes","When the stock is already dilute and you have plenty of it"],
@@ -732,28 +689,23 @@ Object.keys(FIX2).forEach(k => { MCQ[k][4] = FIX2[k]; });
 </script>
 <script>
 // ===================== STATE =====================
-const KEY = 'studymaster_biotech_v1';
-const DEF = {xp:0, combo:0, bestCombo:0, rq:{}, mq:{}, tag:{}, calcOK:0, gelOK:0, flashOK:0, totalOK:0, totalQ:0, bossWins:0, bossPerfect:0, frqDone:[], badges:[], streak:0, lastDay:''};
+const KEY = 'studymaster_biotech_v2';
+const DEF = {xp:0, combo:0, bestCombo:0, mq:{}, tag:{}, totalOK:0, totalQ:0, rounds:0, sound:true, streak:0, lastDay:'', recent:[]};
 let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) { S = Object.assign({}, DEF); }
+if (!localStorage.getItem(KEY)) { try { const o = JSON.parse(localStorage.getItem('studymaster_biotech_v1') || '{}'); if (o.xp) { S.xp = o.xp; S.bestCombo = o.bestCombo || 0; } } catch(e){} }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
-
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const main = $('#main');
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.floor(Math.random() * a.length)];
-const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(function(){ const d = new Date(), t = d.toDateString(), y = new Date(d - 864e5).toDateString();
+  if (S.lastDay !== t) { S.streak = S.lastDay === y ? S.streak + 1 : 1; S.lastDay = t; save(); } })();
 
-// daily streak
-(function(){
-  const d = new Date(); const today = d.toDateString();
-  const y = new Date(d - 864e5).toDateString();
-  if (S.lastDay !== today) { S.streak = (S.lastDay === y) ? S.streak + 1 : 1; S.lastDay = today; save(); }
-})();
-
+const need = L => 60 + 30 * L;
 // ===================== LEVELS & SPRITE =====================
-const need = L => 80 + 40 * L;
 function lvl(xp = S.xp) { let L = 1, r = xp; while (r >= need(L)) { r -= need(L); L++; } return {L, r, n: need(L)}; }
 const STAGES = [
   {min:1, name:'Nucleotide', col:'#5bc0ff', dk:'#2a7fc0'},
@@ -796,188 +748,140 @@ function spriteSVG(stage, size = 120, mood = '') {
   }
   return `<svg class="sprite ${mood}" width="${size}" height="${size}" viewBox="0 0 120 120">${g}</svg>`;
 }
-function bossSVG(size = 110, hurt = false) {
-  return `<svg class="sprite ${hurt?'sad':''}" width="${size}" height="${size}" viewBox="0 0 120 120">
-  <path d="M20 70 L10 50 L28 52 L26 30 L44 42 L52 20 L62 40 L76 22 L80 44 L98 34 L94 56 L112 58 L98 74 L108 92 L86 90 L80 108 L64 94 L50 110 L42 92 L22 100 L28 82Z" fill="#7a2a8a" stroke="#3d0f47" stroke-width="3"/>
-  <circle cx="48" cy="60" r="9" fill="#fff"/><circle cx="74" cy="60" r="9" fill="#fff"/>
-  <circle cx="50" cy="62" r="4.5" fill="#d10f2e"/><circle cx="72" cy="62" r="4.5" fill="#d10f2e"/>
-  <path d="M38 50 l16 6 M84 50 l-16 6" stroke="#1a0620" stroke-width="3.5" stroke-linecap="round"/>
-  <path d="M42 80 L50 74 L56 82 L62 74 L68 82 L74 74 L80 80 L72 88 L50 88Z" fill="#1a0620"/>
-  <path d="M50 78 l3 6 l3 -6 M62 78 l3 6 l3 -6" fill="#fff"/></svg>`;
+
+const silhouette = (stage, size) => spriteSVG(stage, size).replace('class="sprite', 'style="filter:brightness(0) opacity(.75)" class="sprite');
+
+// ===================== SOUND =====================
+let ac;
+function tone(f, t0, dur, type = 'sine', vol = .07) {
+  if (!S.sound) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + t0;
+    o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + .02); } catch(e){}
 }
+const SFX = {
+  ok: c => { const b = 660 * Math.pow(1.06, Math.min(c, 10)); tone(b, 0, .12, 'triangle'); tone(b * 1.5, .07, .2, 'triangle'); },
+  no: () => { tone(180, 0, .22, 'sawtooth', .04); tone(120, .1, .3, 'sine', .06); },
+  tick: i => tone(900 + i * 60, 0, .05, 'square', .02),
+  lvl: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .09, .3, 'triangle', .07)),
+  evo: () => { for (let i = 0; i < 14; i++) tone(300 + i * 70, i * .16, .14, 'square', .025); [784, 988, 1175, 1568].forEach((f, i) => tone(f, 2.6 + i * .12, .5, 'triangle', .08)); }
+};
 
 // ===================== FX =====================
-function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2500); }
-function floatXP(n, el) {
-  const d = document.createElement('div'); d.className = 'xpfloat'; d.textContent = '+' + n + ' XP';
-  const r = el ? el.getBoundingClientRect() : {left: innerWidth/2 - 40, top: innerHeight/2};
-  d.style.left = (r.left + 20) + 'px'; d.style.top = (r.top) + 'px';
-  document.body.appendChild(d); setTimeout(() => d.remove(), 1000);
-}
-function confetti(n = 60) {
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
+function confetti(n = 70) {
   const cols = ['#39ff88','#5bc0ff','#ffd166','#ff5d6c','#b388ff'];
-  for (let i = 0; i < n; i++) {
-    const c = document.createElement('div'); c.className = 'conf';
+  for (let i = 0; i < n; i++) { const c = document.createElement('div'); c.className = 'conf';
     c.style.left = Math.random() * 100 + 'vw'; c.style.background = pick(cols);
-    c.style.animationDuration = (1.5 + Math.random() * 1.8) + 's'; c.style.animationDelay = Math.random() * .4 + 's';
-    document.body.appendChild(c); setTimeout(() => c.remove(), 4000);
+    c.style.animationDuration = (1.4 + Math.random() * 1.8) + 's'; c.style.animationDelay = Math.random() * .4 + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 4000); }
+}
+function bigFloat(text, el, cls = '') {
+  const d = document.createElement('div'); d.className = 'xpfloat ' + cls; d.textContent = text;
+  const r = el.getBoundingClientRect(); d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = (r.top + r.height / 2) + 'px';
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1100);
+}
+function flyOrbs(fromEl, n) {
+  const bar = $('#xpb'); if (!bar || !fromEl) return;
+  const fr = fromEl.getBoundingClientRect(), tr = bar.getBoundingClientRect();
+  const fill = bar.querySelector('i'); const tx = tr.left + Math.max(8, fill.getBoundingClientRect().width), ty = tr.top + tr.height / 2;
+  for (let i = 0; i < n; i++) {
+    const o = document.createElement('div'); o.className = 'orb';
+    const sx = fr.left + fr.width * (.2 + Math.random() * .6), sy = fr.top + fr.height / 2;
+    o.style.left = sx + 'px'; o.style.top = sy + 'px'; document.body.appendChild(o);
+    const mx = (Math.random() - .5) * 160, my = -40 - Math.random() * 80;
+    o.animate([{transform: 'translate(-50%,-50%) scale(.4)', opacity: 0},
+      {transform: `translate(calc(-50% + ${mx}px), calc(-50% + ${my}px)) scale(1.3)`, opacity: 1, offset: .35},
+      {transform: `translate(calc(-50% + ${tx - sx}px), calc(-50% + ${ty - sy}px)) scale(.5)`, opacity: .9}],
+      {duration: 620 + i * 45, easing: 'cubic-bezier(.4,0,.2,1)'}).onfinish = () => { o.remove(); SFX.tick(i); };
   }
 }
-function addXP(n, el) {
-  if (n <= 0) return;
+
+// ===================== XP & LEVEL UP =====================
+let busy = Promise.resolve();
+function addXP(n, fromEl) {
   const before = lvl(); S.xp += n; const after = lvl(); save();
-  floatXP(n, el); drawTop();
-  if (after.L > before.L) {
-    const s0 = stageOf(before.L), s1 = stageOf(after.L);
-    confetti(90);
-    const o = document.createElement('div'); o.className = 'lvlup';
-    o.innerHTML = `${spriteSVG(s1, 170, 'happy')}<h1>${s1 > s0 ? 'EVOLUTION!' : 'LEVEL UP!'}</h1>
-      <div style="font-size:20px;font-weight:700">Level ${after.L}${s1 > s0 ? ` · became <span style="color:${STAGES[s1].col}">${STAGES[s1].name}</span>` : ''}</div>
-      <p class="mut">${nextEvoText(after.L)}</p><button class="btn" style="max-width:260px">Let's go</button>`;
-    o.querySelector('button').onclick = () => o.remove();
-    document.body.appendChild(o);
-  }
-  checkBadges();
+  if (fromEl) { bigFloat('+' + n + ' XP', fromEl); flyOrbs(fromEl, Math.min(5 + Math.floor(n / 4), 14)); }
+  busy = busy.then(async () => {
+    await sleep(fromEl ? 700 : 0);
+    const panel = $('#panel'); if (panel) { panel.classList.remove('pulse'); void panel.offsetWidth; panel.classList.add('pulse'); }
+    if (after.L > before.L) {
+      setBar(1, before.L); await sleep(450);
+      const s0 = stageOf(before.L), s1 = stageOf(after.L);
+      if (s1 > s0) await evolve(s0, s1, after.L); else await levelUp(before.L, after.L);
+    }
+    drawPanel(true);
+  });
 }
-function nextEvoText(L) {
-  const s = stageOf(L); const nx = STAGES[s + 1];
-  return nx ? `Next evolution at Lv ${nx.min}: ${nx.name}` : 'Final form reached. You are the thermocycler now.';
+function setBar(frac, L) { const i = $('#xpb i'); if (i) i.style.width = (frac * 100) + '%'; }
+function overlay(html) { const o = document.createElement('div'); o.className = 'lvlup'; o.innerHTML = html; document.body.appendChild(o); return o; }
+function levelUp(oldL, newL) {
+  return new Promise(res => {
+    SFX.lvl(); confetti(90);
+    const s = stageOf(newL);
+    const o = overlay(`<div class="rays"></div><div class="glowring"></div><div class="lvsprite">${spriteSVG(s, 190, 'happy')}</div>
+      <div class="lvtitle">${'LEVEL UP!'.split('').map((c, i) => `<span style="animation-delay:${.3 + i * .05}s">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</div>
+      <div class="lvnum"><span class="old">Lv ${oldL}</span> → <b>Lv ${newL}</b></div>
+      <div class="mut" style="position:relative">${nextEvoText(newL)}</div>
+      <button class="btn" style="max-width:260px;position:relative">Keep going 💪</button>`);
+    o.querySelector('button').onclick = () => { o.classList.add('out'); setTimeout(() => { o.remove(); res(); }, 250); };
+  });
 }
-function bump(mood) {
-  const sp = $('#top .sprite'); if (!sp) return;
-  const L = lvl().L; sp.outerHTML = spriteSVG(stageOf(L), 40, mood);
+function evolve(s0, s1, L) {
+  return new Promise(async res => {
+    SFX.evo();
+    const o = overlay(`<div class="mut" style="font-size:18px;position:relative" id="evt">Huh? <b style="color:${STAGES[s0].col}">${STAGES[s0].name}</b> is evolving!</div>
+      <div id="evs" style="position:relative;height:200px;display:grid;place-items:center">${spriteSVG(s0, 170)}</div>`);
+    const box = o.querySelector('#evs'); let d = 420, flip = false;
+    while (d > 50) { flip = !flip; box.innerHTML = `<div class="evflash">${flip ? silhouette(s1, 190).replace('brightness(0) opacity(.75)', 'brightness(0) invert(1)') : spriteSVG(s0, 170).replace('class="sprite', 'style="filter:brightness(0) invert(1)" class="sprite')}</div>`; await sleep(d); d *= .8; }
+    const w = document.createElement('div'); w.className = 'whiteflash'; document.body.appendChild(w); setTimeout(() => w.remove(), 1200);
+    await sleep(250); confetti(140);
+    o.innerHTML = `<div class="rays gold"></div><div class="glowring"></div><div class="lvsprite">${spriteSVG(s1, 200, 'happy')}</div>
+      <div class="lvtitle evo">${'EVOLVED!'.split('').map((c, i) => `<span style="animation-delay:${.2 + i * .05}s">${c}</span>`).join('')}</div>
+      <div class="lvnum">became <b style="color:${STAGES[s1].col}">${STAGES[s1].name}</b> · Lv ${L}</div>
+      <div class="mut" style="position:relative">${nextEvoText(L)}</div>
+      <button class="btn" style="max-width:260px;position:relative">Let's gooo 🔥</button>`;
+    o.querySelector('button').onclick = () => { o.classList.add('out'); setTimeout(() => { o.remove(); res(); }, 250); };
+  });
 }
+function nextEvoText(L) { const s = stageOf(L), nx = STAGES[s + 1];
+  if (!nx) return 'Final form. You are exam-ready. 🧬';
+  let x = 0; for (let k = L; k < nx.min; k++) x += need(k); x -= lvl().r;
+  return `Evolves into ??? at Lv ${nx.min}`; }
+function xpToEvolve() { const v = lvl(), s = stageOf(v.L), nx = STAGES[s + 1]; if (!nx) return 0;
+  let x = -v.r; for (let k = v.L; k < nx.min; k++) x += need(k); return x; }
 
-// ===================== BADGES =====================
-const BADGES = [
-  ['first','🩸','First Blood','Get your first answer right',()=>S.totalOK>=1],
-  ['sharp','🎯','Sharpshooter','100 correct answers',()=>S.totalOK>=100],
-  ['c5','🔥','On Fire','5-answer combo',()=>S.bestCombo>=5],
-  ['c10','☄️','Chain Reaction','10-answer combo (like PCR, but you)',()=>S.bestCombo>=10],
-  ['calc','🧮','Human Pipette','25 calc problems correct',()=>S.calcOK>=25],
-  ['gel','🧬','Band Reader','15 gel questions correct',()=>S.gelOK>=15],
-  ['g10','📜','Scholar','3-star 10 review questions',()=>mastered()>=10],
-  ['g58','👑','Holy Grail','3-star ALL 58 review questions',()=>mastered()>=58],
-  ['frq','✍️','Essayist','Finish 3 FRQ scenarios',()=>S.frqDone.length>=3],
-  ['flash','🃏','Card Shark','60 flashcards marked "got it"',()=>S.flashOK>=60],
-  ['boss','⚔️','DNase Slayer','Defeat the boss',()=>S.bossWins>=1],
-  ['boss5','🛡️','Flawless','Beat the boss without losing a heart',()=>S.bossPerfect>=1],
-  ['l5','🐣','Taq Pup','Reach level 5',()=>lvl().L>=5],
-  ['l11','🦖','Thermus Rex','Reach level 11',()=>lvl().L>=11],
-  ['st3','📅','Consistent','3-day study streak',()=>S.streak>=3]
-];
-function checkBadges() {
-  BADGES.forEach(b => { if (!S.badges.includes(b[0]) && b[4]()) { S.badges.push(b[0]); save(); setTimeout(() => toast(`${b[1]} Badge unlocked: ${b[2]}`), 300); } });
+// ===================== PANEL (drill header) =====================
+function drawPanel(animate) {
+  const v = lvl(), st = stageOf(v.L), p = $('#top');
+  p.style.display = 'block';
+  p.innerHTML = `<div id="panel"><div id="pspr">${spriteSVG(st, 58)}</div>
+    <div style="flex:1;min-width:0"><div class="lv">Lv ${v.L} · <span style="color:${STAGES[st].col}">${STAGES[st].name}</span></div>
+    <div class="xpbar" id="xpb"><i style="width:${animate ? $('#xpb i')?.style.width || '0%' : (v.r / v.n * 100) + '%'}"></i></div>
+    <div class="xptxt">${v.r} / ${v.n} XP</div></div>
+    <div id="combo" class="${S.combo >= 3 ? 'hot' : ''}">${S.combo >= 2 ? '🔥<b>' + S.combo + '</b>' : ''}</div></div>`;
+  if (animate) requestAnimationFrame(() => setBar(v.r / v.n));
 }
-const mastered = () => RQ.filter(r => (S.rq[r.n]?.s || 0) >= 3).length;
-
-// ===================== TOP BAR =====================
-function drawTop() {
-  const v = lvl(); const st = stageOf(v.L);
-  $('#top').innerHTML = `<div class="mini" id="homeBtn">${spriteSVG(st, 40)}</div>
-  <div class="bar"><div class="lv">Lv ${v.L} · ${STAGES[st].name}</div>
-  <div class="xpbar"><i style="width:${(v.r / v.n * 100).toFixed(1)}%"></i></div>
-  <div class="xptxt">${v.r} / ${v.n} XP</div></div>
-  <div id="combo">${S.combo >= 2 ? '🔥×' + S.combo : ''}</div>`;
-  $('#homeBtn').onclick = home;
-}
+function mood(m) { const p = $('#pspr'); if (p) p.innerHTML = spriteSVG(stageOf(lvl().L), 58, m); }
 function setCombo(ok) {
+  const was = S.combo;
   if (ok) { S.combo++; if (S.combo > S.bestCombo) S.bestCombo = S.combo; } else S.combo = 0;
-  save(); const c = $('#combo'); if (c) c.textContent = S.combo >= 2 ? '🔥×' + S.combo : '';
+  save();
+  const c = $('#combo'); if (!c) return;
+  c.className = S.combo >= 3 ? 'hot' : '';
+  c.innerHTML = S.combo >= 2 ? '🔥<b>' + S.combo + '</b>' : '';
+  if (ok && S.combo >= 2) { c.classList.remove('popc'); void c.offsetWidth; c.classList.add('popc'); }
+  if (ok && [3, 5, 10, 15, 20].includes(S.combo)) banner(`COMBO ×${S.combo}!`, S.combo >= 10 ? 'XP is going nuclear ☢️' : 'XP boost active');
+  if (!ok && was >= 3) toast(`Combo of ${was} broken 💔`);
 }
-function backBar(title, to = home) {
-  return `<div class="hdr"><button class="back" id="bk">‹ Back</button><h2 style="margin:0">${title}</h2></div>`;
+function banner(t, sub) {
+  const b = document.createElement('div'); b.className = 'banner'; b.innerHTML = `<div>${t}</div><small>${sub}</small>`;
+  document.body.appendChild(b); setTimeout(() => b.remove(), 1600);
 }
-function bindBack(to = home) { const b = $('#bk'); if (b) b.onclick = to; }
+const comboMult = () => 1 + Math.min(S.combo, 10) * 0.15;
 
-// ===================== HOME =====================
-function home() {
-  window.scrollTo(0, 0); drawTop();
-  const v = lvl(); const st = stageOf(v.L);
-  const acc = S.totalQ ? Math.round(S.totalOK / S.totalQ * 100) : 0;
-  main.innerHTML = `
-  <div class="card" style="display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#151c33,#14263a)">
-    <div>${spriteSVG(st, 110)}</div>
-    <div style="flex:1"><h3>Your study buddy</h3><h1 style="color:${STAGES[st].col}">${STAGES[st].name}</h1>
-    <div class="mut">${nextEvoText(v.L)}</div></div>
-  </div>
-  <div class="card"><div class="row" style="text-align:center">
-    <div><div style="font-size:22px;font-weight:800">${S.streak}🔥</div><div class="mut">day streak</div></div>
-    <div><div style="font-size:22px;font-weight:800">${mastered()}/58</div><div class="mut">mastered</div></div>
-    <div><div style="font-size:22px;font-weight:800">${acc}%</div><div class="mut">accuracy</div></div>
-  </div></div>
-  <div class="grid">
-    <button class="tile big" data-go="grail"><div class="ic">📜</div><div><b>The Holy Grail · 58 review Qs</b><br><span>Every review-sheet question with a model answer. Self-grade to earn stars.</span></div></button>
-    <button class="tile" data-go="quick"><div class="ic">⚡</div><div><b>Quick Fire</b><br><span>MCQ runs, combo XP</span></div></button>
-    <button class="tile" data-go="calc"><div class="ic">🧮</div><div><b>Calc Lab</b><br><span>Infinite math problems</span></div></button>
-    <button class="tile" data-go="gel"><div class="ic">🧬</div><div><b>Gel Reader</b><br><span>Read bands, call genotypes</span></div></button>
-    <button class="tile" data-go="frq"><div class="ic">✍️</div><div><b>FRQ Arena</b><br><span>Multi-part scenarios</span></div></button>
-    <button class="tile" data-go="flash"><div class="ic">🃏</div><div><b>Flashcards</b><br><span>${CARDS.length} key terms</span></div></button>
-    <button class="tile" data-go="weak"><div class="ic">🩹</div><div><b>Weak Spots</b><br><span>Redo what you missed</span></div></button>
-    <button class="tile boss" data-go="boss"><div class="ic">⚔️</div><div><b>Boss Fight: The DNase Overlord</b><br><span>22-question mock exam. 5 hearts. Combos crit. ${S.bossWins ? 'Slain ×' + S.bossWins : 'Undefeated…'}</span></div></button>
-    <button class="tile" data-go="badges"><div class="ic">🏅</div><div><b>Badges</b><br><span>${S.badges.length}/${BADGES.length} unlocked</span></div></button>
-    <button class="tile" data-go="stats"><div class="ic">📊</div><div><b>Stats</b><br><span>By topic</span></div></button>
-  </div>`;
-  $$('[data-go]').forEach(b => b.onclick = () => ({grail, quick: quickSetup, calc: calcLab, gel: gelSetup, frq: frqList, flash: flashSetup, weak: weakSpots, boss: bossIntro, badges, stats})[b.dataset.go]());
-}
-
-// ===================== HOLY GRAIL =====================
-let grailFilter = 'all';
-function starStr(n) { const s = S.rq[n]?.s; return s === undefined ? '<span class="mut">new</span>' : '★'.repeat(s) + '☆'.repeat(3 - s); }
-function grail() {
-  window.scrollTo(0, 0);
-  const list = RQ.filter(r => grailFilter === 'all' || r.s === grailFilter);
-  main.innerHTML = backBar('The Holy Grail') + `
-  <div class="card"><div class="mut">Read the question, try answering out loud or in the box, reveal the model answer, then tick the key points you actually hit. 3 stars = mastered.</div>
-  <div class="row" style="margin-top:6px"><button class="btn" id="drill">🎯 Drill 10 weakest</button></div>
-  <div style="margin-top:10px" class="mut">Mastered: <b style="color:var(--acc)">${mastered()}</b> / 58</div>
-  <div class="meter"><i style="width:${mastered() / 58 * 100}%;background:var(--acc)"></i></div></div>
-  <div class="chips"><button class="chip ${grailFilter==='all'?'on':''}" data-f="all">All 58</button>${Object.entries(SECTIONS).map(([k, v]) => `<button class="chip ${grailFilter===k?'on':''}" data-f="${k}">${v}</button>`).join('')}</div>
-  <div class="card" style="padding:6px 12px">${list.map(r => `<button class="rqrow" data-n="${r.n}"><div class="num">${r.n}</div><div class="t">${r.q}</div><div class="stars">${starStr(r.n)}</div></button>`).join('')}</div>`;
-  bindBack();
-  $$('.chip').forEach(c => c.onclick = () => { grailFilter = c.dataset.f; grail(); });
-  $$('.rqrow').forEach(b => b.onclick = () => grailQ([+b.dataset.n], 0, grail));
-  $('#drill').onclick = () => {
-    const pool = RQ.filter(r => grailFilter === 'all' || r.s === grailFilter);
-    const sorted = shuffle(pool).sort((a, b) => (S.rq[a.n]?.s ?? -1) - (S.rq[b.n]?.s ?? -1));
-    grailQ(sorted.slice(0, 10).map(r => r.n), 0, grail);
-  };
-}
-function grailQ(seq, i, done) {
-  window.scrollTo(0, 0);
-  const r = RQ.find(x => x.n === seq[i]);
-  main.innerHTML = backBar(seq.length > 1 ? `Drill ${i + 1}/${seq.length}` : 'Review Q' + r.n) + `
-  <div class="card"><span class="tag">Review #${r.n}</span><span class="tag">${SECTIONS[r.s]}</span> <span class="stars">${starStr(r.n)}</span>
-  <div class="q">${r.q}</div>
-  <textarea id="mine" placeholder="Type your answer (optional), or say it out loud…"></textarea>
-  <button class="btn" id="rev">Reveal model answer</button><div id="out"></div></div>`;
-  bindBack(done);
-  $('#rev').onclick = () => {
-    $('#rev').remove();
-    const mine = $('#mine').value.trim();
-    $('#out').innerHTML = `${mine ? `<div class="expl" style="border-color:var(--mut)"><b>You wrote:</b><br>${esc(mine)}</div>` : ''}
-    <div class="expl ans">${r.a}</div>
-    <h3 style="margin-top:14px">Tick what you got (be honest 👀)</h3>
-    ${r.k.map((k, j) => `<button class="kp" data-j="${j}"><div class="box"></div><div>${k}</div></button>`).join('')}
-    <button class="btn" id="grade">Grade me</button>`;
-    $$('.kp').forEach(b => b.onclick = () => { b.classList.toggle('on'); b.querySelector('.box').textContent = b.classList.contains('on') ? '✓' : ''; });
-    $('#grade').onclick = () => {
-      const got = $$('.kp.on').length, tot = r.k.length;
-      const stars = got === tot ? 3 : Math.min(2, Math.round(got / tot * 3));
-      const prev = S.rq[r.n]?.s; S.rq[r.n] = {s: stars, c: (S.rq[r.n]?.c || 0) + 1}; save();
-      const xp = got * 5 + (got === tot ? 5 : 0);
-      if (got === tot) { S.totalOK++; bump('happy'); } else bump(got ? '' : 'sad');
-      S.totalQ++; save();
-      addXP(xp, $('#grade'));
-      $('#grade').outerHTML = `<div class="expl" style="border-color:var(--gold)"><b>${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</b> ${got}/${tot} key points${prev !== undefined && stars > prev ? ' · improved!' : ''}</div>
-      <button class="btn" id="nx">${i + 1 < seq.length ? 'Next question →' : 'Done'}</button>
-      ${stars < 3 ? '<button class="btn sec" id="again">Try this one again</button>' : ''}`;
-      $('#nx').onclick = () => i + 1 < seq.length ? grailQ(seq, i + 1, done) : done();
-      const ag = $('#again'); if (ag) ag.onclick = () => grailQ(seq, i, done);
-    };
-  };
-}
-
+// ===================== QUESTION SOURCES =====================
 // ===================== CALC GENERATORS =====================
 const r3 = x => Number(Number(x).toPrecision(3));
 const SUP = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
@@ -1105,262 +1009,165 @@ function gelItem() {
     expl: small ? `The band farthest from the wells (closest to +) is smallest — it slips through the agarose pores fastest. Lane ${ti + 2} ≈ ${target} bp.` : `The band closest to the wells is largest — big fragments are slowed most by the agarose sieve. Lane ${ti + 2} ≈ ${target} bp.`};
 }
 
-// ===================== MCQ PICKING =====================
-function mcqItem(i) {
-  const m = MCQ[i];
-  return {tag: m[0], rq: m[1], mid: i, q: m[2], opts: shuffle([{t: m[3], ok: 1}, {t: m[4]}, {t: m[5]}, {t: m[6]}]), expl: m[7]};
+
+function mcqItem(i) { const m = MCQ[i];
+  return {tag: m[0], rq: m[1], mid: i, q: m[2], opts: shuffle([{t: m[3], ok: 1}, {t: m[4]}, {t: m[5]}, {t: m[6]}]), expl: m[7]}; }
+function bankWeight(i) {
+  if (S.recent.includes(i)) return 0;
+  const s = S.mq[i]; if (!s) return 3;
+  if (s.s === 0) return 4 + Math.min(s.w, 3);
+  if (s.s === 1) return 1.3;
+  return .3;
 }
-function pickMCQ(n, tag = 'all') {
-  let pool = MCQ.map((m, i) => i).filter(i => tag === 'all' || MCQ[i][0] === tag);
-  const w = i => { const s = S.mq[i]; if (!s) return 2.2; return Math.max(.25, 1 + 3 * s.w - .6 * Math.min(s.c, 4)); };
-  const out = [];
-  while (out.length < n && pool.length) {
-    const tot = pool.reduce((a, i) => a + w(i), 0); let r = Math.random() * tot;
-    let k = 0; for (; k < pool.length; k++) { r -= w(pool[k]); if (r <= 0) break; }
-    k = Math.min(k, pool.length - 1); out.push(pool[k]); pool.splice(k, 1);
+function nextItem() {
+  const r = Math.random();
+  if (r < .12) return gelItem();
+  if (r < .27) return calcAsMCQ(genCalc('all', false));
+  const pool = MCQ.map((_, i) => i); const ws = pool.map(bankWeight);
+  let tot = ws.reduce((a, b) => a + b, 0); if (!tot) { S.recent = []; return nextItem(); }
+  let x = Math.random() * tot, k = 0; for (; k < pool.length; k++) { x -= ws[k]; if (x <= 0) break; }
+  k = Math.min(k, pool.length - 1);
+  S.recent.push(k); if (S.recent.length > 25) S.recent.shift(); save();
+  return mcqItem(k);
+}
+const isMastered = i => (S.mq[i]?.s || 0) >= 2;
+const masteredCount = () => MCQ.filter((_, i) => isMastered(i)).length;
+
+// ===================== TABS =====================
+function tabs(active) {
+  $('#tabs').style.display = 'flex';
+  $('#tabs').innerHTML = `<button class="${active === 'train' ? 'on' : ''}" id="tTrain"><span>🧬</span>Train</button><button class="${active === 'stats' ? 'on' : ''}" id="tStats"><span>📊</span>Stats</button>`;
+  $('#tTrain').onclick = home; $('#tStats').onclick = stats;
+}
+const hideChrome = () => { $('#tabs').style.display = 'none'; };
+
+// ===================== HOME =====================
+function home() {
+  window.scrollTo(0, 0); $('#top').style.display = 'none'; tabs('train');
+  const v = lvl(), st = stageOf(v.L), nx = STAGES[st + 1];
+  main.innerHTML = `
+  <div class="hero">
+    <div class="stage"><div class="aura" style="background:radial-gradient(circle, ${STAGES[st].col}55, transparent 65%)"></div>${spriteSVG(st, 190)}<div class="plat"></div></div>
+    <div class="mut" style="letter-spacing:.12em;font-size:12px;text-transform:uppercase">Your study buddy</div>
+    <h1 style="color:${STAGES[st].col};font-size:32px;margin:2px 0 4px">${STAGES[st].name}</h1>
+    <div style="font-weight:800">Level ${v.L}</div>
+    <div class="xpbar big"><i style="width:${v.r / v.n * 100}%"></i></div>
+    <div class="xptxt">${v.r} / ${v.n} XP to Lv ${v.L + 1}</div>
+  </div>
+  ${nx ? `<div class="card evo"><div class="silh">${silhouette(st + 1, 64)}</div><div><b>Next evolution: ???</b><div class="mut">${xpToEvolve()} XP away · Lv ${nx.min}</div></div></div>`
+       : `<div class="card evo"><div style="font-size:40px">👑</div><div><b>Final form reached</b><div class="mut">Keep your combo alive to stay sharp.</div></div></div>`}
+  <button class="btn go" id="train">▶ Train · 10 questions</button>
+  <div class="mut" style="text-align:center;margin-top:10px;font-size:13px">Right answers feed your buddy XP. Streaks multiply it.<br>The app picks the questions and repeats the ones you miss.</div>`;
+  $('#train').onclick = startRound;
+}
+
+// ===================== ROUND =====================
+function startRound() {
+  hideChrome();
+  const R = {n: 10, i: 0, res: [], xp: 0, miss: []};
+  drawPanel(false);
+  showQ(R);
+}
+function showQ(R) {
+  window.scrollTo(0, 0);
+  if (R.i >= R.n) return endRound(R);
+  const it = nextItem();
+  main.innerHTML = `<div class="card qcard">
+    <div class="dots">${Array.from({length: R.n}, (_, k) => `<i class="${R.res[k] === true ? 'g' : R.res[k] === false ? 'r' : k === R.i ? 'cur' : ''}"></i>`).join('')}</div>
+    ${it.svg ? `<div class="gelwrap">${it.svg}</div>` : ''}
+    <div class="q">${it.q}</div>
+    <div id="opts">${it.opts.map((o, j) => `<button class="opt" data-j="${j}"><span class="let">${'ABCD'[j]}</span><span>${o.t}</span></button>`).join('')}</div>
+    <div id="after"></div></div>
+    <button class="quit" id="quit">✕ End round</button>`;
+  $$('.opt').forEach(b => b.onclick = () => answer(R, it, +b.dataset.j));
+  $('#quit').onclick = () => { if (!R.i || confirm('End this round? XP you earned is kept.')) home(); };
+}
+function answer(R, it, j) {
+  const btns = $$('.opt'); btns.forEach(b => b.disabled = true);
+  const ok = !!it.opts[j].ok;
+  btns.forEach((b, k) => { if (it.opts[k].ok) b.classList.add('right'); });
+  setCombo(ok); S.totalQ++;
+  const t = S.tag[it.tag] || (S.tag[it.tag] = {c: 0, t: 0}); t.t++;
+  if (it.mid !== undefined) { const m = S.mq[it.mid] || (S.mq[it.mid] = {c: 0, w: 0, s: 0}); if (ok) { m.c++; m.s++; } else { m.w++; m.s = 0; } }
+  R.res[R.i] = ok; $$('.dots i')[R.i].className = ok ? 'g' : 'r';
+  if (ok) {
+    t.c++; S.totalOK++; save();
+    btns[j].classList.add('burst');
+    const base = it.calc ? 15 : it.gel ? 12 : 10, xp = Math.round(base * comboMult()); R.xp += xp;
+    SFX.ok(S.combo); mood('happy'); addXP(xp, btns[j]);
+  } else {
+    btns[j].classList.add('wrong'); save(); SFX.no(); mood('sad');
+    document.body.classList.remove('hurt'); void document.body.offsetWidth; document.body.classList.add('hurt');
+    R.miss.push({q: it.q, a: it.opts.find(o => o.ok).t, svg: it.svg});
   }
-  return out;
+  const rq = it.rq ? RQ.find(x => x.n === it.rq) : null;
+  $('#after').innerHTML = `<div class="expl ${ok ? 'good' : 'bad'}"><b>${ok ? pick(['Nice!','Correct!','Clean.','Yep!','Nailed it.']) : 'Not quite.'}</b> ${it.expl}</div>
+    ${rq ? `<details class="more"><summary>📜 Full answer (review sheet #${rq.n})</summary><div class="ans"><b>${rq.q}</b><br><br>${rq.a}</div></details>` : ''}
+    <button class="btn" id="nx">${R.i + 1 >= R.n ? 'Finish round' : 'Next →'}</button>`;
+  $('#nx').onclick = () => busy.then(() => { R.i++; showQ(R); });
+  setTimeout(() => $('#nx')?.scrollIntoView({behavior: 'smooth', block: 'nearest'}), 150);
+}
+async function endRound(R) {
+  await busy;
+  S.rounds++; save();
+  const ok = R.res.filter(Boolean).length, perfect = ok === R.n;
+  let bonus = perfect ? 50 : ok >= 8 ? 20 : 0;
+  window.scrollTo(0, 0);
+  main.innerHTML = `<div class="card" style="text-align:center">
+    <div class="stage small"><div class="aura" style="background:radial-gradient(circle, ${STAGES[stageOf(lvl().L)].col}55, transparent 65%)"></div>${spriteSVG(stageOf(lvl().L), 140, ok >= 7 ? 'happy' : 'sad')}</div>
+    <h1>${perfect ? 'PERFECT ROUND!' : ok >= 8 ? 'Great round!' : ok >= 6 ? 'Solid round' : 'Tough round'}</h1>
+    <div class="dots big">${R.res.map(x => `<i class="${x ? 'g' : 'r'}"></i>`).join('')}</div>
+    <div style="font-size:40px;font-weight:900;margin:6px 0">${ok}/${R.n}</div>
+    <div class="row" style="margin-top:6px"><div><b style="font-size:22px;color:var(--acc)">+${R.xp}</b><div class="mut">XP earned</div></div>
+    ${bonus ? `<div><b style="font-size:22px;color:var(--gold)" id="bonus">+${bonus}</b><div class="mut">${perfect ? 'perfect bonus' : 'round bonus'}</div></div>` : ''}</div>
+  </div>
+  ${R.miss.length ? `<div class="card"><h3>Missed. These come back soon.</h3>${R.miss.map(m => `<div class="expl bad">${m.svg ? '<span class="mut">[gel question]</span> ' : ''}<div style="font-weight:600">${m.q}</div><div style="color:var(--acc);margin-top:4px">✓ ${m.a}</div></div>`).join('')}</div>` : ''}
+  <button class="btn go" id="again">▶ Next round</button><button class="btn sec" id="hm">Back to buddy</button>`;
+  drawPanel(false);
+  if (perfect) confetti(100);
+  if (bonus) addXP(bonus, $('#bonus'));
+  $('#again').onclick = () => busy.then(startRound);
+  $('#hm').onclick = () => busy.then(home);
 }
 
-// ===================== QUIZ RUNNER =====================
-function runQuiz(cfg) {
-  // cfg: {title, items:[()=>item], boss?, onAgain}
-  const st = {i: 0, ok: 0, xp: 0, miss: [], hp: 100, hearts: 5, done: false};
-  const total = cfg.items.length;
-  function show() {
-    window.scrollTo(0, 0);
-    if (cfg.boss && (st.hp <= 0 || st.hearts <= 0)) return end();
-    if (st.i >= total) return end();
-    const it = cfg.items[st.i]();
-    const L = lvl().L;
-    main.innerHTML = backBar(cfg.title) + (cfg.boss ? `
-      <div class="card" style="background:linear-gradient(135deg,#2a1240,#151c33)">
-        <div style="display:flex;align-items:center;justify-content:space-between">
-          <div id="me">${spriteSVG(stageOf(L), 80)}</div><div style="font-weight:900;font-size:22px;color:var(--mut)">VS</div><div id="foe">${bossSVG(84)}</div></div>
-        <div class="row" style="align-items:center;margin-top:6px"><div class="hearts">${'❤️'.repeat(st.hearts)}${'🖤'.repeat(5 - st.hearts)}</div>
-        <div style="flex:2"><div class="mut" style="font-size:12px">DNase Overlord · ${Math.max(0, st.hp)} HP</div><div class="hp"><i style="width:${Math.max(0, st.hp)}%"></i></div></div></div>
-      </div>` : '') + `
-      <div class="card"><div class="mut" style="font-size:13px">Question ${st.i + 1} / ${total}</div>
-      <div class="meter"><i style="width:${st.i / total * 100}%"></i></div>
-      <div style="margin-top:8px"><span class="tag">${SECTIONS[it.tag] || 'Gel'}</span>${it.rq ? `<span class="tag">Review #${it.rq}</span>` : ''}</div>
-      ${it.svg ? `<div class="gelwrap">${it.svg}</div>` : ''}
-      <div class="q">${it.q}</div>
-      <div id="opts">${it.opts.map((o, j) => `<button class="opt" data-j="${j}">${String.fromCharCode(65 + j)}. ${o.t}</button>`).join('')}</div>
-      <div id="after"></div></div>`;
-    bindBack(home);
-    $$('.opt').forEach(b => b.onclick = () => answer(it, +b.dataset.j));
-  }
-  function answer(it, j) {
-    const btns = $$('.opt'); btns.forEach(b => b.disabled = true);
-    const ok = !!it.opts[j].ok;
-    btns.forEach((b, k) => { if (it.opts[k].ok) b.classList.add('right'); });
-    if (!ok) btns[j].classList.add('wrong');
-    setCombo(ok); S.totalQ++;
-    const t = S.tag[it.tag] || (S.tag[it.tag] = {c: 0, t: 0}); t.t++;
-    if (it.mid !== undefined) { const m = S.mq[it.mid] || (S.mq[it.mid] = {c: 0, w: 0}); ok ? m.c++ : m.w++; }
-    let msg = '';
-    if (ok) {
-      st.ok++; t.c++; S.totalOK++; if (it.calc) S.calcOK++; if (it.gel) S.gelOK++;
-      const base = it.calc ? 15 : it.gel ? 12 : 10; const xp = base + Math.min(S.combo, 10) * 2; st.xp += xp;
-      save(); addXP(xp, btns[j]); bump('happy');
-      if (cfg.boss) { const crit = S.combo >= 3; const dmg = crit ? 11 : 7; st.hp -= dmg; msg = crit ? `💥 CRIT! −${dmg} HP` : `⚔️ Hit! −${dmg} HP`; }
-    } else {
-      save(); bump('sad'); st.miss.push({q: it.q, a: it.opts.find(o => o.ok).t, rq: it.rq});
-      if (cfg.boss) { st.hearts--; msg = '🩸 The DNase bites! −1 heart'; }
-    }
-    if (cfg.boss) {
-      const hb = $('.hp i'); if (hb) hb.style.width = Math.max(0, st.hp) + '%';
-      const hs = $('.hearts'); if (hs) hs.innerHTML = '❤️'.repeat(Math.max(0, st.hearts)) + '🖤'.repeat(5 - Math.max(0, st.hearts));
-      if (ok) $('#foe').innerHTML = bossSVG(84, true);
-    }
-    $('#after').innerHTML = `${msg ? `<div style="font-weight:800;margin-top:10px;color:${ok ? 'var(--gold)' : 'var(--bad)'}">${msg}</div>` : ''}
-      <div class="expl"><b>${ok ? pick(['Nice!','Correct!','Nailed it.','Yep!','Clean.']) : pick(['Not quite.','Close — but no.','Trap avoided next time.'])}</b><br>${it.expl}</div>
-      ${it.rq ? `<button class="btn sec small" id="seeRQ">📜 See review #${it.rq}</button>` : ''}
-      <button class="btn" id="nx">${(cfg.boss && (st.hp <= 0 || st.hearts <= 0)) || st.i + 1 >= total ? 'Finish' : 'Next →'}</button>`;
-    const sr = $('#seeRQ'); if (sr) sr.onclick = () => { const r = RQ.find(x => x.n === it.rq); const d = document.createElement('div'); d.className = 'expl ans'; d.innerHTML = `<b>#${r.n}: ${r.q}</b><br><br>${r.a}`; sr.replaceWith(d); };
-    $('#nx').onclick = () => { st.i++; show(); };
-    $('#after').scrollIntoView({behavior: 'smooth', block: 'nearest'});
-  }
-  function end() {
-    window.scrollTo(0, 0);
-    const pct = Math.round(st.ok / Math.max(1, Math.min(total, st.i + (st.i < total ? 1 : 0))) * 100);
-    let head = '';
-    if (cfg.boss) {
-      const win = st.hp <= 0;
-      if (win) { S.bossWins++; if (st.hearts === 5) S.bossPerfect++; save(); confetti(120); addXP(200); }
-      head = `<div style="text-align:center">${win ? spriteSVG(stageOf(lvl().L), 140, 'happy') : bossSVG(140)}
-        <h1 style="color:${win ? 'var(--acc)' : 'var(--bad)'}">${win ? 'DNase Overlord defeated!' : 'Your DNA got degraded…'}</h1>
-        <div class="mut">${win ? `+200 XP bonus${st.hearts === 5 ? ' · FLAWLESS 🛡️' : ''}` : 'Add more Chelex (study the misses) and try again.'}</div></div>`;
-    } else head = `<div style="text-align:center">${spriteSVG(stageOf(lvl().L), 120, st.ok / total >= .8 ? 'happy' : '')}<h1>${st.ok} / ${st.i >= total ? total : st.i + 1} correct</h1></div>`;
-    main.innerHTML = backBar(cfg.title) + `<div class="card">${head}
-      <div class="row" style="text-align:center;margin-top:10px"><div><b style="font-size:20px">+${st.xp}</b><div class="mut">XP earned</div></div><div><b style="font-size:20px">${S.bestCombo}</b><div class="mut">best combo ever</div></div></div></div>
-      ${st.miss.length ? `<div class="card"><h3>Review your misses</h3>${st.miss.map(m => `<div class="expl"><div style="font-weight:600">${m.q}</div><div style="color:var(--acc);margin-top:4px">✓ ${m.a}</div>${m.rq ? `<div class="mut" style="font-size:12px">Review #${m.rq}</div>` : ''}</div>`).join('')}</div>` : '<div class="card" style="text-align:center">Perfect run. 🧬</div>'}
-      <button class="btn" id="again">Go again</button><button class="btn sec" id="hm">Home</button>`;
-    bindBack(); $('#hm').onclick = home; $('#again').onclick = cfg.onAgain;
-    checkBadges();
-  }
-  show();
-}
-
-// ===================== MODES =====================
-let qfTag = 'all', qfLen = 10;
-function quickSetup() {
-  window.scrollTo(0, 0);
-  main.innerHTML = backBar('Quick Fire') + `<div class="card"><div class="mut">Multiple choice, ${MCQ.length} questions in the bank. Questions you miss come back more often. Combos boost XP.</div>
-  <h3 style="margin-top:12px">Topic</h3><div class="chips" style="flex-wrap:wrap"><button class="chip ${qfTag==='all'?'on':''}" data-t="all">Everything</button>${Object.entries(SECTIONS).map(([k, v]) => `<button class="chip ${qfTag===k?'on':''}" data-t="${k}">${v}</button>`).join('')}</div>
-  <h3>Length</h3><div class="chips">${[10,20,30].map(n => `<button class="chip ${qfLen===n?'on':''}" data-l="${n}">${n} questions</button>`).join('')}</div>
-  <button class="btn" id="go">Start ⚡</button></div>`;
-  bindBack();
-  $$('[data-t]').forEach(c => c.onclick = () => { qfTag = c.dataset.t; quickSetup(); });
-  $$('[data-l]').forEach(c => c.onclick = () => { qfLen = +c.dataset.l; quickSetup(); });
-  $('#go').onclick = startQuick;
-}
-function startQuick() {
-  const ids = pickMCQ(qfLen, qfTag);
-  runQuiz({title: 'Quick Fire', items: ids.map(i => () => mcqItem(i)), onAgain: startQuick});
-}
-function weakSpots() {
-  const ids = Object.entries(S.mq).filter(([i, s]) => s.w > 0 && s.w >= s.c * 0.5).sort((a, b) => (b[1].w - b[1].c) - (a[1].w - a[1].c)).map(x => +x[0]).slice(0, 15);
-  if (!ids.length) { toast('No weak spots yet. Go miss some questions 😅'); return; }
-  runQuiz({title: 'Weak Spots', items: shuffle(ids).map(i => () => mcqItem(i)), onAgain: weakSpots});
-}
-function gelSetup() {
-  const go = () => runQuiz({title: 'Gel Reader', items: Array.from({length: 8}, () => gelItem), onAgain: go});
-  go();
-}
-function bossIntro() {
-  window.scrollTo(0, 0);
-  main.innerHTML = backBar('Boss Fight') + `<div class="card" style="text-align:center;background:linear-gradient(135deg,#2a1240,#151c33)">
-  ${bossSVG(150)}<h1>The DNase Overlord</h1>
-  <p class="mut">It's come to chew up your template DNA. Hit it with right answers (7 dmg, <b>11 dmg crits</b> at a 3+ combo). Every miss costs a heart; lose all 5 and you're degraded. 22 mixed questions: MCQ, calculations, and gels, like the real exam.</p>
-  <button class="btn" id="fight" style="background:var(--bad);color:#fff">⚔️ FIGHT</button></div>`;
-  bindBack(); $('#fight').onclick = startBoss;
-}
-function startBoss() {
-  const ids = pickMCQ(14);
-  const items = [...ids.map(i => () => mcqItem(i)), ...Array.from({length: 5}, () => () => calcAsMCQ(genCalc('all', false))), ...Array.from({length: 3}, () => gelItem)];
-  runQuiz({title: 'Boss Fight', boss: true, items: shuffle(items), onAgain: startBoss});
-}
-
-// ---- Calc Lab (typed answers)
-let calcCat = 'all';
-function calcLab() {
-  window.scrollTo(0, 0);
-  const g = genCalc(calcCat, true);
-  main.innerHTML = backBar('Calc Lab') + `<div class="chips">${Object.entries(CALC_CATS).map(([k, v]) => `<button class="chip ${calcCat===k?'on':''}" data-c="${k}">${v}</button>`).join('')}</div>
-  <div class="card"><div class="mut" style="font-size:13px">Type a number. Within 2% counts (sig-fig friendly). ${S.calcOK} solved so far.</div>
-  <div class="q">${g.q}</div>
-  <div class="row" style="align-items:center;margin-top:10px"><input id="ci" type="text" inputmode="decimal" placeholder="your answer" autocomplete="off"><div style="flex:0 0 auto;font-weight:700">${g.unit}</div></div>
-  <button class="btn" id="chk">Check</button><button class="btn sec small" id="hint">💡 Formula hint</button><button class="btn sec small" id="skip">Skip</button>
-  <div id="cout"></div></div>`;
-  bindBack();
-  $$('[data-c]').forEach(c => c.onclick = () => { calcCat = c.dataset.c; calcLab(); });
-  $('#hint').onclick = () => { $('#hint').outerHTML = `<div class="expl">${g.hint}</div>`; };
-  $('#skip').onclick = calcLab;
-  const check = () => {
-    const raw = $('#ci').value.replace(/,/g, '').replace(/\s/g, '').replace(/[×x]10\^?/i, 'e');
-    const v = parseFloat(raw); if (isNaN(v)) { toast('Enter a number'); return; }
-    const ok = Math.abs(v - g.ans) / Math.abs(g.ans) <= 0.02;
-    setCombo(ok); S.totalQ++;
-    const t = S.tag[g.cat === 'mol' || g.cat === 'dil' ? 'sol' : g.cat] || (S.tag[g.cat === 'mol' || g.cat === 'dil' ? 'sol' : g.cat] = {c: 0, t: 0}); t.t++;
-    if (ok) { t.c++; S.calcOK++; S.totalOK++; save(); addXP(20 + Math.min(S.combo, 10) * 2, $('#chk')); bump('happy'); }
-    else { save(); bump('sad'); }
-    $('#chk').remove(); $('#ci').disabled = true;
-    $('#cout').innerHTML = `<div class="expl sol" style="border-color:${ok ? 'var(--acc)' : 'var(--bad)'}"><b>${ok ? '✅ Correct!' : `❌ Answer: ${fmt(g.ans)} ${g.unit}`}</b><br>${g.sol}</div><button class="btn" id="nx">Next problem →</button>`;
-    $('#nx').onclick = calcLab;
-  };
-  $('#chk').onclick = check;
-  $('#ci').onkeydown = e => { if (e.key === 'Enter' && $('#chk')) check(); };
-}
-
-// ---- FRQ Arena
-function frqList() {
-  window.scrollTo(0, 0);
-  main.innerHTML = backBar('FRQ Arena') + `<div class="card mut">Multi-part free response like the exam's FRQs. Write it out, reveal the model answer, tick the points you earned. 6 XP per point.</div>` +
-    FRQS.map((f, i) => `<button class="tile" style="width:100%;margin-bottom:10px;min-height:0" data-i="${i}"><div><b>${S.frqDone.includes(i) ? '✅ ' : ''}${f.t}</b><br><span>${f.p}</span></div></button>`).join('');
-  bindBack();
-  $$('[data-i]').forEach(b => b.onclick = () => frqRun(+b.dataset.i, 0, {got: 0, tot: 0}));
-}
-function frqRun(fi, pi, sc) {
-  window.scrollTo(0, 0);
-  const f = FRQS[fi];
-  if (pi >= f.parts.length) {
-    if (!S.frqDone.includes(fi)) S.frqDone.push(fi); save(); checkBadges();
-    const pct = Math.round(sc.got / sc.tot * 100); if (pct >= 90) confetti(70);
-    main.innerHTML = backBar(f.t, frqList) + `<div class="card" style="text-align:center">${spriteSVG(stageOf(lvl().L), 120, pct >= 70 ? 'happy' : 'sad')}<h1>${sc.got}/${sc.tot} points · ${pct}%</h1><div class="mut">${pct >= 90 ? 'That would earn full credit.' : pct >= 70 ? 'Solid. Tighten the missing points.' : 'Reread the model answers, then try again.'}</div></div>
-    <button class="btn" id="re">Retry this FRQ</button><button class="btn sec" id="ls">All FRQs</button>`;
-    bindBack(frqList); $('#re').onclick = () => frqRun(fi, 0, {got: 0, tot: 0}); $('#ls').onclick = frqList; return;
-  }
-  const p = f.parts[pi];
-  main.innerHTML = backBar(f.t, frqList) + `<div class="card"><div class="expl" style="margin-top:0">${f.p}</div>
-  <div class="q">${p.q}</div><textarea id="mine" placeholder="Write your answer…"></textarea>
-  <button class="btn" id="rev">Reveal & grade</button><div id="out"></div></div>`;
-  bindBack(frqList);
-  $('#rev').onclick = () => {
-    $('#rev').remove();
-    $('#out').innerHTML = `<div class="expl ans">${p.a}</div><h3 style="margin-top:12px">Points earned</h3>${p.k.map(k => `<button class="kp"><div class="box"></div><div>${k}</div></button>`).join('')}<button class="btn" id="sub">Submit</button>`;
-    $$('.kp').forEach(b => b.onclick = () => { b.classList.toggle('on'); b.querySelector('.box').textContent = b.classList.contains('on') ? '✓' : ''; });
-    $('#sub').onclick = () => {
-      const got = $$('.kp.on').length; sc.got += got; sc.tot += p.k.length;
-      if (got === p.k.length) { setCombo(true); bump('happy'); } else if (!got) { setCombo(false); bump('sad'); }
-      addXP(got * 6, $('#sub')); frqRun(fi, pi + 1, sc);
-    };
-  };
-}
-
-// ---- Flashcards
-let flashRev = false;
-function flashSetup() {
-  window.scrollTo(0, 0);
-  main.innerHTML = backBar('Flashcards') + `<div class="card"><div class="mut">Tap the card to flip. "Again" sends it to the back of the deck; "Got it" removes it (+3 XP).</div>
-  <div class="chips" style="margin-top:10px"><button class="chip ${!flashRev?'on':''}" data-r="0">Term → Definition</button><button class="chip ${flashRev?'on':''}" data-r="1">Definition → Term</button></div>
-  <button class="btn" id="go">Shuffle & start (${CARDS.length})</button><button class="btn sec" id="go20">Quick 20</button></div>`;
-  bindBack();
-  $$('[data-r]').forEach(c => c.onclick = () => { flashRev = c.dataset.r === '1'; flashSetup(); });
-  $('#go').onclick = () => flashRun(shuffle(CARDS.map((_, i) => i)), 0);
-  $('#go20').onclick = () => flashRun(shuffle(CARDS.map((_, i) => i)).slice(0, 20), 0);
-}
-function flashRun(deck, known) {
-  window.scrollTo(0, 0);
-  if (!deck.length) { confetti(50); main.innerHTML = backBar('Flashcards', flashSetup) + `<div class="card" style="text-align:center">${spriteSVG(stageOf(lvl().L), 120, 'happy')}<h1>Deck cleared!</h1><div class="mut">${known} cards learned</div></div><button class="btn" id="again">Again</button>`; bindBack(flashSetup); $('#again').onclick = flashSetup; return; }
-  const c = CARDS[deck[0]]; const front = flashRev ? c[1] : c[0], backTxt = flashRev ? c[0] : c[1];
-  let flipped = false;
-  main.innerHTML = backBar(`Flashcards · ${deck.length} left`, flashSetup) + `<div class="card flash" id="fc">${front}</div>
-  <div class="row"><button class="btn sec" id="ag">↺ Again</button><button class="btn" id="ok">✓ Got it</button></div>`;
-  bindBack(flashSetup);
-  $('#fc').onclick = () => { flipped = !flipped; const el = $('#fc'); el.textContent = flipped ? backTxt : front; el.classList.toggle('back', flipped); };
-  $('#ag').onclick = () => { const d = deck.slice(1); d.splice(Math.min(d.length, 3 + Math.floor(Math.random() * 4)), 0, deck[0]); flashRun(d, known); };
-  $('#ok').onclick = () => { S.flashOK++; save(); addXP(3, $('#ok')); flashRun(deck.slice(1), known + 1); };
-}
-
-// ---- Badges & stats
-function badges() {
-  window.scrollTo(0, 0);
-  main.innerHTML = backBar('Badges') + `<div class="card">${BADGES.map(b => `<div class="badge ${S.badges.includes(b[0]) ? '' : 'off'}"><div class="bi">${b[1]}</div><div><b>${b[2]}</b><div class="mut">${b[3]}</div></div></div>`).join('')}</div>
-  <div class="card"><h3>Evolution line</h3><div style="display:flex;flex-wrap:wrap;justify-content:space-around">${STAGES.map((s, i) => `<div style="text-align:center;width:31%;opacity:${lvl().L >= s.min ? 1 : .35}">${spriteSVG(i, 80)}<div style="font-size:12px;font-weight:700">${s.name}</div><div class="mut" style="font-size:11px">Lv ${s.min}</div></div>`).join('')}</div></div>`;
-  bindBack();
-}
+// ===================== STATS =====================
 function stats() {
-  window.scrollTo(0, 0);
-  const bySec = Object.keys(SECTIONS).map(k => { const rs = RQ.filter(r => r.s === k); const m = rs.filter(r => (S.rq[r.n]?.s || 0) >= 3).length; const t = S.tag[k] || {c: 0, t: 0}; return {k, m, n: rs.length, acc: t.t ? Math.round(t.c / t.t * 100) : null, t: t.t}; });
-  main.innerHTML = backBar('Stats') + `<div class="card"><h3>By topic</h3>${bySec.map(s => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${SECTIONS[s.k]}</b><span class="mut">${s.acc === null ? 'no attempts' : s.acc + '% of ' + s.t}</span></div>
-    <div class="meter"><i style="width:${s.acc || 0}%;background:${s.acc === null ? 'transparent' : s.acc >= 85 ? 'var(--acc)' : s.acc >= 65 ? 'var(--gold)' : 'var(--bad)'}"></i></div><div class="mut" style="font-size:12px;margin-top:3px">Review Qs mastered: ${s.m}/${s.n}</div></div>`).join('')}</div>
-  <div class="card"><div class="stat"><span>Total XP</span><b>${S.xp}</b></div><div class="stat"><span>Answers correct</span><b>${S.totalOK} / ${S.totalQ}</b></div><div class="stat"><span>Calc problems solved</span><b>${S.calcOK}</b></div><div class="stat"><span>Gel questions correct</span><b>${S.gelOK}</b></div><div class="stat"><span>Best combo</span><b>${S.bestCombo}</b></div><div class="stat"><span>Boss wins</span><b>${S.bossWins}</b></div></div>
-  <button class="btn sec" id="reset" style="color:var(--bad)">Reset all progress</button><div class="mut" style="text-align:center;margin-top:10px;font-size:12px">Study Master v${APP_VERSION}</div>`;
-  bindBack();
-  $('#reset').onclick = () => { if (confirm('Erase ALL XP, stars, and badges?')) { S = Object.assign({}, DEF, {streak: 1, lastDay: new Date().toDateString()}); save(); home(); } };
+  window.scrollTo(0, 0); $('#top').style.display = 'none'; tabs('stats');
+  const secs = Object.keys(SECTIONS).map(k => { const t = S.tag[k] || {c: 0, t: 0}; const tot = MCQ.filter(m => m[0] === k).length, mas = MCQ.filter((m, i) => m[0] === k && isMastered(i)).length;
+    return {k, acc: t.t ? Math.round(t.c / t.t * 100) : null, t: t.t, tot, mas}; });
+  const acc = S.totalQ ? Math.round(S.totalOK / S.totalQ * 100) : 0;
+  const missed = Object.entries(S.mq).filter(([, s]) => s.w > 0 && s.s < 2).sort((a, b) => b[1].w - a[1].w).slice(0, 8);
+  const v = lvl();
+  main.innerHTML = `<h1 style="margin:6px 0 12px">Stats</h1>
+  <div class="grid3">
+    <div class="card c"><b>${acc}%</b><span>accuracy</span></div>
+    <div class="card c"><b>${S.totalQ}</b><span>answered</span></div>
+    <div class="card c"><b>${S.bestCombo}</b><span>best combo</span></div>
+    <div class="card c"><b>${masteredCount()}<small>/${MCQ.length}</small></b><span>bank mastered</span></div>
+    <div class="card c"><b>${S.rounds}</b><span>rounds</span></div>
+    <div class="card c"><b>${S.streak}🔥</b><span>day streak</span></div>
+  </div>
+  <div class="card"><h3>By topic</h3>${secs.map(s => `<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${SECTIONS[s.k]}</b><span class="mut">${s.acc === null ? 'not seen yet' : s.acc + '%'}</span></div>
+    <div class="meter"><i style="width:${s.acc || 0}%;background:${s.acc === null ? 'transparent' : s.acc >= 85 ? 'var(--acc)' : s.acc >= 65 ? 'var(--gold)' : 'var(--bad)'}"></i></div>
+    <div class="mut" style="font-size:12px;margin-top:3px">${s.mas}/${s.tot} bank questions mastered (right twice in a row)</div></div>`).join('')}</div>
+  ${missed.length ? `<div class="card"><h3>Most missed</h3>${missed.map(([i, s]) => `<div class="expl bad"><div style="font-weight:600">${MCQ[i][2]}</div><div style="color:var(--acc);margin-top:4px">✓ ${MCQ[i][3]}</div><div class="mut" style="font-size:12px">missed ${s.w}×</div></div>`).join('')}</div>` : ''}
+  <div class="card"><h3>Evolution line</h3><div class="evoline">${STAGES.map((s, i) => `<div>${v.L >= s.min ? spriteSVG(i, 74) : silhouette(i, 74)}<b>${v.L >= s.min ? s.name : '???'}</b><span>Lv ${s.min}</span></div>`).join('')}</div></div>
+  <div class="card"><div class="stat"><span>Sound effects</span><button class="btn small sec" id="snd">${S.sound ? '🔊 On' : '🔇 Off'}</button></div>
+  <div class="stat"><span>Total XP</span><b>${S.xp}</b></div></div>
+  <button class="btn sec" id="reset" style="color:var(--bad)">Reset all progress</button>
+  <div class="mut" style="text-align:center;margin:10px 0 20px;font-size:12px">Study Master v${APP_VERSION}</div>`;
+  $('#snd').onclick = () => { S.sound = !S.sound; save(); stats(); };
+  $('#reset').onclick = () => { if (confirm('Erase all XP and progress? Your buddy goes back to a Nucleotide.')) { S = Object.assign({}, DEF, {streak: 1, lastDay: new Date().toDateString()}); save(); home(); } };
 }
 
 // ===================== BOOT + UPDATE CHECK =====================
-home(); checkBadges();
+home();
 (function versionCheck(){
   if (location.protocol === 'file:') return;
   const url = location.href.split('?')[0].split('#')[0];
   fetch(url + '?nocache=' + Date.now(), {cache: 'no-store'}).then(r => r.text()).then(t => {
     const m = t.match(/APP_VERSION\s*=\s*'([^']+)'/);
-    if (m && m[1] !== APP_VERSION && sessionStorage.getItem('sm_reloaded') !== m[1]) {
-      sessionStorage.setItem('sm_reloaded', m[1]); location.replace(url + '?v=' + m[1]);
-    }
+    if (m && m[1] !== APP_VERSION && sessionStorage.getItem('sm_reloaded') !== m[1]) { sessionStorage.setItem('sm_reloaded', m[1]); location.replace(url + '?v=' + m[1]); }
   }).catch(() => {});
 })();
 

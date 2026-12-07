@@ -167,6 +167,68 @@ details.more .ans{margin-top:10px}
 .card.c{text-align:center;padding:12px 6px;margin:0}.card.c b{display:block;font-size:22px}.card.c small{font-size:13px;color:var(--mut)}.card.c span{font-size:12px;color:var(--mut)}
 .grid3+.card{margin-top:12px}
 .evoline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.evoline b{display:block;font-size:12px}.evoline span{font-size:11px;color:var(--mut)}
+.examBtn{display:flex;gap:12px;align-items:center;text-align:left;margin-top:16px;padding:14px 16px}
+.examBtn span{font-size:28px}.examBtn small{display:block;color:var(--mut);font-size:13px;font-weight:500}
+.exhdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 8px}
+.exgrid{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.exgrid button{aspect-ratio:1;border-radius:8px;background:var(--card2);font-size:12px;font-weight:700;border:1.5px solid transparent;position:relative}
+.exgrid button.a{background:#1f4f8a}.exgrid button.c{border-color:#fff}
+.exgrid button.f::after{content:"🚩";position:absolute;top:-6px;right:-4px;font-size:10px}
+.opt.sel{background:#173a66;border-color:var(--acc2)}.opt.sel .let{background:var(--acc2);color:#04131f}
+.flagbtn{margin-top:12px;background:none;color:var(--mut);font-size:14px;padding:6px 0}.flagbtn.on{color:var(--gold);font-weight:700}
+.scorering{width:150px;height:150px;border-radius:50%;margin:12px auto;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--p)*1%),#26305a 0)}
+.scorering>div{width:122px;height:122px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.scorering b{font-size:34px}.scorering span{color:var(--mut);font-size:14px}
+.ropt{padding:8px 10px;border-radius:10px;margin-top:6px;font-size:14px;background:var(--card2);border:1.5px solid transparent}
+.ropt.right{border-color:var(--acc);background:#0f3324}.ropt.wrong{border-color:var(--bad);background:#43141c}.ropt i{color:var(--mut)}
+
+/* ---- v2.2: evolution cutscene + streak tiers ---- */
+.evo-scene{background:#000!important}
+.evo-reveal{background:rgba(3,4,14,.96)!important}
+.evtext{position:relative;font-size:20px;color:#c9d3ff;margin-bottom:10px;min-height:30px;text-align:center}
+.evbox{position:relative;width:240px;height:240px;display:grid;place-items:center}
+.evspr{position:relative;z-index:2;filter:drop-shadow(0 0 0 #fff)}
+.evspr.charge{animation:charge 1.8s linear forwards}
+@keyframes charge{5%{transform:translate(0.6px,0.4px) scale(1.006)}10%{transform:translate(-1.0px,0.6px) scale(1.012)}15%{transform:translate(1.3px,-0.8px) scale(1.018)}20%{transform:translate(-1.7px,1.0px) scale(1.024)}25%{transform:translate(2.0px,1.2px) scale(1.030)}30%{transform:translate(-2.4px,-1.4px) scale(1.036)}35%{transform:translate(2.7px,1.6px) scale(1.042)}40%{transform:translate(-3.1px,1.9px) scale(1.048)}45%{transform:translate(3.4px,-2.1px) scale(1.054)}50%{transform:translate(-3.8px,2.3px) scale(1.060)}55%{transform:translate(4.1px,2.5px) scale(1.066)}60%{transform:translate(-4.5px,-2.7px) scale(1.072)}65%{transform:translate(4.8px,2.9px) scale(1.078)}70%{transform:translate(-5.2px,3.1px) scale(1.084)}75%{transform:translate(5.5px,-3.3px) scale(1.090)}80%{transform:translate(-5.9px,3.5px) scale(1.096)}85%{transform:translate(6.2px,3.7px) scale(1.102)}90%{transform:translate(-6.6px,-4.0px) scale(1.108)}95%{transform:translate(6.9px,4.2px) scale(1.114)}100%{transform:translate(-7.3px,4.4px) scale(1.120)}}
+.lvlup.quake{animation:quake .1s infinite}
+@keyframes quake{25%{transform:translate(4px,-3px)}50%{transform:translate(-4px,2px)}75%{transform:translate(3px,4px)}}
+.ering{position:absolute;left:50%;top:50%;width:130px;height:130px;margin:-65px 0 0 -65px;border:3px solid #fff;border-radius:50%;animation:ering .9s ease-out forwards;z-index:1;box-shadow:0 0 20px currentColor}
+@keyframes ering{from{transform:scale(.5);opacity:1}to{transform:scale(3.4);opacity:0}}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;z-index:96;pointer-events:none;box-shadow:0 0 12px #fff}
+.whiteflash.long{animation:wf 1.5s forwards}
+.shock{position:fixed;left:50%;top:45%;width:40px;height:40px;margin:-20px 0 0 -20px;border:8px solid #fff;border-radius:50%;z-index:97;pointer-events:none;animation:shock 1.1s ease-out forwards}
+@keyframes shock{to{transform:scale(28);opacity:0;border-width:1px}}
+.fw{position:fixed;width:7px;height:7px;border-radius:50%;z-index:96;pointer-events:none;box-shadow:0 0 10px #fff}
+.rays.tinted{background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--rc) 32%,transparent) 0 9deg,transparent 9deg 18deg)}
+.rays.rev{animation-direction:reverse;animation-duration:17s;opacity:.55}
+.rays.rainbow{background:repeating-conic-gradient(from 0deg,#ff5d6c66 0 6deg,transparent 6deg 12deg,#ffd16666 12deg 18deg,transparent 18deg 24deg,#39ff8866 24deg 30deg,transparent 30deg 36deg,#5bc0ff66 36deg 42deg,transparent 42deg 48deg,#b388ff66 48deg 54deg,transparent 54deg 60deg)}
+.glowring.big{width:330px;height:330px;margin:-165px 0 0 -165px;background:radial-gradient(circle,color-mix(in srgb,var(--rc) 55%,transparent),transparent 65%)}
+.lvsprite.big{animation:lpopbig 1.1s cubic-bezier(.2,1.5,.4,1)}
+@keyframes lpopbig{0%{transform:scale(0) rotate(-200deg);filter:brightness(6)}55%{filter:brightness(1.8)}100%{transform:none;filter:none}}
+.evname{position:relative;font-size:30px;font-weight:900;margin-bottom:6px}.evname span{display:inline-block;animation:ldrop .45s cubic-bezier(.2,1.8,.4,1) both}
+.evfrom{position:relative;display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:6px;animation:fadein .5s 1.4s both}.evfrom>span{font-size:22px}
+.evfrom .sprite{animation:none}
+.btn.late{animation:fadein .5s 2s both}
+.xpfloat small{display:block;font-size:14px;color:var(--gold);text-align:center;text-shadow:0 0 8px #000}
+#combo{min-width:58px;text-align:right;line-height:1.05;font-size:inherit}
+#combo .ce{font-size:17px}#combo b{font-size:23px;font-weight:900}#combo small{display:block;font-size:12px;font-weight:900}
+#combo.t1{color:#ffd166}
+#combo.t2{color:#ffb347;text-shadow:0 0 10px #ff8a00}
+#combo.t3{color:#ff7a2e;text-shadow:0 0 14px #ff4500}
+#combo.t4{color:#ff5ce6;text-shadow:0 0 16px #ff00d4}
+#combo.t5{color:#7df9ff;text-shadow:0 0 16px #00e5ff}
+#combo.t6{color:#e2ccff;text-shadow:0 0 18px #b388ff,0 0 30px #ff7ae0}
+#combo.t3 .ce,#combo.t4 .ce,#combo.t5 .ce,#combo.t6 .ce{display:inline-block;animation:flick .25s infinite alternate}
+#panel{position:relative}
+#panel::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;opacity:0;background-size:200% 100%;animation:heatbar 1s linear infinite}
+#panel.heat2::after{opacity:1;background-image:linear-gradient(90deg,transparent,#ffb347,transparent)}
+#panel.heat3::after{opacity:1;height:4px;background-image:linear-gradient(90deg,#ff4500,#ffd166,#ff4500)}
+#panel.heat3,#panel.heat4,#panel.heat5,#panel.heat6{box-shadow:inset 0 -14px 24px -16px var(--hc,#ff4500)}
+#panel.heat4{--hc:#ff00d4}#panel.heat4::after{opacity:1;height:4px;background-image:linear-gradient(90deg,#ff00d4,#ffb347,#ff00d4)}
+#panel.heat5{--hc:#00e5ff}#panel.heat5::after{opacity:1;height:5px;background-image:linear-gradient(90deg,#00e5ff,#fff,#00e5ff)}
+#panel.heat6{--hc:#b388ff}#panel.heat6::after{opacity:1;height:5px;background-image:linear-gradient(90deg,#ff5d6c,#ffd166,#39ff88,#5bc0ff,#b388ff,#ff5d6c)}
+@keyframes heatbar{from{background-position:0 0}to{background-position:200% 0}}
+.banner{font-size:34px}
 </style>
 </head>
 <body>
@@ -174,7 +236,7 @@ details.more .ans{margin-top:10px}
 <div id="main"></div>
 <nav id="tabs"></nav>
 <script>
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.2.0';
 // ===================== CONTENT =====================
 const SECTIONS = {
   sol: "Solutions & Dilutions",
@@ -690,7 +752,7 @@ Object.keys(FIX2).forEach(k => { MCQ[k][4] = FIX2[k]; });
 <script>
 // ===================== STATE =====================
 const KEY = 'studymaster_biotech_v2';
-const DEF = {xp:0, combo:0, bestCombo:0, mq:{}, tag:{}, totalOK:0, totalQ:0, rounds:0, sound:true, streak:0, lastDay:'', recent:[]};
+const DEF = {xp:0, combo:0, bestCombo:0, mq:{}, tag:{}, totalOK:0, totalQ:0, rounds:0, exams:[], exam:null, sound:true, streak:0, lastDay:'', recent:[]};
 let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) { S = Object.assign({}, DEF); }
 if (!localStorage.getItem(KEY)) { try { const o = JSON.parse(localStorage.getItem('studymaster_biotech_v1') || '{}'); if (o.xp) { S.xp = o.xp; S.bestCombo = o.bestCombo || 0; } } catch(e){} }
@@ -708,45 +770,119 @@ const need = L => 60 + 30 * L;
 // ===================== LEVELS & SPRITE =====================
 function lvl(xp = S.xp) { let L = 1, r = xp; while (r >= need(L)) { r -= need(L); L++; } return {L, r, n: need(L)}; }
 const STAGES = [
-  {min:1, name:'Nucleotide', col:'#5bc0ff', dk:'#2a7fc0'},
-  {min:3, name:'Oligo', col:'#39ff88', dk:'#1a9c50'},
-  {min:5, name:'Taq Pup', col:'#ffd166', dk:'#c99a2e'},
-  {min:8, name:'Taq Knight', col:'#ff9a5d', dk:'#c4622a'},
-  {min:11, name:'Thermus Rex', col:'#ff5d6c', dk:'#b8283a'},
-  {min:15, name:'Thermus Ascended', col:'#b388ff', dk:'#7a4fd0'}
+  {min:1,  name:'Nucleotide',       col:'#5bc0ff', dk:'#2a7fc0'},
+  {min:3,  name:'Oligo',            col:'#39ff88', dk:'#1a9c50'},
+  {min:5,  name:'Taq Pup',          col:'#ffd166', dk:'#c99a2e'},
+  {min:8,  name:'Taq Knight',       col:'#ff9a5d', dk:'#c4622a'},
+  {min:11, name:'Thermus Rex',      col:'#ff5d6c', dk:'#b8283a'},
+  {min:15, name:'Thermus Ascended', col:'#b388ff', dk:'#7a4fd0'},
+  {min:18, name:'Helix Seraph',     col:'#7df9ff', dk:'#2bb3c0'},
+  {min:21, name:'Genome Wyrm',      col:'#19e3a0', dk:'#0b7a55'},
+  {min:25, name:'Central Dogma',    col:'#ff7ae0', dk:'#6a2bbf'}
 ];
 const stageOf = L => { let s = 0; STAGES.forEach((st, i) => { if (L >= st.min) s = i; }); return s; };
 
+function helixPath(x1, y1, x2, y2, amp, turns, phase) {
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len;
+  let d = '';
+  for (let i = 0; i <= 24; i++) { const t = i / 24, o = Math.sin(t * Math.PI * 2 * turns + phase) * amp * (1 - t * .45);
+    d += (i ? 'L' : 'M') + (x1 + dx * t + nx * o).toFixed(1) + ' ' + (y1 + dy * t + ny * o).toFixed(1); }
+  return d;
+}
+function helixRungs(x1, y1, x2, y2, amp, turns) {
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len; let d = '';
+  for (let i = 1; i < 12; i++) { const t = i / 12, o = Math.sin(t * Math.PI * 2 * turns) * amp * (1 - t * .45), cx = x1 + dx * t, cy = y1 + dy * t;
+    d += `M${(cx + nx * o).toFixed(1)} ${(cy + ny * o).toFixed(1)}L${(cx - nx * o).toFixed(1)} ${(cy - ny * o).toFixed(1)}`; }
+  return d;
+}
+
 function spriteSVG(stage, size = 120, mood = '') {
-  const st = STAGES[stage];
-  const rx = 22 + stage * 3.2, ry = 20 + stage * 2.6, cy = 72;
-  let g = '';
-  if (stage >= 4) g += `<g class="flame" style="transform-origin:60px 100px"><path d="M${60-rx-6} 100 Q${60-rx-14} 60 ${60-rx+6} 40 Q${60-rx+4} 62 ${60-rx+14} 70 Q 50 30 60 18 Q 70 30 ${60+rx-14} 70 Q${60+rx-4} 62 ${60+rx-6} 40 Q${60+rx+14} 60 ${60+rx+6} 100Z" fill="#ff7a2e" opacity=".85"/><path d="M${60-rx+4} 100 Q${60-rx} 70 ${60-rx+14} 56 Q 56 44 60 34 Q 64 44 ${60+rx-14} 56 Q${60+rx} 70 ${60+rx-4} 100Z" fill="#ffd166" opacity=".9"/></g>`;
-  if (stage >= 5) g += `<ellipse cx="60" cy="${cy-ry-14}" rx="20" ry="5" fill="none" stroke="#ffd166" stroke-width="3"/>`;
-  if (stage >= 1) {
+  const st = STAGES[stage], u = 's' + Math.random().toString(36).slice(2, 8);
+  const k = Math.min(stage, 5), rx = 22 + k * 3.2, ry = 20 + k * 2.6, cy = 72;
+  let defs = '', g = '';
+  // ---------- auras / backgrounds ----------
+  if (stage >= 6) {
+    defs += `<radialGradient id="${u}a"><stop offset="0" stop-color="${st.col}" stop-opacity=".55"/><stop offset="1" stop-color="${st.col}" stop-opacity="0"/></radialGradient>`;
+    g += `<circle cx="60" cy="${cy - 4}" r="58" fill="url(#${u}a)"><animate attributeName="r" values="52;59;52" dur="2.4s" repeatCount="indefinite"/></circle>`;
+  }
+  if (stage === 8) {
+    defs += `<linearGradient id="${u}r" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ff5d6c"/><stop offset=".25" stop-color="#ffd166"/><stop offset=".5" stop-color="#39ff88"/><stop offset=".75" stop-color="#5bc0ff"/><stop offset="1" stop-color="#b388ff"/></linearGradient>`;
+    g += `<g><animateTransform attributeName="transform" type="rotate" from="0 60 ${cy}" to="360 60 ${cy}" dur="9s" repeatCount="indefinite"/><circle cx="60" cy="${cy}" r="51" fill="none" stroke="url(#${u}r)" stroke-width="2.5" stroke-dasharray="14 6"/></g>`;
+    for (let i = 0; i < 12; i++) { const a = i * 2.4, r = 40 + (i * 7) % 18; g += `<circle cx="${(60 + Math.cos(a) * r).toFixed(1)}" cy="${(cy - 6 + Math.sin(a) * r).toFixed(1)}" r="${i % 3 ? 1 : 1.6}" fill="#fff"><animate attributeName="opacity" values="1;.1;1" dur="${1.2 + (i % 4) * .4}s" repeatCount="indefinite"/></circle>`; }
+  }
+  if (stage === 4 || stage === 5 || stage === 7) {
+    const [c1, c2] = stage === 7 ? ['#19e3a0', '#d4ff7a'] : ['#ff7a2e', '#ffd166'];
+    g += `<g class="flame" style="transform-origin:60px 100px"><path d="M${60-rx-6} 100 Q${60-rx-14} 60 ${60-rx+6} 40 Q${60-rx+4} 62 ${60-rx+14} 70 Q 50 30 60 18 Q 70 30 ${60+rx-14} 70 Q${60+rx-4} 62 ${60+rx-6} 40 Q${60+rx+14} 60 ${60+rx+6} 100Z" fill="${c1}" opacity=".8"/><path d="M${60-rx+4} 100 Q${60-rx} 70 ${60-rx+14} 56 Q 56 44 60 34 Q 64 44 ${60+rx-14} 56 Q${60+rx} 70 ${60+rx-4} 100Z" fill="${c2}" opacity=".85"/></g>`;
+  }
+  // ---------- wings ----------
+  if (stage === 6) {
+    [-1, 1].forEach(sd => {
+      [[cy - 8, 58, cy - 50, 1.6], [cy + 4, 56, cy - 14, 1.2]].forEach(([y0, xr, y1, tu]) => {
+        const x0 = 60 + sd * rx * .75, x1 = 60 + sd * xr;
+        g += `<path d="${helixRungs(x0, y0, x1, y1, 7, tu)}" stroke="#fff" stroke-width="1.4" opacity=".7"/>`;
+        g += `<path d="${helixPath(x0, y0, x1, y1, 7, tu, 0)}" fill="none" stroke="${st.col}" stroke-width="3" stroke-linecap="round"/>`;
+        g += `<path d="${helixPath(x0, y0, x1, y1, 7, tu, Math.PI)}" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>`;
+      });
+    });
+  }
+  if (stage === 7) {
+    [-1, 1].forEach(sd => { const X = x => 60 + sd * x;
+      g += `<path d="M${X(rx*.6)} ${cy-10} L${X(58)} ${cy-46} L${X(54)} ${cy-18} L${X(46)} ${cy-30} L${X(42)} ${cy-6} L${X(34)} ${cy-18} L${X(rx*.7)} ${cy+2}Z" fill="${st.dk}" stroke="#063d2b" stroke-width="2" stroke-linejoin="round"/>`;
+      g += `<path d="M${X(rx*.6)} ${cy-10} L${X(54)} ${cy-18} M${X(rx*.6)} ${cy-8} L${X(42)} ${cy-6} M${X(58)} ${cy-46} L${X(rx*.6)} ${cy-10}" stroke="#d4ff7a" stroke-width="1.5" opacity=".7"/>`;
+    });
+    g += `<path d="M${60+rx*.5} ${cy+ry*.7} q22 10 26 -6 q4 -14 -8 -12" fill="none" stroke="${st.dk}" stroke-width="7" stroke-linecap="round"/><path d="M${60+rx*.5} ${cy+ry*.7} q22 10 26 -6 q4 -14 -8 -12" fill="none" stroke="#d4ff7a" stroke-width="2" stroke-dasharray="3 4"/><path d="M${60+rx*.5+30} ${cy+ry*.7-22} l6 -6 l-1 8z" fill="#ffd166"/>`;
+  }
+  // ---------- halos / crowns behind head ----------
+  if (stage === 5) g += `<ellipse cx="60" cy="${cy-ry-14}" rx="20" ry="5" fill="none" stroke="#ffd166" stroke-width="3"/>`;
+  if (stage === 6) g += `<ellipse cx="60" cy="${cy-ry-14}" rx="22" ry="5.5" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="60" cy="${cy-ry-14}" rx="27" ry="7" fill="none" stroke="${st.col}" stroke-width="1.5" opacity=".7"><animate attributeName="rx" values="25;30;25" dur="1.6s" repeatCount="indefinite"/></ellipse>`;
+  if (stage === 8) for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * .26, r0 = ry + 6, r1 = ry + (i % 2 ? 16 : 24);
+    g += `<line x1="${(60 + Math.cos(a) * r0).toFixed(1)}" y1="${(cy + Math.sin(a) * r0).toFixed(1)}" x2="${(60 + Math.cos(a) * r1).toFixed(1)}" y2="${(cy + Math.sin(a) * r1).toFixed(1)}" stroke="#ffd166" stroke-width="3" stroke-linecap="round"><animate attributeName="opacity" values="1;.4;1" dur="${1 + i % 3 * .3}s" repeatCount="indefinite"/></line>`; }
+  // ---------- flagella (early forms) ----------
+  if (stage >= 1 && stage <= 5) {
     g += `<path d="M${60-rx+2} ${cy+4} q-10 -6 -14 4 t-12 2" fill="none" stroke="${st.dk}" stroke-width="3" stroke-linecap="round"/>`;
     g += `<path d="M${60+rx-2} ${cy+4} q10 -6 14 4 t12 2" fill="none" stroke="${st.dk}" stroke-width="3" stroke-linecap="round"/>`;
   }
-  if (stage >= 4) g += `<path d="M${60-12} ${cy-ry+4} l-8 -16 l14 10Z M${60+12} ${cy-ry+4} l8 -16 l-14 10Z" fill="#fff4d6" stroke="${st.dk}" stroke-width="1.5"/>`;
-  g += `<ellipse cx="60" cy="${cy}" rx="${rx}" ry="${ry}" fill="${st.col}" stroke="${st.dk}" stroke-width="3"/>`;
+  // ---------- horns ----------
+  if (stage === 4 || stage === 5) g += `<path d="M${60-12} ${cy-ry+4} l-8 -16 l14 10Z M${60+12} ${cy-ry+4} l8 -16 l-14 10Z" fill="#fff4d6" stroke="${st.dk}" stroke-width="1.5"/>`;
+  if (stage === 7) g += `<path d="M${60-14} ${cy-ry+6} q-14 -10 -10 -28 q4 14 16 20Z M${60+14} ${cy-ry+6} q14 -10 10 -28 q-4 14 -16 20Z" fill="#ffd166" stroke="#8a6a10" stroke-width="1.5"/>`;
+  // ---------- body ----------
+  let fill = st.col;
+  if (stage === 6) { defs += `<radialGradient id="${u}b" cx=".4" cy=".35"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="${st.col}"/><stop offset="1" stop-color="${st.dk}"/></radialGradient>`; fill = `url(#${u}b)`; }
+  if (stage === 7) { defs += `<radialGradient id="${u}b" cx=".4" cy=".35"><stop offset="0" stop-color="#7dffc9"/><stop offset=".7" stop-color="${st.col}"/><stop offset="1" stop-color="${st.dk}"/></radialGradient>`; fill = `url(#${u}b)`; }
+  if (stage === 8) { defs += `<radialGradient id="${u}b" cx=".35" cy=".3"><stop offset="0" stop-color="#ffd1f5"/><stop offset=".35" stop-color="#ff7ae0"/><stop offset=".7" stop-color="#7a3dff"/><stop offset="1" stop-color="#1a0f5a"/></radialGradient><clipPath id="${u}c"><ellipse cx="60" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath>`; fill = `url(#${u}b)`; }
+  g += `<ellipse cx="60" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${st.dk}" stroke-width="3"/>`;
+  if (stage === 8) { g += `<g clip-path="url(#${u}c)">`; for (let i = 0; i < 14; i++) g += `<circle cx="${(60 - rx + ((i * 37) % (rx * 2))).toFixed(1)}" cy="${(cy - ry + ((i * 23) % (ry * 2))).toFixed(1)}" r="${i % 4 ? .9 : 1.7}" fill="#fff" opacity=".9"><animate attributeName="opacity" values=".9;.2;.9" dur="${1 + (i % 5) * .3}s" repeatCount="indefinite"/></circle>`; g += `<ellipse cx="${60 + rx * .3}" cy="${cy + ry * .35}" rx="${rx * .5}" ry="${ry * .14}" fill="#fff" opacity=".18" transform="rotate(-18 60 ${cy})"/></g>`; }
   g += `<ellipse cx="${60-rx*0.35}" cy="${cy-ry*0.45}" rx="${rx*0.25}" ry="${ry*0.15}" fill="#fff" opacity=".35"/>`;
-  if (stage >= 2) {
+  if (stage === 7) { g += `<ellipse cx="60" cy="${cy+ry*.45}" rx="${rx*.5}" ry="${ry*.38}" fill="#d4ff7a" opacity=".55"/>`; for (let i = 0; i < 3; i++) g += `<path d="M${60-rx*.4} ${cy+ry*(.25+i*.18)} q${rx*.4} 5 ${rx*.8} 0" fill="none" stroke="${st.dk}" stroke-width="1.2" opacity=".6"/>`; }
+  if (stage >= 2 && stage <= 6) {
     const w = rx * 0.7;
     g += `<path d="M${60-w} ${cy+ry*0.45} q${w/4} -8 ${w/2} 0 t${w/2} 0 t${w/2} 0 t${w/2} 0" fill="none" stroke="#fff" stroke-width="2" opacity=".45"/>`;
     g += `<path d="M${60-w} ${cy+ry*0.45} q${w/4} 8 ${w/2} 0 t${w/2} 0 t${w/2} 0 t${w/2} 0" fill="none" stroke="#fff" stroke-width="2" opacity=".45"/>`;
   }
-  if (stage >= 3) g += `<path d="M${60-rx*0.8} ${cy-ry*0.35} Q60 ${cy-ry-10} ${60+rx*0.8} ${cy-ry*0.35} L${60+rx*0.8} ${cy-ry*0.15} Q60 ${cy-ry*0.7} ${60-rx*0.8} ${cy-ry*0.15}Z" fill="#cfd8ff" stroke="#6d7bb8" stroke-width="2"/><path d="M60 ${cy-ry-6} q-2 -12 8 -16 q-4 8 2 14" fill="${stage>=5?'#ffd166':'#ff5d6c'}"/>`;
-  const ey = cy - 2, ex = 9 + stage * 0.6;
+  if (stage >= 3 && stage <= 5) g += `<path d="M${60-rx*0.8} ${cy-ry*0.35} Q60 ${cy-ry-10} ${60+rx*0.8} ${cy-ry*0.35} L${60+rx*0.8} ${cy-ry*0.15} Q60 ${cy-ry*0.7} ${60-rx*0.8} ${cy-ry*0.15}Z" fill="#cfd8ff" stroke="#6d7bb8" stroke-width="2"/><path d="M60 ${cy-ry-6} q-2 -12 8 -16 q-4 8 2 14" fill="${stage>=5?'#ffd166':'#ff5d6c'}"/>`;
+  if (stage === 6) g += `<path d="M${60-8} ${cy-ry+2} l4 -9 l4 6 l4 -6 l4 9z" fill="#ffd166" stroke="#c99a2e" stroke-width="1"/>`;
+  // ---------- face ----------
+  const ey = cy - 2, ex = 9 + k * 0.6;
   g += `<circle cx="${60-ex}" cy="${ey}" r="6.5" fill="#fff"/><circle cx="${60+ex}" cy="${ey}" r="6.5" fill="#fff"/>`;
-  g += `<circle cx="${60-ex+1.5}" cy="${ey+1}" r="3.4" fill="#111"/><circle cx="${60+ex+1.5}" cy="${ey+1}" r="3.4" fill="#111"/>`;
+  if (stage === 7) g += `<circle cx="${60-ex+1}" cy="${ey+.5}" r="4.4" fill="#ffd166"/><circle cx="${60+ex+1}" cy="${ey+.5}" r="4.4" fill="#ffd166"/><ellipse cx="${60-ex+1}" cy="${ey+.5}" rx="1.3" ry="4" fill="#111"/><ellipse cx="${60+ex+1}" cy="${ey+.5}" rx="1.3" ry="4" fill="#111"/>`;
+  else if (stage === 8) g += `<circle cx="${60-ex+1}" cy="${ey+1}" r="4.2" fill="#2a0f5a"/><circle cx="${60+ex+1}" cy="${ey+1}" r="4.2" fill="#2a0f5a"/><circle cx="${60-ex+2.4}" cy="${ey-.6}" r="1.6" fill="#fff"/><circle cx="${60+ex+2.4}" cy="${ey-.6}" r="1.6" fill="#fff"/><circle cx="${60-ex-.4}" cy="${ey+2.6}" r=".8" fill="#ff9bf0"/><circle cx="${60+ex-.4}" cy="${ey+2.6}" r=".8" fill="#ff9bf0"/>`;
+  else g += `<circle cx="${60-ex+1.5}" cy="${ey+1}" r="3.4" fill="#111"/><circle cx="${60+ex+1.5}" cy="${ey+1}" r="3.4" fill="#111"/><circle cx="${60-ex+2.6}" cy="${ey-.3}" r="1" fill="#fff"/><circle cx="${60+ex+2.6}" cy="${ey-.3}" r="1" fill="#fff"/>`;
   if (mood === 'sad') {
     g += `<path d="M${60-ex-6} ${ey-10} l10 4 M${60+ex+6} ${ey-10} l-10 4" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>`;
     g += `<path d="M52 ${cy+12} q8 -7 16 0" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>`;
   } else {
     g += `<path d="M51 ${cy+8} q9 9 18 0" fill="${mood==='happy'?'#7a1f2b':'none'}" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>`;
+    if (stage === 7) g += `<path d="M53 ${cy+9} l2 4 l2 -3.5 M63 ${cy+9.5} l2 3.5 l2 -4" fill="#fff" stroke="#fff" stroke-width=".5"/>`;
     g += `<circle cx="${60-ex-6}" cy="${ey+9}" r="3" fill="#ff7aa2" opacity=".5"/><circle cx="${60+ex+6}" cy="${ey+9}" r="3" fill="#ff7aa2" opacity=".5"/>`;
   }
-  return `<svg class="sprite ${mood}" width="${size}" height="${size}" viewBox="0 0 120 120">${g}</svg>`;
+  // ---------- orbiting Central Dogma (DNA → RNA → Protein) ----------
+  if (stage === 8) {
+    g += `<g><animateTransform attributeName="transform" type="rotate" from="0 60 ${cy}" to="-360 60 ${cy}" dur="5s" repeatCount="indefinite"/>`;
+    [['#5bc0ff', 'D'], ['#39ff88', 'R'], ['#ffd166', 'P']].forEach(([c, t], i) => { const a = i * 2.094; const x = 60 + Math.cos(a) * 47, y = cy - 3 + Math.sin(a) * 47;
+      g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="${c}" stroke="#fff" stroke-width="1.5"/><circle cx="${(x-1.8).toFixed(1)}" cy="${(y-1.8).toFixed(1)}" r="1.8" fill="#fff" opacity=".8"/>`; });
+    g += `</g>`;
+  }
+  return `<svg class="sprite ${mood}" width="${size}" height="${size}" viewBox="0 0 120 120" style="overflow:visible"><defs>${defs}</defs>${g}</svg>`;
 }
 
 const silhouette = (stage, size) => spriteSVG(stage, size).replace('class="sprite', 'style="filter:brightness(0) opacity(.75)" class="sprite');
@@ -760,12 +896,25 @@ function tone(f, t0, dur, type = 'sine', vol = .07) {
     o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
     o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + .02); } catch(e){}
 }
+function sweep(f0, f1, t0, dur, type = 'sine', vol = .06) {
+  if (!S.sound) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + t0;
+    o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + .02); } catch(e){}
+}
 const SFX = {
-  ok: c => { const b = 660 * Math.pow(1.06, Math.min(c, 10)); tone(b, 0, .12, 'triangle'); tone(b * 1.5, .07, .2, 'triangle'); },
+  ok: c => { const b = 660 * Math.pow(1.045, Math.min(c, 25)); tone(b, 0, .12, 'triangle'); tone(b * 1.5, .07, .2, 'triangle'); },
   no: () => { tone(180, 0, .22, 'sawtooth', .04); tone(120, .1, .3, 'sine', .06); },
   tick: i => tone(900 + i * 60, 0, .05, 'square', .02),
   lvl: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .09, .3, 'triangle', .07)),
-  evo: () => { for (let i = 0; i < 14; i++) tone(300 + i * 70, i * .16, .14, 'square', .025); [784, 988, 1175, 1568].forEach((f, i) => tone(f, 2.6 + i * .12, .5, 'triangle', .08)); }
+  tier: () => [880, 1175, 1568, 2093].forEach((f, i) => tone(f, i * .06, .25, 'square', .035)),
+  charge: () => { sweep(110, 880, 0, 1.7, 'sawtooth', .035); sweep(220, 1760, .2, 1.5, 'triangle', .03); },
+  flip: i => tone(500 + i * 55, 0, .06, 'square', .03),
+  boom: () => { sweep(180, 30, 0, .9, 'sawtooth', .12); sweep(90, 25, 0, 1.2, 'sine', .14); },
+  fanfare: () => { [[523,659,784],[587,740,880],[659,830,988],[784,988,1175,1568]].forEach((ch, i) => ch.forEach(f => tone(f, i * .18, i === 3 ? .9 : .2, 'triangle', .05))); },
+  pop: () => tone(1200 + Math.random() * 800, 0, .08, 'triangle', .03)
 };
 
 // ===================== FX =====================
@@ -777,8 +926,8 @@ function confetti(n = 70) {
     c.style.animationDuration = (1.4 + Math.random() * 1.8) + 's'; c.style.animationDelay = Math.random() * .4 + 's';
     document.body.appendChild(c); setTimeout(() => c.remove(), 4000); }
 }
-function bigFloat(text, el, cls = '') {
-  const d = document.createElement('div'); d.className = 'xpfloat ' + cls; d.textContent = text;
+function bigFloat(text, el, cls = '', sub = '') {
+  const d = document.createElement('div'); d.className = 'xpfloat ' + cls; d.innerHTML = text + (sub ? `<small>${sub}</small>` : '');
   const r = el.getBoundingClientRect(); d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = (r.top + r.height / 2) + 'px';
   document.body.appendChild(d); setTimeout(() => d.remove(), 1100);
 }
@@ -800,9 +949,9 @@ function flyOrbs(fromEl, n) {
 
 // ===================== XP & LEVEL UP =====================
 let busy = Promise.resolve();
-function addXP(n, fromEl) {
+function addXP(n, fromEl, sub = '') {
   const before = lvl(); S.xp += n; const after = lvl(); save();
-  if (fromEl) { bigFloat('+' + n + ' XP', fromEl); flyOrbs(fromEl, Math.min(5 + Math.floor(n / 4), 14)); }
+  if (fromEl) { bigFloat('+' + n + ' XP', fromEl, '', sub); flyOrbs(fromEl, Math.min(5 + Math.floor(n / 4), 14)); }
   busy = busy.then(async () => {
     await sleep(fromEl ? 700 : 0);
     const panel = $('#panel'); if (panel) { panel.classList.remove('pulse'); void panel.offsetWidth; panel.classList.add('pulse'); }
@@ -828,20 +977,63 @@ function levelUp(oldL, newL) {
     o.querySelector('button').onclick = () => { o.classList.add('out'); setTimeout(() => { o.remove(); res(); }, 250); };
   });
 }
+function firework(x, y, col) {
+  SFX.pop();
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div'); p.className = 'fw'; p.style.left = x + 'px'; p.style.top = y + 'px';
+    p.style.background = i % 3 ? col : '#fff'; document.body.appendChild(p);
+    const a = Math.PI * 2 * i / 28 + Math.random() * .2, d = 70 + Math.random() * 90;
+    p.animate([{transform: 'translate(-50%,-50%) scale(1)', opacity: 1}, {transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d + 30}px)) scale(.3)`, opacity: 0}],
+      {duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.1,.8,.3,1)'}).onfinish = () => p.remove();
+  }
+}
 function evolve(s0, s1, L) {
   return new Promise(async res => {
-    SFX.evo();
-    const o = overlay(`<div class="mut" style="font-size:18px;position:relative" id="evt">Huh? <b style="color:${STAGES[s0].col}">${STAGES[s0].name}</b> is evolving!</div>
-      <div id="evs" style="position:relative;height:200px;display:grid;place-items:center">${spriteSVG(s0, 170)}</div>`);
-    const box = o.querySelector('#evs'); let d = 420, flip = false;
-    while (d > 50) { flip = !flip; box.innerHTML = `<div class="evflash">${flip ? silhouette(s1, 190).replace('brightness(0) opacity(.75)', 'brightness(0) invert(1)') : spriteSVG(s0, 170).replace('class="sprite', 'style="filter:brightness(0) invert(1)" class="sprite')}</div>`; await sleep(d); d *= .8; }
-    const w = document.createElement('div'); w.className = 'whiteflash'; document.body.appendChild(w); setTimeout(() => w.remove(), 1200);
-    await sleep(250); confetti(140);
-    o.innerHTML = `<div class="rays gold"></div><div class="glowring"></div><div class="lvsprite">${spriteSVG(s1, 200, 'happy')}</div>
-      <div class="lvtitle evo">${'EVOLVED!'.split('').map((c, i) => `<span style="animation-delay:${.2 + i * .05}s">${c}</span>`).join('')}</div>
-      <div class="lvnum">became <b style="color:${STAGES[s1].col}">${STAGES[s1].name}</b> · Lv ${L}</div>
+    const A = STAGES[s0], B = STAGES[s1], final = s1 === STAGES.length - 1;
+    const o = overlay(`<div class="evtext" id="evt">Wait… <b style="color:${A.col}">${A.name}</b> is reacting…</div>
+      <div class="evbox" id="evs"><div class="evspr">${spriteSVG(s0, 170)}</div></div>`);
+    o.classList.add('evo-scene');
+    const box = o.querySelector('#evs'), spr = o.querySelector('.evspr');
+    // phase 1: charge up, sparks rush in
+    await sleep(500); SFX.charge(); spr.classList.add('charge');
+    const center = () => { const r = box.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+    const sparkT = setInterval(() => {
+      const [cx, cy] = center(), a = Math.random() * Math.PI * 2, R = 200 + Math.random() * 160;
+      const sp = document.createElement('div'); sp.className = 'spark'; sp.style.background = Math.random() < .5 ? B.col : '#fff';
+      sp.style.left = (cx + Math.cos(a) * R) + 'px'; sp.style.top = (cy + Math.sin(a) * R) + 'px'; document.body.appendChild(sp);
+      sp.animate([{transform: 'translate(-50%,-50%) scale(1.4)', opacity: 0}, {opacity: 1, offset: .3}, {transform: `translate(calc(-50% + ${-Math.cos(a) * R}px), calc(-50% + ${-Math.sin(a) * R}px)) scale(.2)`, opacity: .9}],
+        {duration: 600, easing: 'cubic-bezier(.5,0,.9,.6)'}).onfinish = () => sp.remove();
+    }, 35);
+    await sleep(900); o.querySelector('#evt').innerHTML = `<b style="color:${A.col}">${A.name}</b> is evolving!!`;
+    await sleep(900);
+    // phase 2: silhouette flicker, accelerating, with energy rings + quake
+    o.classList.add('quake'); o.querySelector('#evt').innerHTML = '…!!';
+    let d = 380, flip = false, n = 0;
+    while (d > 40) {
+      flip = !flip; n++;
+      spr.innerHTML = flip ? spriteSVG(s1, 190).replace('class="sprite', 'style="filter:brightness(0) invert(1) drop-shadow(0 0 14px #fff)" class="sprite')
+                           : spriteSVG(s0, 170).replace('class="sprite', 'style="filter:brightness(0) invert(1) drop-shadow(0 0 10px #fff)" class="sprite');
+      const ring = document.createElement('div'); ring.className = 'ering'; ring.style.borderColor = flip ? B.col : '#fff'; box.appendChild(ring); setTimeout(() => ring.remove(), 900);
+      SFX.flip(n); await sleep(d); d *= .84;
+    }
+    clearInterval(sparkT);
+    // phase 3: white-out + shockwave
+    SFX.boom(); o.classList.remove('quake');
+    const w = document.createElement('div'); w.className = 'whiteflash long'; document.body.appendChild(w); setTimeout(() => w.remove(), 1600);
+    const sh = document.createElement('div'); sh.className = 'shock'; sh.style.borderColor = B.col; document.body.appendChild(sh); setTimeout(() => sh.remove(), 1200);
+    await sleep(420);
+    // phase 4: reveal
+    SFX.fanfare(); confetti(final ? 220 : 160);
+    const title = final ? 'FINAL FORM!' : 'EVOLVED!';
+    o.classList.remove('evo-scene'); o.classList.add('evo-reveal'); o.style.setProperty('--rc', B.col);
+    o.innerHTML = `<div class="rays ${final ? 'rainbow' : 'tinted'}"></div><div class="rays tinted rev"></div><div class="glowring big"></div>
+      <div class="lvsprite big">${spriteSVG(s1, 220, 'happy')}</div>
+      <div class="lvtitle evo">${title.split('').map((c, i) => `<span style="animation-delay:${.15 + i * .05}s">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</div>
+      <div class="evname" style="color:${B.col};text-shadow:0 0 18px ${B.col}">${B.name.split('').map((c, i) => `<span style="animation-delay:${.7 + i * .06}s">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</div>
+      <div class="evfrom">${spriteSVG(s0, 44)}<span>→</span>${spriteSVG(s1, 54, 'happy')}<span class="mut" style="font-size:14px">Lv ${L}</span></div>
       <div class="mut" style="position:relative">${nextEvoText(L)}</div>
-      <button class="btn" style="max-width:260px;position:relative">Let's gooo 🔥</button>`;
+      <button class="btn late" style="max-width:260px;position:relative">${final ? 'Ascend 🌌' : "Let's gooo 🔥"}</button>`;
+    for (let i = 0; i < (final ? 9 : 6); i++) setTimeout(() => firework(40 + Math.random() * (innerWidth - 80), 80 + Math.random() * innerHeight * .45, pick([B.col, '#ffd166', '#fff', A.col])), 300 + i * 280);
     o.querySelector('button').onclick = () => { o.classList.add('out'); setTimeout(() => { o.remove(); res(); }, 250); };
   });
 }
@@ -853,33 +1045,50 @@ function xpToEvolve() { const v = lvl(), s = stageOf(v.L), nx = STAGES[s + 1]; i
   let x = -v.r; for (let k = v.L; k < nx.min; k++) x += need(k); return x; }
 
 // ===================== PANEL (drill header) =====================
+const TIERS = [
+  {min: 2,  e: '🔥', name: 'HEATING UP'},
+  {min: 5,  e: '🔥', name: 'ON FIRE'},
+  {min: 10, e: '☄️', name: 'BLAZING'},
+  {min: 15, e: '💥', name: 'INFERNO'},
+  {min: 20, e: '⚡', name: 'UNSTOPPABLE'},
+  {min: 30, e: '🌌', name: 'GODLIKE'}
+];
+const tierOf = c => { let t = -1; TIERS.forEach((x, i) => { if (c >= x.min) t = i; }); return t; };
+const comboMult = (c = S.combo) => 1 + Math.min(c, 25) * 0.12;
+const multStr = (c = S.combo) => '×' + comboMult(c).toFixed(1).replace(/\.0$/, '');
+function comboHTML() { const t = tierOf(S.combo); return t < 0 ? '' : `<span class="ce">${TIERS[t].e}</span><b>${S.combo}</b><small>${multStr()}</small>`; }
 function drawPanel(animate) {
   const v = lvl(), st = stageOf(v.L), p = $('#top');
   p.style.display = 'block';
-  p.innerHTML = `<div id="panel"><div id="pspr">${spriteSVG(st, 58)}</div>
+  p.innerHTML = `<div id="panel" class="heat${tierOf(S.combo) + 1}"><div id="pspr">${spriteSVG(st, 58)}</div>
     <div style="flex:1;min-width:0"><div class="lv">Lv ${v.L} · <span style="color:${STAGES[st].col}">${STAGES[st].name}</span></div>
     <div class="xpbar" id="xpb"><i style="width:${animate ? $('#xpb i')?.style.width || '0%' : (v.r / v.n * 100) + '%'}"></i></div>
     <div class="xptxt">${v.r} / ${v.n} XP</div></div>
-    <div id="combo" class="${S.combo >= 3 ? 'hot' : ''}">${S.combo >= 2 ? '🔥<b>' + S.combo + '</b>' : ''}</div></div>`;
+    <div id="combo" class="t${tierOf(S.combo) + 1}">${comboHTML()}</div></div>`;
   if (animate) requestAnimationFrame(() => setBar(v.r / v.n));
 }
 function mood(m) { const p = $('#pspr'); if (p) p.innerHTML = spriteSVG(stageOf(lvl().L), 58, m); }
 function setCombo(ok) {
-  const was = S.combo;
+  const was = S.combo, t0 = tierOf(was);
   if (ok) { S.combo++; if (S.combo > S.bestCombo) S.bestCombo = S.combo; } else S.combo = 0;
   save();
-  const c = $('#combo'); if (!c) return;
-  c.className = S.combo >= 3 ? 'hot' : '';
-  c.innerHTML = S.combo >= 2 ? '🔥<b>' + S.combo + '</b>' : '';
-  if (ok && S.combo >= 2) { c.classList.remove('popc'); void c.offsetWidth; c.classList.add('popc'); }
-  if (ok && [3, 5, 10, 15, 20].includes(S.combo)) banner(`COMBO ×${S.combo}!`, S.combo >= 10 ? 'XP is going nuclear ☢️' : 'XP boost active');
-  if (!ok && was >= 3) toast(`Combo of ${was} broken 💔`);
+  const c = $('#combo'), t1 = tierOf(S.combo);
+  if (c) { c.className = 't' + (t1 + 1); c.innerHTML = comboHTML(); if (ok && S.combo >= 2) { c.classList.remove('popc'); void c.offsetWidth; c.classList.add('popc'); } }
+  const pn = $('#panel'); if (pn) pn.className = 'heat' + (t1 + 1);
+  if (ok && t1 > t0 && t1 >= 1) { SFX.tier(); }
+  if (!ok && was >= 3) { toast(`💔 ${was}-streak lost (was ${multStr(was)})`); }
+}
+// every 5 in a row drops a bonus that keeps growing: 5→25, 10→50, 15→75, 20→100 …
+function streakBonus() {
+  if (!S.combo || S.combo % 5) return 0;
+  const b = S.combo * 5, t = TIERS[tierOf(S.combo)];
+  banner(`${t.e} ${S.combo} STREAK!`, `${t.name} · +${b} bonus XP · next answer ${multStr(S.combo + 1)}`);
+  return b;
 }
 function banner(t, sub) {
   const b = document.createElement('div'); b.className = 'banner'; b.innerHTML = `<div>${t}</div><small>${sub}</small>`;
   document.body.appendChild(b); setTimeout(() => b.remove(), 1600);
 }
-const comboMult = () => 1 + Math.min(S.combo, 10) * 0.15;
 
 // ===================== QUESTION SOURCES =====================
 // ===================== CALC GENERATORS =====================
@@ -1057,8 +1266,10 @@ function home() {
   ${nx ? `<div class="card evo"><div class="silh">${silhouette(st + 1, 64)}</div><div><b>Next evolution: ???</b><div class="mut">${xpToEvolve()} XP away · Lv ${nx.min}</div></div></div>`
        : `<div class="card evo"><div style="font-size:40px">👑</div><div><b>Final form reached</b><div class="mut">Keep your combo alive to stay sharp.</div></div></div>`}
   <button class="btn go" id="train">▶ Train · 10 questions</button>
-  <div class="mut" style="text-align:center;margin-top:10px;font-size:13px">Right answers feed your buddy XP. Streaks multiply it.<br>The app picks the questions and repeats the ones you miss.</div>`;
+  <div class="mut" style="text-align:center;margin-top:10px;font-size:13px">Every right answer in a row raises your multiplier (up to ×4).<br>Every 5-streak drops a bonus that keeps growing: +25, +50, +75…</div>
+  <button class="btn sec examBtn" id="exam"><span>📝</span><div><b>${S.exam ? 'Resume Practice Exam' : 'Practice Exam · 45 MCQ'}</b><small>${S.exam ? `${S.exam.ans.filter(a => a !== null).length}/45 answered` : S.exams.length ? `Best: ${Math.max(...S.exams.map(e => e.score))}/45 · no feedback until you submit` : 'Like the real test: no feedback until you submit'}</small></div></button>`;
   $('#train').onclick = startRound;
+  $('#exam').onclick = () => S.exam ? examQ(S.exam.cur || 0) : examIntro();
 }
 
 // ===================== ROUND =====================
@@ -1094,7 +1305,8 @@ function answer(R, it, j) {
     t.c++; S.totalOK++; save();
     btns[j].classList.add('burst');
     const base = it.calc ? 15 : it.gel ? 12 : 10, xp = Math.round(base * comboMult()); R.xp += xp;
-    SFX.ok(S.combo); mood('happy'); addXP(xp, btns[j]);
+    SFX.ok(S.combo); mood('happy'); addXP(xp, btns[j], S.combo >= 2 ? multStr() + ' streak' : '');
+    const sb = streakBonus(); if (sb) { R.xp += sb; setTimeout(() => addXP(sb, $('#combo') || btns[j], 'streak bonus'), 650); }
   } else {
     btns[j].classList.add('wrong'); save(); SFX.no(); mood('sad');
     document.body.classList.remove('hurt'); void document.body.offsetWidth; document.body.classList.add('hurt');
@@ -1130,6 +1342,105 @@ async function endRound(R) {
   $('#hm').onclick = () => busy.then(home);
 }
 
+
+// ===================== PRACTICE EXAM =====================
+const EXAM_MIX = {sol:3, gel:10, pcr:12, pv92:5, gen:3, qpcr:4}; // + 5 calc + 3 gel-reading = 45
+function buildExam() {
+  const items = [];
+  for (const [tag, n] of Object.entries(EXAM_MIX)) {
+    shuffle(MCQ.map((_, i) => i).filter(i => MCQ[i][0] === tag)).slice(0, n).forEach(i => items.push(mcqItem(i)));
+  }
+  const kinds = shuffle(['mass','molar','dil','addw','serial','buf','aga','pcr','ct']).slice(0, 5);
+  kinds.forEach(k => items.push(calcAsMCQ(GENS[k](false))));
+  for (let i = 0; i < 3; i++) items.push(gelItem());
+  return shuffle(items).map(it => ({tag: it.tag, rq: it.rq, mid: it.mid, q: it.q, svg: it.svg || '', opts: it.opts.map(o => ({t: o.t, ok: o.ok ? 1 : 0})), expl: it.expl, calc: it.calc, gel: it.gel}));
+}
+function examIntro() {
+  window.scrollTo(0, 0); $('#top').style.display = 'none'; hideChrome();
+  main.innerHTML = `<div class="card" style="text-align:center;margin-top:10px">
+    <div style="font-size:54px">📝</div><h1>Practice Exam</h1>
+    <p class="mut">45 multiple-choice questions spread across the whole review sheet: dilutions, gels, PCR, PV92, Alu, and qPCR, including calculation and gel-reading questions.</p>
+    <div class="expl" style="text-align:left">• No feedback until you submit, just like the real thing<br>• Skip, flag, and jump back with the question grid<br>• Progress saves if you close the app<br>• At the end: score, topic breakdown, full review<br>• Your buddy gets <b>10 XP per correct answer</b> (+100 bonus for 90%+)</div>
+    <button class="btn go" id="start">Start exam</button><button class="btn sec" id="cancel">Not now</button></div>`;
+  $('#start').onclick = () => { S.exam = {items: buildExam(), ans: Array(45).fill(null), flag: Array(45).fill(0), cur: 0, t0: Date.now(), el: 0}; save(); examQ(0); };
+  $('#cancel').onclick = home;
+}
+let examTimer = null;
+const mmss = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function examElapsed() { const E = S.exam; return E.el + (Date.now() - E.t0); }
+function examQ(i) {
+  const E = S.exam; window.scrollTo(0, 0); $('#top').style.display = 'none'; hideChrome();
+  E.el = examElapsed(); E.t0 = Date.now(); E.cur = i; save();
+  const it = E.items[i], answered = E.ans.filter(a => a !== null).length;
+  main.innerHTML = `<div class="exhdr"><div><b>Question ${i + 1}</b> <span class="mut">of 45</span></div><div class="mut">⏱ <span id="clock">${mmss(examElapsed())}</span></div><button class="back" id="gridBtn">▦ ${answered}/45</button></div>
+  <div class="meter" style="margin-bottom:10px"><i style="width:${answered / 45 * 100}%;background:var(--acc2)"></i></div>
+  <div id="grid" class="exgrid" style="display:none">${E.items.map((_, k) => `<button data-k="${k}" class="${E.ans[k] !== null ? 'a' : ''} ${E.flag[k] ? 'f' : ''} ${k === i ? 'c' : ''}">${k + 1}</button>`).join('')}
+    <div class="mut" style="grid-column:1/-1;font-size:12px">Blue = answered · 🚩 = flagged · outlined = current</div></div>
+  <div class="card qcard">
+    ${it.svg ? `<div class="gelwrap">${it.svg}</div>` : ''}
+    <div class="q">${it.q}</div>
+    <div>${it.opts.map((o, j) => `<button class="opt ${E.ans[i] === j ? 'sel' : ''}" data-j="${j}"><span class="let">${'ABCD'[j]}</span><span>${o.t}</span></button>`).join('')}</div>
+    <button class="flagbtn ${E.flag[i] ? 'on' : ''}" id="flag">🚩 ${E.flag[i] ? 'Flagged' : 'Flag for review'}</button>
+  </div>
+  <div class="row"><button class="btn sec" id="prev" ${i === 0 ? 'disabled style="opacity:.4"' : ''}>← Prev</button>${i < 44 ? '<button class="btn" id="next">Next →</button>' : '<button class="btn" id="sub">Submit exam</button>'}</div>
+  ${i < 44 ? '<button class="quit" id="sub2">Submit exam</button>' : ''}<button class="quit" id="leave">Save & exit</button>`;
+  clearInterval(examTimer); examTimer = setInterval(() => { const c = $('#clock'); if (c) c.textContent = mmss(examElapsed()); else clearInterval(examTimer); }, 1000);
+  $$('.opt').forEach(b => b.onclick = () => { E.ans[i] = +b.dataset.j; save(); $$('.opt').forEach(x => x.classList.toggle('sel', x === b)); tone(700, 0, .05, 'triangle', .03);
+    $('#gridBtn').textContent = '▦ ' + E.ans.filter(a => a !== null).length + '/45'; });
+  $('#flag').onclick = () => { E.flag[i] = E.flag[i] ? 0 : 1; save(); examQ(i); };
+  $('#gridBtn').onclick = () => { const g = $('#grid'); g.style.display = g.style.display === 'none' ? 'grid' : 'none'; };
+  $$('#grid [data-k]').forEach(b => b.onclick = () => examQ(+b.dataset.k));
+  if (i > 0) $('#prev').onclick = () => examQ(i - 1);
+  if ($('#next')) $('#next').onclick = () => examQ(i + 1);
+  [$('#sub'), $('#sub2')].forEach(b => b && (b.onclick = examSubmit));
+  $('#leave').onclick = () => { E.el = examElapsed(); E.t0 = Date.now(); save(); clearInterval(examTimer); home(); };
+}
+function examSubmit() {
+  const E = S.exam, blank = E.ans.filter(a => a === null).length, fl = E.flag.filter(Boolean).length;
+  if (!confirm(blank ? `${blank} question${blank > 1 ? 's are' : ' is'} unanswered (counted wrong). Submit anyway?` : fl ? `You still have ${fl} flagged. Submit anyway?` : 'Submit your exam?')) return;
+  clearInterval(examTimer);
+  const time = examElapsed();
+  let score = 0; const byTag = {};
+  E.items.forEach((it, k) => {
+    const ok = E.ans[k] !== null && !!it.opts[E.ans[k]].ok; if (ok) score++;
+    const b = byTag[it.tag] || (byTag[it.tag] = {c: 0, t: 0}); b.t++; if (ok) b.c++;
+    S.totalQ++; const t = S.tag[it.tag] || (S.tag[it.tag] = {c: 0, t: 0}); t.t++; if (ok) { t.c++; S.totalOK++; }
+    if (it.mid !== undefined) { const m = S.mq[it.mid] || (S.mq[it.mid] = {c: 0, w: 0, s: 0}); if (ok) { m.c++; m.s++; } else { m.w++; m.s = 0; } }
+  });
+  const result = {score, time, date: new Date().toLocaleDateString(), items: E.items, ans: E.ans, byTag};
+  S.exams.push({score, time, date: result.date}); S.exam = null; S.lastExam = result; save();
+  examResults(result, true);
+}
+let reviewFilter = 'wrong';
+function examResults(R, fresh) {
+  window.scrollTo(0, 0); hideChrome();
+  const pct = Math.round(R.score / 45 * 100);
+  const grade = pct >= 90 ? 'A' : pct >= 80 ? 'B' : pct >= 70 ? 'C' : pct >= 60 ? 'D' : 'F';
+  const xp = R.score * 10 + (pct >= 90 ? 100 : 0);
+  const rows = R.items.map((it, k) => ({it, k, ok: R.ans[k] !== null && !!it.opts[R.ans[k]].ok})).filter(r => reviewFilter === 'all' || !r.ok);
+  drawPanel(false);
+  main.innerHTML = `<div class="card" style="text-align:center">
+    <div class="mut" style="letter-spacing:.1em;font-size:12px">PRACTICE EXAM RESULTS</div>
+    <div class="scorering" style="--p:${pct}"><div><b>${pct}%</b><span>${R.score}/45</span></div></div>
+    <h1 style="margin:4px 0">${grade === 'A' ? 'Exam-ready! 🏆' : grade === 'B' ? 'Almost there 💪' : 'Keep training 🧬'}</h1>
+    <div class="mut">Time: ${mmss(R.time)} · ${R.date}</div>
+    ${fresh ? `<div style="margin-top:10px;font-size:22px;font-weight:900;color:var(--acc)" id="exXP">+${xp} XP</div>` : ''}
+  </div>
+  <div class="card"><h3>By topic</h3>${Object.keys(SECTIONS).filter(k => R.byTag[k]).map(k => { const b = R.byTag[k], p = Math.round(b.c / b.t * 100);
+    return `<div style="padding:7px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${SECTIONS[k]}</b><span>${b.c}/${b.t}</span></div><div class="meter"><i style="width:${p}%;background:${p >= 85 ? 'var(--acc)' : p >= 65 ? 'var(--gold)' : 'var(--bad)'}"></i></div></div>`; }).join('')}
+    <div class="mut" style="font-size:12px;margin-top:6px">Missed questions now show up more often in Train.</div></div>
+  <div class="chips"><button class="chip ${reviewFilter === 'wrong' ? 'on' : ''}" data-f="wrong">Missed (${45 - R.score})</button><button class="chip ${reviewFilter === 'all' ? 'on' : ''}" data-f="all">All 45</button></div>
+  ${rows.length ? rows.map(({it, k, ok}) => `<div class="card"><div class="mut" style="font-size:12px">Q${k + 1} · ${SECTIONS[it.tag] || ''} ${ok ? '<span style="color:var(--acc)">✓ correct</span>' : '<span style="color:var(--bad)">✗ ' + (R.ans[k] === null ? 'blank' : 'missed') + '</span>'}</div>
+    ${it.svg ? `<div class="gelwrap">${it.svg}</div>` : ''}<div class="q" style="font-size:16px">${it.q}</div>
+    ${it.opts.map((o, j) => `<div class="ropt ${o.ok ? 'right' : ''} ${R.ans[k] === j && !o.ok ? 'wrong' : ''}">${'ABCD'[j]}. ${o.t}${R.ans[k] === j ? ' <i>(your answer)</i>' : ''}</div>`).join('')}
+    <div class="expl">${it.expl}</div></div>`).join('') : '<div class="card" style="text-align:center">No misses. Perfect exam! 🏆</div>'}
+  <button class="btn go" id="hm">Back to buddy</button><button class="btn sec" id="again">Take a new exam</button>`;
+  $$('.chip').forEach(c => c.onclick = () => { reviewFilter = c.dataset.f; examResults(R, false); });
+  $('#hm').onclick = () => busy.then(home);
+  $('#again').onclick = () => busy.then(examIntro);
+  if (fresh) { if (pct >= 90) { confetti(140); SFX.lvl(); } setTimeout(() => addXP(xp, $('#exXP')), 400); }
+}
+
 // ===================== STATS =====================
 function stats() {
   window.scrollTo(0, 0); $('#top').style.display = 'none'; tabs('stats');
@@ -1147,6 +1458,7 @@ function stats() {
     <div class="card c"><b>${S.rounds}</b><span>rounds</span></div>
     <div class="card c"><b>${S.streak}🔥</b><span>day streak</span></div>
   </div>
+  ${S.exams.length ? `<div class="card"><h3>Practice exams</h3>${S.exams.slice(-6).reverse().map(e => `<div class="stat"><span>${e.date} · ${mmss(e.time)}</span><b>${e.score}/45 · ${Math.round(e.score / 45 * 100)}%</b></div>`).join('')}${S.lastExam ? '<button class="btn sec small" id="lastEx" style="margin-top:8px">Review last exam</button>' : ''}</div>` : ''}
   <div class="card"><h3>By topic</h3>${secs.map(s => `<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${SECTIONS[s.k]}</b><span class="mut">${s.acc === null ? 'not seen yet' : s.acc + '%'}</span></div>
     <div class="meter"><i style="width:${s.acc || 0}%;background:${s.acc === null ? 'transparent' : s.acc >= 85 ? 'var(--acc)' : s.acc >= 65 ? 'var(--gold)' : 'var(--bad)'}"></i></div>
     <div class="mut" style="font-size:12px;margin-top:3px">${s.mas}/${s.tot} bank questions mastered (right twice in a row)</div></div>`).join('')}</div>
@@ -1156,6 +1468,7 @@ function stats() {
   <div class="stat"><span>Total XP</span><b>${S.xp}</b></div></div>
   <button class="btn sec" id="reset" style="color:var(--bad)">Reset all progress</button>
   <div class="mut" style="text-align:center;margin:10px 0 20px;font-size:12px">Study Master v${APP_VERSION}</div>`;
+  if ($('#lastEx')) $('#lastEx').onclick = () => examResults(S.lastExam, false);
   $('#snd').onclick = () => { S.sound = !S.sound; save(); stats(); };
   $('#reset').onclick = () => { if (confirm('Erase all XP and progress? Your buddy goes back to a Nucleotide.')) { S = Object.assign({}, DEF, {streak: 1, lastDay: new Date().toDateString()}); save(); home(); } };
 }

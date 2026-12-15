@@ -91,7 +91,7 @@ pre{white-space:pre;overflow-x:auto;background:#0e1430;padding:8px;border-radius
 .row{display:flex;gap:8px}.row>*{flex:1}
 .sol{font-size:14px;line-height:1.6}
 .pill{display:inline-block;padding:2px 8px;border-radius:8px;background:#22305e;font-size:12px;margin-left:4px}
-.gelwrap{display:flex;justify-content:center;margin:8px 0}
+.gelwrap{display:flex;justify-content:safe center;margin:8px 0;overflow-x:auto;max-width:100%}
 
 /* ---- v2 ---- */
 #top{display:none;padding:0;border:0;background:rgba(11,16,32,.94)}
@@ -244,12 +244,12 @@ details.more .ans{margin-top:10px}
 <div id="main"></div>
 <nav id="tabs"></nav>
 <script>
-const APP_VERSION = '3.1.0';
+const APP_VERSION = '3.2.0';
 // ===================== TOPICS =====================
 // Each study topic lives in its own file in topics/ and calls registerTopic({...}).
 // To add a topic: copy topics/english.js as a template, give it a new id and save key,
 // then add its file name to TOPIC_FILES. The topic picker finds it automatically.
-const TOPIC_FILES = ['biotech', 'english'];
+const TOPIC_FILES = ['biotech', 'english', 'digital'];
 const TOPICS = {};
 function registerTopic(t) { TOPICS[t.id] = t; }
 // ?v= makes phones fetch fresh topic files whenever APP_VERSION changes
@@ -305,6 +305,7 @@ function helixRungs(x1, y1, x2, y2, amp, turns) {
 
 function spriteSVG(stage, size = 120, mood = '', TT = T) {
   const STAGES = TT.buddy.stages, theme = TT.buddy.theme, orbit = TT.buddy.orbit || ['#5bc0ff', '#39ff88', '#ffd166'];
+  if (TT.buddy.draw) return TT.buddy.draw(stage, size, mood, STAGES); // topic files can bring their own buddy art
   if (theme === 'canon') return canonSVG(stage, size, mood, STAGES);
   const st = STAGES[stage], u = 's' + Math.random().toString(36).slice(2, 8);
   const k = Math.min(stage, 5), rx = 22 + k * 3.2, ry = 20 + k * 2.6, cy = 72;
@@ -848,6 +849,7 @@ function nextItem() {
   const r = Math.random();
   if (T.extras?.gel && r < .12) return gelItem();
   if (T.extras?.calc && r < .27) return calcAsMCQ(genCalc('all', false));
+  if (T.gen && r < (T.genRate || .4)) return T.gen(); // topic's own randomized problems
   const pool = MCQ.map((_, i) => i); const ws = pool.map(bankWeight);
   let tot = ws.reduce((a, b) => a + b, 0); if (!tot) { S.recent = []; return nextItem(); }
   let x = Math.random() * tot, k = 0; for (; k < pool.length; k++) { x -= ws[k]; if (x <= 0) break; }
@@ -969,7 +971,7 @@ async function endRound(R) {
     <div class="row" style="margin-top:6px"><div><b style="font-size:22px;color:var(--acc)">+${R.xp}</b><div class="mut">XP earned</div></div>
     ${bonus ? `<div><b style="font-size:22px;color:var(--gold)" id="bonus">+${bonus}</b><div class="mut">${perfect ? 'perfect bonus' : 'round bonus'}</div></div>` : ''}</div>
   </div>
-  ${R.miss.length ? `<div class="card"><h3>Missed. These come back soon.</h3>${R.miss.map(m => `<div class="expl bad">${m.svg ? '<span class="mut">[gel question]</span> ' : ''}<div style="font-weight:600">${m.q}</div><div style="color:var(--acc);margin-top:4px">✓ ${m.a}</div></div>`).join('')}</div>` : ''}
+  ${R.miss.length ? `<div class="card"><h3>Missed. These come back soon.</h3>${R.miss.map(m => `<div class="expl bad">${m.svg ? `<span class="mut">[${m.svg.includes('<svg') && T.extras?.gel ? 'gel question' : 'diagram'}]</span> ` : ''}<div style="font-weight:600">${m.q}</div><div style="color:var(--acc);margin-top:4px">✓ ${m.a}</div></div>`).join('')}</div>` : ''}
   <button class="btn go" id="again">▶ Next round</button><button class="btn sec" id="hm">Back to buddy</button>`;
   drawPanel(false);
   if (perfect) confetti(100);
@@ -984,7 +986,7 @@ function buildExam() {
   const X = T.exam, items = [], used = new Set();
   const take = (tag, n) => shuffle(MCQ.map((_, i) => i).filter(i => (!tag || MCQ[i][0] === tag) && !used.has(i))).slice(0, n)
     .forEach(i => { used.add(i); items.push(mcqItem(i)); });
-  const nBank = EXN - (X.calc || 0) - (X.gel || 0);
+  const nBank = EXN - (X.calc || 0) - (X.gel || 0) - (X.gen ? X.gen.length : 0);
   if (X.mix) Object.entries(X.mix).forEach(([tag, n]) => take(tag, n));
   else { // no fixed mix: split across sections in proportion to how many bank questions each has
     const keys = Object.keys(SECTIONS), cnt = k => MCQ.filter(m => m[0] === k).length;
@@ -993,6 +995,7 @@ function buildExam() {
   take(null, nBank - items.length); // top up to the exact size
   if (X.calc) shuffle(['mass','molar','dil','addw','serial','buf','aga','pcr','ct']).slice(0, X.calc).forEach(k => items.push(calcAsMCQ(GENS[k](false))));
   for (let i = 0; i < (X.gel || 0); i++) items.push(gelItem());
+  if (X.gen) X.gen.forEach(k => items.push(T.gen(k)));
   return shuffle(items).map(it => ({tag: it.tag, rq: it.rq, mid: it.mid, q: it.q, svg: it.svg || '', opts: it.opts.map(o => ({t: o.t, ok: o.ok ? 1 : 0, why: o.why})), expl: it.expl, calc: it.calc, gel: it.gel}));
 }
 function examIntro() {
